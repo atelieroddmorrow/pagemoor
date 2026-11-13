@@ -5,499 +5,383 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>pagemoor — Where every read stays</title>
 <meta name="description" content="A calm bookshelf for everything you read. No ads, no account — your records stay on your phone.">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1115" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="img/mark.svg" type="image/svg+xml">
 <meta property="og:title" content="pagemoor — Where every read stays">
 <meta property="og:description" content="A calm bookshelf for everything you read. No ads, no account — your records stay on your phone.">
+<script>document.documentElement.classList.add('js')</script>
 <style>
-:root{--bg:#FFFFFF;--soft:#F7F6F2;--card:#FFFFFF;--text:#111827;--sub:#6B7280;--faint:#9CA3AF;--line:#E5E7EB;--brand:#0E2142;--navy:#0E2142;--chip:#F3F4F6;--shelf:#D9DCE3;--track:#EEF0F3;
-  --c1:#E06C8E;--c2:#FAD77B;--c3:#A8C796;--c4:#96B8E0;--c5:#B496D9;--c6:#EB7142;--c7:#96B8E0;--c8:#FAD77B;
-  --pen-y:rgba(250,215,123,.85);--pen-b:rgba(150,184,224,.6);--pen-p:rgba(224,108,142,.55);--plank:#E3E7ED;--plank-edge:#CDD3DB}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0F1115;--soft:#151920;--card:#11151B;--text:#E5E7EB;--sub:#9CA3AF;--faint:#6B7280;--line:#262B35;--brand:#E5E7EB;--chip:#1C212A;--shelf:#2A303B;--track:#232833;--plank:#2A303B;--plank-edge:#3A4150;
-  --pen-y:rgba(250,215,123,.45);--pen-b:rgba(150,184,224,.45);--pen-p:rgba(224,108,142,.45)}}
+:root{
+  --bg:#FFFFFF;--tint:#F6F6F3;--text:#111827;--sub:#5B6472;--faint:#8A929E;--line:#E6E7EA;--brand:#0E2142;--ctl:#111827;--ctl-ink:#FFFFFF;--track:#E9EBEF;
+  --plank:#E3E7ED;--plank-edge:#CDD3DB;
+  --pen-y:rgba(250,215,123,.9);--pen-b:rgba(150,184,224,.62);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1115;--tint:#161A20;--text:#E8EAEE;--sub:#A3AAB6;--faint:#78808C;--line:#252A33;--brand:#E8EAEE;--ctl:#E8EAEE;--ctl-ink:#0F1115;--track:#272C35;
+  --plank:#2B313C;--plank-edge:#3A4250;
+  --pen-y:rgba(250,215,123,.42);--pen-b:rgba(150,184,224,.42)}}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:2px solid var(--text);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .serif{font-family:Georgia,'Times New Roman',serif}
 
 /* header */
-header{border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.2px;color:var(--brand)}
-.logo img{width:22px;height:26px}
-header nav{display:flex;gap:20px;font-size:14px}
-header nav a{text-decoration:none;color:var(--sub)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.2px;color:var(--brand)}
+.logo img{width:20px;height:24px}
+header nav{display:flex;gap:4px}
+header nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;color:var(--sub);font-size:15px;transition:color .2s}
 header nav a:hover{color:var(--text)}
 
-/* hero */
-.hero{padding:72px 0 64px}
-.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
-.lockup{width:240px;height:auto;color:var(--brand);display:block;margin:0 0 28px}
-.hero h1{font-size:clamp(32px,4.6vw,48px);line-height:1.1;letter-spacing:-1px;margin:0 0 16px}
-.hero p.lead{font-size:18px;color:var(--sub);margin:0 0 28px;max-width:460px}
-.stores{display:flex;gap:12px;flex-wrap:wrap}
-.store{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border:1px solid var(--line);border-radius:12px;font-size:14px;font-weight:600}
-.store small{font-weight:500;color:var(--sub)}
-.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
-.pill{font-size:13px;padding:4px 12px;border-radius:999px;background:var(--chip);color:var(--sub)}
+/* type */
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:0 0 12px}
+h1{font-size:clamp(40px,6.2vw,72px);line-height:1.02;letter-spacing:-.035em;font-weight:700;margin:0 0 20px}
+h2{font-size:clamp(28px,3.8vw,44px);line-height:1.08;letter-spacing:-.025em;font-weight:700;margin:0}
+h3{font-size:19px;line-height:1.3;letter-spacing:-.01em;font-weight:650;margin:0 0 6px}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--sub);max-width:440px;margin:0}
+p{margin:0}
+.muted{color:var(--sub)}
 
-/* shared UI pieces (drawn, not screenshots) */
-.ui{background:var(--card);border:1px solid var(--line);border-radius:16px}
+/* hero */
+.hero{padding:56px 0 104px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end}
+.status{margin-top:32px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--sub)}
+.status .tag{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;background:var(--tint);color:var(--text);font-weight:600}
+.status .tag svg{width:14px;height:14px}
+.points{display:flex;gap:20px;flex-wrap:wrap;margin-top:20px;font-size:14px;color:var(--faint);list-style:none;padding:0}
+.points li{display:flex;align-items:center;gap:6px}
+.points li::before{content:"";width:4px;height:4px;border-radius:50%;background:currentColor}
+.hero-shelf{justify-self:center;width:max-content}
+.hero-shelf .zoom{zoom:1.28}
+
+/* app shelf (same drawing as the app) */
+.shelves{display:flex;flex-direction:column;gap:22px}
 .shelfrow{height:154px;display:flex;align-items:flex-end;gap:3px;padding:0 6px}
 .plank{height:9px;background:var(--plank);border-bottom:2px solid var(--plank-edge)}
 .spinewrap{padding-top:8px}
 .spine{position:relative;overflow:hidden;border-radius:3px 3px 0 0}
-.spine .star{position:absolute;top:5px;left:0;right:0;text-align:center;font-size:12px}
-.spine .mark{position:absolute;left:0;right:0;text-align:center;font-size:14px;font-variation-settings:'FILL' 0,'wght' 700,'opsz' 20}
+.spine .star{position:absolute;top:5px;left:0;right:0;text-align:center}
+.spine .mark{position:absolute;left:0;right:0;display:flex;justify-content:center;line-height:0}
 .spine .t{position:absolute;left:0;right:0;bottom:14px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .spine .t span{writing-mode:vertical-rl;text-orientation:sideways;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:100%;font-weight:700;font-size:12px;letter-spacing:.4px;line-height:1}
 .spine .bar{position:absolute;left:4px;right:4px;bottom:5px;height:3px}
 .spine .bar i{display:block;height:100%}
-.spine .ms{display:flex;justify-content:center;line-height:0}
-.shelves{display:flex;flex-direction:column;gap:22px}
-.shelves.side{flex-direction:row;gap:24px;flex-wrap:wrap}
-.shelves.side .shelfunit{flex:1 1 300px}
-.zrow{display:flex;align-items:flex-end;gap:3px;padding:0 6px;border-bottom:4px solid var(--plank)}
-.zrow i{display:block;width:var(--w,16px);height:var(--h,48px);background:var(--c);border-radius:2px 2px 0 0}
-.book{display:flex;gap:12px;align-items:center}
-.mini{flex:0 0 auto;width:34px;height:48px;border-radius:3px 4px 4px 3px;background:var(--c);position:relative;border-left:5px solid rgba(0,0,0,.18)}
-.mini::after{content:"";position:absolute;right:6px;bottom:-5px;width:5px;height:9px;background:#C8463E;clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}
-.book b{display:block;font-size:14px;line-height:1.3}
-.book small{display:block;font-size:12px;color:var(--sub)}
-.book .bar,.ui > .bar{height:6px;border-radius:3px;background:var(--track);overflow:hidden;margin-top:8px}
-.book .bar i,.ui > .bar i{display:block;height:100%;background:var(--c);border-radius:3px}
-.meta{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);margin-top:4px}
-.meta b{color:var(--text)}
-.q{font-size:16px;line-height:1.65;margin:0}
-.q mark{background:var(--pen);color:inherit;padding:1px 0;border-radius:2px}
-.qsrc{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--sub);margin-top:8px}
-.qsrc i{width:8px;height:8px;border-radius:2px;background:var(--c)}
-
-/* hero stage */
-.stage{position:relative;min-height:400px;margin-bottom:88px}
-.stage .shelfcard{padding:24px 20px 8px;max-width:420px;margin:0 auto;background:var(--soft);border:1px solid var(--line);border-radius:24px}
-
-.stage .float{position:absolute;padding:16px}
-.stage .f1{width:250px;left:-56px;bottom:-104px}
-.stage .f2{width:280px;right:-20px;top:-28px}
 
 /* sections */
-section.block{border-top:1px solid var(--line);padding:80px 0}
-.kicker{font-size:13px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--sub);margin:0 0 8px}
-h2{font-size:clamp(26px,3.6vw,36px);line-height:1.15;letter-spacing:-.6px;margin:0 0 12px}
-.intro{max-width:560px;color:var(--sub);margin:0 0 40px}
+section{padding:104px 0}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:48px}
+.sec-head .lead{justify-self:end}
 
-/* bento */
-.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
-.tile{border:1px solid var(--line);border-radius:20px;padding:24px;background:var(--soft);display:flex;flex-direction:column;gap:20px;overflow:hidden;min-width:0}
-.tile h3{font-size:18px;letter-spacing:-.2px;margin:0 0 4px}
-.tile p{font-size:14px;color:var(--sub);margin:0}
-.t-shelf{grid-column:span 4}
-.t-log{grid-column:span 2}
-.t-quote{grid-column:span 3}
-.t-stats{grid-column:span 3}
-.t-reread{grid-column:span 2}
-.t-mark{grid-column:span 2}
-.t-zone{grid-column:span 2}
-.tile .ui{padding:16px}
-.tile .push{margin-top:auto}
+/* features: 4 cards */
+.features{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.feat{display:flex;flex-direction:column;gap:20px;min-width:0}
+.panel{background:var(--tint);border-radius:20px;padding:32px;min-height:248px;display:flex;align-items:center;justify-content:center}
+.feat .txt{padding:0 4px}
+.feat .txt p{color:var(--sub);max-width:440px}
 
-.logbox{display:flex;align-items:center;justify-content:space-between;font-size:14px}
-.pagein{display:inline-flex;align-items:center;gap:6px;color:var(--sub)}
-.pagein span{display:inline-block;min-width:64px;height:36px;line-height:34px;border:1.5px solid var(--navy);border-radius:10px;text-align:right;padding:0 10px;color:var(--text);font-weight:600}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pagein span{border-color:#7DB8E3}}
-.plus{font-size:12px;font-weight:700;color:var(--text)}
-.btnrow{display:flex;gap:8px;margin-top:14px}
-.btn{flex:1;height:34px;border-radius:10px;border:1px solid var(--line);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center}
-.btn.solid{background:var(--navy);border-color:var(--navy);color:#fff}
+/* shelf panel: status legend */
+.legend{display:flex;gap:28px;align-items:flex-end}
+.legend figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+.legend .plank{width:56px}
+.legend figcaption{font-size:13px;color:var(--sub)}
+.legend .spine{margin:0 auto}
 
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.kpi{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}
-.kpi small{display:block;font-size:11px;color:var(--sub)}
-.kpi b{font-size:22px;letter-spacing:-.5px}
-.kpi b em{font-style:normal;font-size:12px;font-weight:600;margin-left:2px}
-.months{display:flex;align-items:flex-end;gap:6px;height:84px;padding:0 4px;border-bottom:1px solid var(--line)}
-.months i{flex:1;background:var(--c6);border-radius:3px 3px 0 0;height:var(--v)}
-.months i.z{background:var(--track);height:3px}
-.mlab{display:flex;gap:6px;padding:4px 4px 0;font-size:10px;color:var(--faint)}
+/* progress panel */
+.prog{width:100%;max-width:340px}
+.prog .row{display:flex;justify-content:space-between;align-items:center;font-size:15px}
+.prog .row b{font-weight:600}
+.pagein{display:inline-flex;align-items:center;gap:8px;color:var(--sub)}
+.pagein span{display:inline-block;min-width:68px;height:40px;line-height:38px;border:1.5px solid var(--ctl);border-radius:12px;text-align:right;padding:0 12px;color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+.track{height:6px;border-radius:3px;background:var(--track);overflow:hidden;margin:20px 0 8px}
+.track i{display:block;height:100%;width:45%;background:var(--ctl);border-radius:3px;transform-origin:left}
+.prog .meta{display:flex;justify-content:space-between;font-size:13px;color:var(--sub)}
+.prog .meta b{color:var(--text);font-variant-numeric:tabular-nums}
+
+/* quote panel */
+.quote{max-width:380px}
+.quote p{font-size:20px;line-height:1.6}
+.quote mark{color:inherit;background:linear-gradient(var(--pen),var(--pen)) no-repeat 0 0/100% 100%;padding:1px 0;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.quote cite{display:block;margin-top:14px;font-style:normal;font-size:13px;color:var(--sub)}
+
+/* stats panel */
+.stats{width:100%;max-width:380px}
+.nums{display:flex;gap:32px;margin-bottom:24px}
+.nums div small{display:block;font-size:12px;color:var(--sub)}
+.nums div b{font-size:30px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.nums div b em{font-style:normal;font-size:13px;font-weight:600;color:var(--sub);margin-left:3px;letter-spacing:0}
+.months{display:flex;align-items:flex-end;gap:6px;height:88px;border-bottom:1px solid var(--line)}
+.months i{flex:1;height:var(--v);background:#EB7142;border-radius:3px 3px 0 0;transform-origin:bottom}
+.months i.z{height:2px;background:var(--track)}
+.mlab{display:flex;gap:6px;margin-top:6px;font-size:10px;color:var(--faint)}
 .mlab span{flex:1;text-align:center}
 
-.rounds{display:grid;gap:10px}
-.round{display:flex;gap:10px;align-items:flex-start}
-.round .dot{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--c7);color:#0E2142;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
-.round:nth-child(2) .dot{background:var(--c8)}
-.round b{font-size:13px;display:block}
-.round small{display:block;font-size:12px;color:var(--sub)}
-.round em{font-style:normal;font-size:13px;color:var(--text)}
+/* more features */
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;border-top:1px solid var(--line);padding-top:40px;margin-top:72px}
+.more .ico{width:28px;height:28px;color:var(--text);margin-bottom:16px;display:block}
+.more p{color:var(--sub);font-size:15px;max-width:320px}
 
-.marks{display:flex;gap:10px;flex-wrap:wrap}
-.bm{width:40px;height:56px;background:var(--c);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);display:flex;align-items:flex-start;justify-content:center;padding-top:10px;font-size:12px;font-weight:700;color:rgba(17,24,39,.75)}
-.bm.off{background:var(--track);color:var(--faint)}
+/* privacy */
+.priv{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+.priv > div{border-top:1px solid var(--line);padding-top:24px}
+.priv p{color:var(--sub);font-size:15px;max-width:320px}
 
-.zones{display:grid;gap:12px}
-.zone small{display:block;font-size:11px;font-weight:600;color:var(--sub);margin-bottom:6px;letter-spacing:.3px}
+/* pro */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.plan{border-radius:20px;padding:32px;background:var(--tint)}
+.plan.pro{background:transparent;box-shadow:inset 0 0 0 1.5px var(--text)}
+.plan .head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:24px}
+.plan .head h3{font-size:22px;margin:0}
+.plan .head span{font-size:14px;color:var(--sub)}
+.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.plan li{display:flex;gap:12px;font-size:15px;align-items:flex-start}
+.plan li svg{flex:0 0 auto;width:18px;height:18px;margin-top:3px;color:var(--text)}
+.plan .note{margin-top:24px;font-size:13px;color:var(--sub)}
 
+/* support */
+.support{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.mail{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:20px;font-size:18px;font-weight:600;text-decoration:none;border-bottom:1.5px solid currentColor;transition:transform .2s var(--ease)}
+.mail:hover{transform:translateX(2px)}
+.faq{display:grid;gap:0}
+.faq div{border-top:1px solid var(--line);padding:20px 0}
+.faq div:last-child{border-bottom:1px solid var(--line)}
+.faq p{color:var(--sub);font-size:15px}
 
-/* private + pro */
-.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{border:1px solid var(--line);border-radius:16px;padding:20px}
-.card h3{font-size:16px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
-.card p{font-size:14px;margin:0;color:var(--sub)}
-.sw{display:inline-block;width:12px;height:12px;border-radius:3px}
-.pro{border:1px solid var(--line);border-radius:24px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:40px;background:var(--soft);align-items:center}
-.pro p{color:var(--sub);margin:0}
-.palettes{display:grid;gap:10px;margin-bottom:20px}
-.pal{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--sub)}
-.pal span{display:flex;gap:3px}
-.pal span i{width:14px;height:22px;border-radius:3px 3px 0 0;background:var(--c)}
-.pal b{color:var(--text);font-weight:600;min-width:84px}
-ul.ticks{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-ul.ticks li{padding-left:20px;position:relative;font-size:15px}
-ul.ticks li::before{content:"";position:absolute;left:2px;top:9px;width:8px;height:8px;border-radius:2px;background:var(--c6)}
+footer{padding:40px 0 56px;font-size:14px;color:var(--faint)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer nav{display:flex;gap:4px;flex-wrap:wrap;margin:0 -12px}
+footer nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--sub);text-decoration:none}
+footer nav a:hover{color:var(--text)}
 
-footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:14px;color:var(--sub)}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-footer a{color:var(--sub)}
-footer nav{display:flex;gap:16px}
+/* ---------- motion ---------- */
+@keyframes drop{from{transform:translateY(-28px);opacity:0}to{transform:none;opacity:1}}
+@keyframes settle{0%{transform:rotate(-7deg)}55%{transform:rotate(1.2deg)}100%{transform:rotate(0)}}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes paint{from{background-size:0 100%}to{background-size:100% 100%}}
+@keyframes dip{0%,100%{transform:none}45%{transform:translateY(5px)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
 
-@media (max-width:900px){
+.js .hero-shelf .spinewrap{opacity:0}
+.js .hero-shelf.go .spinewrap{animation:drop .52s var(--ease) both;animation-delay:calc(var(--i) * 45ms + 120ms)}
+.js .hero-shelf.go .plank{animation:fade .4s ease both}
+.js .hero-shelf.go .last .spine{transform-origin:bottom left;animation:settle .7s var(--ease) both;animation-delay:calc(var(--i) * 45ms + 420ms)}
+
+.js .reveal{opacity:0}
+.js .reveal.in{animation:rise .6s var(--ease) both;animation-delay:var(--d,0ms)}
+.js .reveal .track i{transform:scaleX(0)}
+.js .reveal.in .track i{animation:fill .75s var(--ease) .25s both}
+.js .reveal .months i{transform:scaleY(0)}
+.js .reveal.in .months i{animation:grow .5s var(--ease) both;animation-delay:calc(var(--n) * 40ms + 200ms)}
+.js .reveal .quote mark{background-size:0 100%}
+.js .reveal.in .quote mark{animation:paint .7s var(--ease) .3s both}
+.js .reveal.in .ribbon{animation:dip .5s var(--ease) .35s both}
+.more > div:hover .ribbon{animation:dip .5s var(--ease) both}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .js .hero-shelf .spinewrap,.js .reveal{opacity:1}
+  .js .reveal .track i,.js .reveal .months i{transform:none}
+  .js .reveal .quote mark{background-size:100% 100%}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:960px){
   .hero .wrap{grid-template-columns:1fr;gap:56px}
-  .stage{margin:0 12px}
-  .bento{grid-template-columns:1fr 1fr}
-  .t-shelf,.t-quote,.t-stats{grid-column:span 2}
-  .t-log,.t-reread,.t-mark,.t-zone{grid-column:span 1}
+  .hero-shelf .zoom{zoom:1.1}
+  .sec-head{grid-template-columns:1fr;gap:16px}
+  .sec-head .lead{justify-self:start}
 }
-@media (max-width:640px){
-  header nav a.hide-s{display:none}
-  .hero{padding:40px 0 56px}
-  .lockup{width:200px}
-  .stage{margin:0}
-  .stage .shelfcard{padding:20px 12px 18px}
-  .stage .float{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:auto;margin-top:12px}
-  .stage .f2{margin-top:0;margin-bottom:12px}
-  .stage{margin-bottom:0}
-  .stage{display:flex;flex-direction:column}
-  .stage .f2{order:-1}
-  .sp{width:calc(var(--w,26px) * .82)}
-  section.block{padding:56px 0}
-  .bento{grid-template-columns:1fr}
-  .t-shelf,.t-quote,.t-stats,.t-log,.t-reread,.t-mark,.t-zone{grid-column:auto}
-  .tile{padding:20px}
-  .three,.pro{grid-template-columns:1fr}
-  .pro{padding:24px;gap:24px}
-  .kpi b{font-size:18px}
+@media (max-width:760px){
+  .wrap{padding:0 20px}
+  .hero{padding:32px 0 64px}
+  section{padding:64px 0}
+  .hero-shelf .zoom{zoom:1}
+  .features,.plans,.support{grid-template-columns:1fr}
+  .support{gap:24px}
+  .panel{min-height:0;padding:28px 20px}
+  .more,.priv{grid-template-columns:1fr;gap:28px}
+  .more{margin-top:56px;padding-top:32px}
+  .plan{padding:24px}
+  .nums{gap:20px}
+  .nums div b{font-size:24px}
+  .quote p{font-size:18px}
+  .sec-head{margin-bottom:32px}
 }
+@media (max-width:400px){ .hero-shelf .zoom{zoom:.84} .legend{gap:12px} .legend .plank{width:46px} }
+@media (max-width:350px){ .hero-shelf .zoom{zoom:.76} .wrap{padding:0 16px} .status .tag{padding:0 12px} .nums{gap:14px} .nums div b{font-size:21px} }
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <a class="logo" href="./"><img src="img/mark.svg" alt="">pagemoor</a>
-  <nav><a class="hide-s" href="#features">Features</a><a href="#support">Support</a></nav>
+  <a class="logo" href="./" aria-label="pagemoor home"><img src="img/mark.svg" alt="" width="20" height="24">pagemoor</a>
+  <nav aria-label="Main"><a href="#features">Features</a><a href="#support">Support</a></nav>
 </div></header>
 
 <main>
-<section class="hero"><div class="wrap">
+<section class="hero" aria-labelledby="hero-title"><div class="wrap">
   <div>
-    <svg class="lockup" role="img" aria-label="pagemoor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 905 280"><g transform="translate(40 40) scale(1.2820512820512822) translate(-54.0 -30)"><path fill="#EB7142" d="M62.0 176V66Q62.0 62 66.0 62H88.0Q92.0 62 92.0 66V176Z"/><path fill="#96B8E0" d="M97.0 176V34Q97.0 30 101.0 30H139.0Q143.0 30 143.0 34V176Z"/><rect fill="#F6B915" x="132.0" y="30" width="11" height="30"/><path fill="#FAD77B" d="M148.0 176V76Q148.0 72 152.0 72H174.0Q178.0 72 178.0 76V176Z"/><rect fill="currentColor" x="54.0" y="176" width="132" height="10" rx="5"/></g><path fill="currentColor" d="M298.27076923076925 69.60000000000001Q306.6707692307692 69.60000000000001 313.3307692307692 73.86000000000001Q319.9907692307692 78.12 323.89076923076925 85.56Q327.79076923076923 93.0 327.79076923076923 102.84Q327.79076923076923 112.68 323.89076923076925 120.18Q319.9907692307692 127.68 313.4507692307692 131.94Q306.91076923076923 136.2 298.7507692307692 136.2Q293.9507692307692 136.2 289.7507692307692 134.64Q285.5507692307692 133.08 282.3707692307692 130.68Q279.1907692307692 128.28 277.4507692307692 125.82Q275.71076923076924 123.36 275.71076923076924 121.68L279.4307692307692 120.12V151.68Q279.4307692307692 154.8 277.39076923076925 156.9Q275.35076923076923 159.0 272.2307692307692 159.0Q269.1107692307692 159.0 267.0707692307692 156.95999999999998Q265.03076923076924 154.92 265.03076923076924 151.68V78.12Q265.03076923076924 75.0 267.0707692307692 72.9Q269.1107692307692 70.8 272.2307692307692 70.8Q275.35076923076923 70.8 277.39076923076925 72.9Q279.4307692307692 75.0 279.4307692307692 78.12V84.0L277.39076923076925 82.92Q277.39076923076925 81.36 279.0707692307692 79.14Q280.7507692307692 76.92 283.6307692307692 74.7Q286.5107692307692 72.48 290.29076923076923 71.04Q294.0707692307692 69.60000000000001 298.27076923076925 69.60000000000001ZM296.47076923076924 82.80000000000001Q291.1907692307692 82.80000000000001 287.2307692307692 85.44Q283.27076923076925 88.08 281.0507692307692 92.58Q278.83076923076925 97.08 278.83076923076925 102.84Q278.83076923076925 108.48 281.0507692307692 113.1Q283.27076923076925 117.72 287.2307692307692 120.36Q291.1907692307692 123.0 296.47076923076924 123.0Q301.7507692307692 123.0 305.65076923076924 120.36Q309.5507692307692 117.72 311.77076923076925 113.1Q313.9907692307692 108.48 313.9907692307692 102.84Q313.9907692307692 97.08 311.77076923076925 92.58Q309.5507692307692 88.08 305.65076923076924 85.44Q301.7507692307692 82.80000000000001 296.47076923076924 82.80000000000001Z M392.94889423076927 69.60000000000001Q396.0688942307693 69.60000000000001 398.10889423076924 71.64000000000001Q400.14889423076926 73.68 400.14889423076926 76.92V127.68Q400.14889423076926 130.8 398.10889423076924 132.9Q396.0688942307693 135.0 392.94889423076927 135.0Q389.82889423076927 135.0 387.78889423076924 132.9Q385.7488942307692 130.8 385.7488942307692 127.68V121.8L388.38889423076927 122.88Q388.38889423076927 124.44 386.70889423076926 126.66Q385.02889423076925 128.88 382.14889423076926 131.04Q379.26889423076926 133.2 375.36889423076923 134.7Q371.46889423076925 136.2 366.90889423076925 136.2Q358.6288942307693 136.2 351.9088942307693 131.94Q345.1888942307693 127.68 341.2888942307693 120.18Q337.38889423076927 112.68 337.38889423076927 102.96000000000001Q337.38889423076927 93.12 341.2888942307693 85.62Q345.1888942307693 78.12 351.7888942307693 73.86000000000001Q358.38889423076927 69.60000000000001 366.42889423076923 69.60000000000001Q371.58889423076926 69.60000000000001 375.90889423076925 71.16Q380.22889423076924 72.72 383.40889423076925 75.12Q386.58889423076926 77.52000000000001 388.32889423076927 79.98Q390.0688942307693 82.44 390.0688942307693 84.12L385.7488942307692 85.68V76.92Q385.7488942307692 73.80000000000001 387.78889423076924 71.70000000000002Q389.82889423076927 69.60000000000001 392.94889423076927 69.60000000000001ZM368.70889423076926 123.0Q373.98889423076923 123.0 377.94889423076927 120.36Q381.90889423076925 117.72 384.1288942307692 113.16Q386.34889423076925 108.6 386.34889423076925 102.96000000000001Q386.34889423076925 97.2 384.1288942307692 92.64Q381.90889423076925 88.08 377.94889423076927 85.44Q373.98889423076923 82.80000000000001 368.70889423076926 82.80000000000001Q363.54889423076924 82.80000000000001 359.58889423076926 85.44Q355.6288942307693 88.08 353.4088942307693 92.64Q351.1888942307693 97.2 351.1888942307693 102.96000000000001Q351.1888942307693 108.6 353.4088942307693 113.16Q355.6288942307693 117.72 359.58889423076926 120.36Q363.54889423076924 123.0 368.70889423076926 123.0Z M442.3888942307692 69.60000000000001Q447.42889423076923 69.60000000000001 451.6288942307692 71.16Q455.8288942307692 72.72 458.8888942307692 75.12Q461.9488942307692 77.52000000000001 463.6888942307692 79.98Q465.42889423076923 82.44 465.42889423076923 84.12L462.3088942307692 85.68V76.92Q462.3088942307692 73.80000000000001 464.34889423076925 71.70000000000002Q466.3888942307692 69.60000000000001 469.5088942307692 69.60000000000001Q472.6288942307692 69.60000000000001 474.6688942307692 71.64000000000001Q476.7088942307692 73.68 476.7088942307692 76.92V130.32Q476.7088942307692 140.76 472.2088942307692 147.06Q467.7088942307692 153.36 460.3888942307692 156.18Q453.0688942307692 159.0 444.6688942307692 159.0Q442.2688942307692 159.0 438.4288942307692 158.4Q434.5888942307692 157.8 431.10889423076924 156.96Q427.6288942307692 156.12 425.8288942307692 155.4Q422.2288942307692 153.84 420.8488942307692 151.5Q419.4688942307692 149.16 420.3088942307692 146.52Q421.3888942307692 143.04 423.7888942307692 141.78Q426.1888942307692 140.52 428.8288942307692 141.48Q430.0288942307692 141.84 432.7888942307692 142.92000000000002Q435.54889423076924 144.0 438.84889423076925 144.9Q442.1488942307692 145.8 444.6688942307692 145.8Q453.6688942307692 145.8 457.98889423076923 142.2Q462.3088942307692 138.6 462.3088942307692 132.24V121.8L463.7488942307692 122.88Q463.7488942307692 124.44 462.1288942307692 126.66Q460.5088942307692 128.88 457.6888942307692 131.04Q454.86889423076923 133.2 451.0288942307692 134.7Q447.1888942307692 136.2 442.86889423076923 136.2Q434.3488942307692 136.2 427.5088942307692 131.94Q420.6688942307692 127.68 416.7088942307692 120.18Q412.7488942307692 112.68 412.7488942307692 102.96000000000001Q412.7488942307692 93.12 416.7088942307692 85.62Q420.6688942307692 78.12 427.3888942307692 73.86000000000001Q434.10889423076924 69.60000000000001 442.3888942307692 69.60000000000001ZM444.6688942307692 82.80000000000001Q439.2688942307692 82.80000000000001 435.1888942307692 85.44Q431.10889423076924 88.08 428.82889423076927 92.64Q426.54889423076924 97.2 426.54889423076924 102.96000000000001Q426.54889423076924 108.6 428.82889423076927 113.16Q431.10889423076924 117.72 435.1888942307692 120.36Q439.2688942307692 123.0 444.6688942307692 123.0Q450.1888942307692 123.0 454.2688942307692 120.36Q458.3488942307692 117.72 460.6288942307692 113.16Q462.9088942307692 108.6 462.9088942307692 102.96000000000001Q462.9088942307692 97.2 460.6288942307692 92.64Q458.3488942307692 88.08 454.2688942307692 85.44Q450.1888942307692 82.80000000000001 444.6688942307692 82.80000000000001Z M520.1488942307692 136.2Q509.9488942307692 136.2 502.4488942307692 131.94Q494.9488942307692 127.68 490.92889423076923 120.36Q486.90889423076925 113.03999999999999 486.90889423076925 103.8Q486.90889423076925 93.0 491.28889423076924 85.38Q495.66889423076924 77.76 502.7488942307692 73.68Q509.82889423076927 69.60000000000001 517.7488942307692 69.60000000000001Q523.8688942307692 69.60000000000001 529.3288942307693 72.12Q534.7888942307692 74.64 538.9888942307692 79.02000000000001Q543.1888942307693 83.4 545.6488942307692 89.16Q548.1088942307692 94.92 548.1088942307692 101.4Q547.9888942307692 104.28 545.8288942307693 106.08Q543.6688942307692 107.88 540.7888942307692 107.88H494.9488942307692L491.34889423076925 95.88H535.3888942307692L532.7488942307692 98.28V95.03999999999999Q532.5088942307692 91.56 530.2888942307693 88.8Q528.0688942307693 86.03999999999999 524.7688942307693 84.42Q521.4688942307693 82.80000000000001 517.7488942307692 82.80000000000001Q514.1488942307692 82.80000000000001 511.0288942307692 83.76Q507.90889423076925 84.72 505.6288942307692 87.0Q503.34889423076925 89.28 502.02889423076925 93.12Q500.70889423076926 96.96000000000001 500.70889423076926 102.84Q500.70889423076926 109.32 503.40889423076925 113.82Q506.10889423076924 118.32 510.36889423076923 120.66Q514.6288942307692 123.0 519.4288942307693 123.0Q523.8688942307692 123.0 526.5088942307692 122.28Q529.1488942307692 121.56 530.7688942307692 120.53999999999999Q532.3888942307692 119.52 533.7088942307693 118.8Q535.8688942307692 117.72 537.7888942307692 117.72Q540.4288942307693 117.72 542.1688942307692 119.52Q543.9088942307692 121.32 543.9088942307692 123.72Q543.9088942307692 126.96000000000001 540.5488942307693 129.6Q537.4288942307693 132.24 531.7888942307693 134.22Q526.1488942307692 136.2 520.1488942307692 136.2Z M594.4288942307692 69.60000000000001Q604.0288942307692 69.60000000000001 608.5888942307693 74.22Q613.1488942307692 78.84 614.5888942307691 86.16L612.5488942307692 85.08L613.5088942307692 83.16Q614.9488942307692 80.4 617.9488942307692 77.22Q620.9488942307692 74.03999999999999 625.2088942307691 71.82Q629.4688942307691 69.60000000000001 634.7488942307692 69.60000000000001Q643.3888942307692 69.60000000000001 647.8888942307692 73.32Q652.3888942307692 77.03999999999999 654.0688942307693 83.22Q655.7488942307692 89.4 655.7488942307692 96.96000000000001V127.68Q655.7488942307692 130.8 653.7088942307691 132.9Q651.6688942307692 135.0 648.5488942307692 135.0Q645.4288942307692 135.0 643.3888942307692 132.9Q641.3488942307692 130.8 641.3488942307692 127.68V96.96000000000001Q641.3488942307692 93.0 640.3888942307692 89.82Q639.4288942307692 86.64 636.9088942307692 84.72Q634.3888942307692 82.80000000000001 629.7088942307691 82.80000000000001Q625.1488942307692 82.80000000000001 621.9088942307692 84.72Q618.6688942307692 86.64 617.0488942307692 89.82Q615.4288942307692 93.0 615.4288942307692 96.96000000000001V127.68Q615.4288942307692 130.8 613.3888942307692 132.9Q611.3488942307692 135.0 608.2288942307692 135.0Q605.1088942307692 135.0 603.0688942307693 132.9Q601.0288942307692 130.8 601.0288942307692 127.68V96.96000000000001Q601.0288942307692 93.0 600.0688942307693 89.82Q599.1088942307692 86.64 596.5888942307693 84.72Q594.0688942307692 82.80000000000001 589.3888942307692 82.80000000000001Q584.8288942307692 82.80000000000001 581.5888942307693 84.72Q578.3488942307692 86.64 576.7288942307692 89.82Q575.1088942307692 93.0 575.1088942307692 96.96000000000001V127.68Q575.1088942307692 130.8 573.0688942307693 132.9Q571.0288942307692 135.0 567.9088942307692 135.0Q564.7888942307692 135.0 562.7488942307691 132.9Q560.7088942307691 130.8 560.7088942307691 127.68V78.12Q560.7088942307691 75.0 562.7488942307691 72.9Q564.7888942307692 70.8 567.9088942307692 70.8Q571.0288942307692 70.8 573.0688942307693 72.9Q575.1088942307692 75.0 575.1088942307692 78.12V83.28L573.3088942307692 82.92Q574.3888942307692 80.88 576.3088942307693 78.53999999999999Q578.2288942307692 76.2 580.9888942307692 74.16Q583.7488942307692 72.12 587.1088942307692 70.86000000000001Q590.4688942307691 69.60000000000001 594.4288942307692 69.60000000000001Z M733.6288942307693 102.96000000000001Q733.6288942307693 112.8 729.2488942307693 120.3Q724.8688942307693 127.8 717.4888942307693 132.0Q710.1088942307692 136.2 700.9888942307693 136.2Q691.8688942307693 136.2 684.4888942307693 132.0Q677.1088942307692 127.8 672.7288942307692 120.3Q668.3488942307692 112.8 668.3488942307692 102.96000000000001Q668.3488942307692 93.12 672.7288942307692 85.62Q677.1088942307692 78.12 684.4888942307693 73.86000000000001Q691.8688942307693 69.60000000000001 700.9888942307693 69.60000000000001Q710.1088942307692 69.60000000000001 717.4888942307693 73.86000000000001Q724.8688942307693 78.12 729.2488942307693 85.62Q733.6288942307693 93.12 733.6288942307693 102.96000000000001ZM719.2288942307692 102.96000000000001Q719.2288942307692 96.84 716.7688942307693 92.34Q714.3088942307693 87.84 710.1688942307693 85.32000000000001Q706.0288942307693 82.80000000000001 700.9888942307693 82.80000000000001Q695.9488942307693 82.80000000000001 691.8088942307693 85.32000000000001Q687.6688942307693 87.84 685.2088942307694 92.34Q682.7488942307693 96.84 682.7488942307693 102.96000000000001Q682.7488942307693 108.96000000000001 685.2088942307694 113.46000000000001Q687.6688942307693 117.96000000000001 691.8088942307693 120.48Q695.9488942307693 123.0 700.9888942307693 123.0Q706.0288942307693 123.0 710.1688942307693 120.48Q714.3088942307693 117.96000000000001 716.7688942307693 113.46000000000001Q719.2288942307692 108.96000000000001 719.2288942307692 102.96000000000001Z M808.5088942307692 102.96000000000001Q808.5088942307692 112.8 804.1288942307692 120.3Q799.7488942307692 127.8 792.3688942307692 132.0Q784.9888942307691 136.2 775.8688942307692 136.2Q766.7488942307692 136.2 759.3688942307692 132.0Q751.9888942307691 127.8 747.6088942307691 120.3Q743.2288942307691 112.8 743.2288942307691 102.96000000000001Q743.2288942307691 93.12 747.6088942307691 85.62Q751.9888942307691 78.12 759.3688942307692 73.86000000000001Q766.7488942307692 69.60000000000001 775.8688942307692 69.60000000000001Q784.9888942307691 69.60000000000001 792.3688942307692 73.86000000000001Q799.7488942307692 78.12 804.1288942307692 85.62Q808.5088942307692 93.12 808.5088942307692 102.96000000000001ZM794.1088942307691 102.96000000000001Q794.1088942307691 96.84 791.6488942307692 92.34Q789.1888942307692 87.84 785.0488942307692 85.32000000000001Q780.9088942307692 82.80000000000001 775.8688942307692 82.80000000000001Q770.8288942307692 82.80000000000001 766.6888942307692 85.32000000000001Q762.5488942307692 87.84 760.0888942307693 92.34Q757.6288942307692 96.84 757.6288942307692 102.96000000000001Q757.6288942307692 108.96000000000001 760.0888942307693 113.46000000000001Q762.5488942307692 117.96000000000001 766.6888942307692 120.48Q770.8288942307692 123.0 775.8688942307692 123.0Q780.9088942307692 123.0 785.0488942307692 120.48Q789.1888942307692 117.96000000000001 791.6488942307692 113.46000000000001Q794.1088942307691 108.96000000000001 794.1088942307691 102.96000000000001Z M828.3088942307693 135.0Q825.1888942307693 135.0 823.1488942307692 132.9Q821.1088942307692 130.8 821.1088942307692 127.68V78.12Q821.1088942307692 75.0 823.1488942307692 72.9Q825.1888942307693 70.8 828.3088942307693 70.8Q831.4288942307693 70.8 833.4688942307694 72.9Q835.5088942307693 75.0 835.5088942307693 78.12V89.4L834.6688942307693 81.36Q835.9888942307692 78.48 838.0888942307693 76.25999999999999Q840.1888942307693 74.03999999999999 842.8288942307693 72.53999999999999Q845.4688942307693 71.03999999999999 848.4688942307693 70.32Q851.4688942307693 69.60000000000001 854.4688942307693 69.60000000000001Q858.0688942307693 69.60000000000001 860.5288942307693 71.64000000000001Q862.9888942307692 73.68 862.9888942307692 76.44Q862.9888942307692 80.4 860.9488942307693 82.14Q858.9088942307693 83.88 856.5088942307693 83.88Q854.2288942307692 83.88 852.3688942307692 83.03999999999999Q850.5088942307693 82.2 848.1088942307692 82.2Q845.9488942307693 82.2 843.7288942307694 83.22Q841.5088942307693 84.24000000000001 839.6488942307693 86.4Q837.7888942307693 88.56 836.6488942307693 91.74000000000001Q835.5088942307693 94.92 835.5088942307693 99.24000000000001V127.68Q835.5088942307693 130.8 833.4688942307694 132.9Q831.4288942307693 135.0 828.3088942307693 135.0Z"/><path fill="#6B6E73" d="M292.83076923076925 176.88Q293.47076923076924 176.88 294.01076923076926 177.32Q294.5507692307692 177.76 294.5507692307692 178.56Q294.5507692307692 178.84 294.47076923076924 179.16L285.9507692307692 203.96Q285.79076923076923 204.44 285.3707692307692 204.7Q284.9507692307692 204.96 284.51076923076926 205.0Q284.03076923076924 205.0 283.59076923076924 204.74Q283.15076923076924 204.48 282.91076923076923 203.96L276.2307692307692 187.8L276.5507692307692 187.92L269.91076923076923 203.96Q269.6707692307692 204.48 269.2307692307692 204.74Q268.79076923076923 205.0 268.3107692307692 205.0Q267.8707692307692 204.96 267.4507692307692 204.7Q267.03076923076924 204.44 266.8707692307692 203.96L258.35076923076923 179.16Q258.27076923076925 178.84 258.27076923076925 178.6Q258.27076923076925 177.8 258.85076923076923 177.34Q259.4307692307692 176.88 260.03076923076924 176.88Q260.5107692307692 176.88 260.9507692307692 177.16Q261.39076923076925 177.44 261.5507692307692 177.92L269.03076923076924 200.0H268.47076923076924L274.9907692307692 183.88Q275.1907692307692 183.4 275.5907692307692 183.12Q275.9907692307692 182.84 276.51076923076926 182.84Q276.9907692307692 182.84 277.41076923076923 183.12Q277.83076923076925 183.4 277.9907692307692 183.88L284.3107692307692 199.76L283.83076923076925 199.96L291.27076923076925 177.92Q291.4307692307692 177.44 291.8707692307692 177.16Q292.3107692307692 176.88 292.83076923076925 176.88Z M308.5501442307692 184.0Q311.19014423076925 184.0 312.73014423076927 185.14Q314.27014423076923 186.28 314.9301442307692 188.18Q315.5901442307692 190.08 315.5901442307692 192.4V203.36Q315.5901442307692 204.04 315.13014423076925 204.51999999999998Q314.6701442307692 205.0 313.9901442307692 205.0Q313.3101442307692 205.0 312.8501442307692 204.51999999999998Q312.39014423076924 204.04 312.39014423076924 203.36V192.4Q312.39014423076924 190.88 311.95014423076924 189.66Q311.51014423076924 188.44 310.49014423076926 187.7Q309.4701442307692 186.96 307.71014423076923 186.96Q306.07014423076924 186.96 304.71014423076923 187.7Q303.3501442307692 188.44 302.5501442307692 189.66Q301.75014423076925 190.88 301.75014423076925 192.4V203.36Q301.75014423076925 204.04 301.2901442307692 204.51999999999998Q300.83014423076924 205.0 300.15014423076923 205.0Q299.4701442307692 205.0 299.01014423076924 204.51999999999998Q298.5501442307692 204.04 298.5501442307692 203.36V177.0Q298.5501442307692 176.32 299.01014423076924 175.86Q299.4701442307692 175.4 300.15014423076923 175.4Q300.8701442307692 175.4 301.3101442307692 175.86Q301.75014423076925 176.32 301.75014423076925 177.0V188.96L300.95014423076924 189.84Q301.15014423076923 188.8 301.83014423076924 187.74Q302.51014423076924 186.68 303.5501442307692 185.84Q304.5901442307692 185.0 305.87014423076926 184.5Q307.15014423076923 184.0 308.5501442307692 184.0Z M331.0701442307692 205.4Q327.8701442307692 205.4 325.47014423076917 204.04000000000002Q323.0701442307692 202.68 321.73014423076916 200.3Q320.3901442307692 197.92 320.3901442307692 194.8Q320.3901442307692 191.32 321.77014423076923 188.86Q323.15014423076923 186.4 325.37014423076926 185.10000000000002Q327.5901442307692 183.8 330.0701442307692 183.8Q331.9101442307692 183.8 333.63014423076925 184.48000000000002Q335.3501442307692 185.16 336.6701442307692 186.45999999999998Q337.9901442307692 187.76 338.7901442307692 189.57999999999998Q339.5901442307692 191.4 339.6301442307692 193.64Q339.6301442307692 194.28 339.15014423076923 194.72Q338.6701442307692 195.16 338.0301442307692 195.16H322.2301442307692L321.5101442307692 192.4H336.9101442307692L336.27014423076923 192.96V192.08Q336.1101442307692 190.44 335.1701442307692 189.26Q334.2301442307692 188.07999999999998 332.89014423076924 187.44Q331.5501442307692 186.8 330.0701442307692 186.8Q328.8701442307692 186.8 327.6901442307692 187.22Q326.5101442307692 187.64 325.5701442307692 188.57999999999998Q324.6301442307692 189.52 324.0501442307692 191.0Q323.4701442307692 192.48 323.4701442307692 194.56Q323.4701442307692 196.88 324.4101442307692 198.64Q325.3501442307692 200.4 327.0301442307692 201.42000000000002Q328.71014423076923 202.44 330.9501442307692 202.44Q332.3501442307692 202.44 333.39014423076924 202.07999999999998Q334.4301442307692 201.72 335.1901442307692 201.18Q335.9501442307692 200.64 336.4701442307692 200.08Q336.9901442307692 199.72 337.4701442307692 199.72Q338.0701442307692 199.72 338.4501442307692 200.12Q338.8301442307692 200.52 338.8301442307692 201.08Q338.8301442307692 201.76 338.1901442307692 202.28Q337.0701442307692 203.52 335.15014423076923 204.46Q333.2301442307692 205.4 331.0701442307692 205.4Z M346.0301442307692 205.0Q345.3501442307692 205.0 344.89014423076924 204.51999999999998Q344.4301442307692 204.04 344.4301442307692 203.36V185.92Q344.4301442307692 185.24 344.89014423076924 184.78Q345.3501442307692 184.32 346.0301442307692 184.32Q346.7501442307692 184.32 347.1901442307692 184.78Q347.63014423076925 185.24 347.63014423076925 185.92V191.2L347.15014423076923 190.36Q347.39014423076924 189.12 348.01014423076924 187.94Q348.63014423076925 186.76 349.5901442307692 185.82Q350.5501442307692 184.88 351.7901442307692 184.34Q353.0301442307692 183.8 354.51014423076924 183.8Q355.39014423076924 183.8 356.13014423076925 184.22Q356.8701442307692 184.64 356.8701442307692 185.4Q356.8701442307692 186.24 356.4301442307692 186.64Q355.9901442307692 187.04 355.4301442307692 187.04Q354.9101442307692 187.04 354.4301442307692 186.82Q353.95014423076924 186.6 353.2301442307692 186.6Q352.2301442307692 186.6 351.25014423076925 187.14Q350.27014423076923 187.68 349.45014423076924 188.68Q348.63014423076925 189.68 348.13014423076925 190.94Q347.63014423076925 192.2 347.63014423076925 193.64V203.36Q347.63014423076925 204.04 347.1701442307692 204.51999999999998Q346.71014423076923 205.0 346.0301442307692 205.0Z M369.15014423076923 205.4Q365.95014423076924 205.4 363.5501442307692 204.04000000000002Q361.15014423076923 202.68 359.8101442307692 200.3Q358.4701442307692 197.92 358.4701442307692 194.8Q358.4701442307692 191.32 359.8501442307693 188.86Q361.23014423076927 186.4 363.4501442307693 185.10000000000002Q365.67014423076927 183.8 368.15014423076923 183.8Q369.99014423076926 183.8 371.7101442307693 184.48000000000002Q373.43014423076926 185.16 374.75014423076925 186.45999999999998Q376.07014423076924 187.76 376.87014423076926 189.57999999999998Q377.67014423076927 191.4 377.71014423076923 193.64Q377.71014423076923 194.28 377.23014423076927 194.72Q376.75014423076925 195.16 376.11014423076927 195.16H360.31014423076925L359.5901442307692 192.4H374.99014423076926L374.3501442307693 192.96V192.08Q374.19014423076925 190.44 373.25014423076925 189.26Q372.31014423076925 188.07999999999998 370.9701442307693 187.44Q369.63014423076925 186.8 368.15014423076923 186.8Q366.95014423076924 186.8 365.77014423076923 187.22Q364.5901442307692 187.64 363.65014423076923 188.57999999999998Q362.71014423076923 189.52 362.13014423076925 191.0Q361.55014423076926 192.48 361.55014423076926 194.56Q361.55014423076926 196.88 362.49014423076926 198.64Q363.43014423076926 200.4 365.11014423076927 201.42000000000002Q366.7901442307693 202.44 369.0301442307692 202.44Q370.43014423076926 202.44 371.4701442307693 202.07999999999998Q372.51014423076924 201.72 373.27014423076923 201.18Q374.0301442307692 200.64 374.55014423076926 200.08Q375.07014423076924 199.72 375.55014423076926 199.72Q376.15014423076923 199.72 376.5301442307692 200.12Q376.9101442307692 200.52 376.9101442307692 201.08Q376.9101442307692 201.76 376.27014423076923 202.28Q375.15014423076923 203.52 373.23014423076927 204.46Q371.31014423076925 205.4 369.15014423076923 205.4Z M403.0701442307692 205.4Q399.8701442307692 205.4 397.47014423076917 204.04000000000002Q395.0701442307692 202.68 393.73014423076916 200.3Q392.3901442307692 197.92 392.3901442307692 194.8Q392.3901442307692 191.32 393.77014423076923 188.86Q395.15014423076923 186.4 397.37014423076926 185.10000000000002Q399.5901442307692 183.8 402.0701442307692 183.8Q403.9101442307692 183.8 405.63014423076925 184.48000000000002Q407.3501442307692 185.16 408.6701442307692 186.45999999999998Q409.9901442307692 187.76 410.7901442307692 189.57999999999998Q411.5901442307692 191.4 411.6301442307692 193.64Q411.6301442307692 194.28 411.15014423076923 194.72Q410.6701442307692 195.16 410.0301442307692 195.16H394.2301442307692L393.5101442307692 192.4H408.9101442307692L408.27014423076923 192.96V192.08Q408.1101442307692 190.44 407.1701442307692 189.26Q406.2301442307692 188.07999999999998 404.89014423076924 187.44Q403.5501442307692 186.8 402.0701442307692 186.8Q400.8701442307692 186.8 399.6901442307692 187.22Q398.5101442307692 187.64 397.5701442307692 188.57999999999998Q396.6301442307692 189.52 396.0501442307692 191.0Q395.4701442307692 192.48 395.4701442307692 194.56Q395.4701442307692 196.88 396.4101442307692 198.64Q397.3501442307692 200.4 399.0301442307692 201.42000000000002Q400.71014423076923 202.44 402.9501442307692 202.44Q404.3501442307692 202.44 405.39014423076924 202.07999999999998Q406.4301442307692 201.72 407.1901442307692 201.18Q407.9501442307692 200.64 408.4701442307692 200.08Q408.9901442307692 199.72 409.4701442307692 199.72Q410.0701442307692 199.72 410.4501442307692 200.12Q410.8301442307692 200.52 410.8301442307692 201.08Q410.8301442307692 201.76 410.1901442307692 202.28Q409.0701442307692 203.52 407.15014423076923 204.46Q405.2301442307692 205.4 403.0701442307692 205.4Z M416.2301442307692 183.96Q416.71014423076923 183.96 417.15014423076923 184.22Q417.5901442307692 184.48 417.7901442307692 184.96L424.43014423076926 200.56L423.7901442307692 200.88L430.5501442307692 185.0Q430.99014423076926 183.92 432.0301442307692 183.96Q432.63014423076925 183.96 433.07014423076924 184.36Q433.51014423076924 184.76 433.51014423076924 185.36Q433.51014423076924 185.6 433.45014423076924 185.82Q433.39014423076924 186.04 433.31014423076925 186.2L425.5901442307692 203.96Q425.15014423076923 204.96 424.19014423076925 205.0Q423.6701442307692 205.04 423.21014423076923 204.78Q422.75014423076925 204.52 422.5501442307692 203.96L414.83014423076924 186.24Q414.75014423076925 186.07999999999998 414.69014423076925 185.88Q414.63014423076925 185.68 414.63014423076925 185.4Q414.63014423076925 184.88 415.0501442307692 184.42000000000002Q415.4701442307692 183.96 416.2301442307692 183.96Z M447.1901442307692 205.4Q443.9901442307692 205.4 441.59014423076917 204.04000000000002Q439.1901442307692 202.68 437.85014423076916 200.3Q436.5101442307692 197.92 436.5101442307692 194.8Q436.5101442307692 191.32 437.89014423076924 188.86Q439.27014423076923 186.4 441.49014423076926 185.10000000000002Q443.71014423076923 183.8 446.1901442307692 183.8Q448.0301442307692 183.8 449.75014423076925 184.48000000000002Q451.4701442307692 185.16 452.7901442307692 186.45999999999998Q454.1101442307692 187.76 454.9101442307692 189.57999999999998Q455.71014423076923 191.4 455.7501442307692 193.64Q455.7501442307692 194.28 455.27014423076923 194.72Q454.7901442307692 195.16 454.15014423076923 195.16H438.3501442307692L437.6301442307692 192.4H453.0301442307692L452.39014423076924 192.96V192.08Q452.2301442307692 190.44 451.2901442307692 189.26Q450.3501442307692 188.07999999999998 449.01014423076924 187.44Q447.6701442307692 186.8 446.1901442307692 186.8Q444.9901442307692 186.8 443.8101442307692 187.22Q442.6301442307692 187.64 441.6901442307692 188.57999999999998Q440.7501442307692 189.52 440.1701442307692 191.0Q439.5901442307692 192.48 439.5901442307692 194.56Q439.5901442307692 196.88 440.5301442307692 198.64Q441.4701442307692 200.4 443.15014423076923 201.42000000000002Q444.83014423076924 202.44 447.0701442307692 202.44Q448.4701442307692 202.44 449.51014423076924 202.07999999999998Q450.5501442307692 201.72 451.3101442307692 201.18Q452.0701442307692 200.64 452.5901442307692 200.08Q453.1101442307692 199.72 453.5901442307692 199.72Q454.1901442307692 199.72 454.5701442307692 200.12Q454.9501442307692 200.52 454.9501442307692 201.08Q454.9501442307692 201.76 454.3101442307692 202.28Q453.1901442307692 203.52 451.27014423076923 204.46Q449.3501442307692 205.4 447.1901442307692 205.4Z M462.15014423076923 205.0Q461.4701442307692 205.0 461.01014423076924 204.51999999999998Q460.5501442307692 204.04 460.5501442307692 203.36V185.92Q460.5501442307692 185.24 461.01014423076924 184.78Q461.4701442307692 184.32 462.15014423076923 184.32Q462.8701442307692 184.32 463.3101442307692 184.78Q463.75014423076925 185.24 463.75014423076925 185.92V191.2L463.27014423076923 190.36Q463.51014423076924 189.12 464.13014423076925 187.94Q464.75014423076925 186.76 465.71014423076923 185.82Q466.6701442307692 184.88 467.9101442307692 184.34Q469.15014423076923 183.8 470.63014423076925 183.8Q471.51014423076924 183.8 472.25014423076925 184.22Q472.9901442307692 184.64 472.9901442307692 185.4Q472.9901442307692 186.24 472.5501442307692 186.64Q472.1101442307692 187.04 471.5501442307692 187.04Q471.0301442307692 187.04 470.5501442307692 186.82Q470.07014423076924 186.6 469.3501442307692 186.6Q468.3501442307692 186.6 467.37014423076926 187.14Q466.39014423076924 187.68 465.57014423076924 188.68Q464.75014423076925 189.68 464.25014423076925 190.94Q463.75014423076925 192.2 463.75014423076925 193.64V203.36Q463.75014423076925 204.04 463.2901442307692 204.51999999999998Q462.83014423076924 205.0 462.15014423076923 205.0Z M492.07014423076924 184.0Q492.75014423076925 184.0 493.2101442307693 184.45999999999998Q493.67014423076927 184.92 493.67014423076927 185.6V203.04Q493.67014423076927 206.4 492.3501442307693 208.62Q491.0301442307692 210.84 488.8101442307692 211.92000000000002Q486.5901442307692 213.0 483.7901442307693 213.0Q482.23014423076927 213.0 480.7901442307693 212.68Q479.3501442307693 212.36 478.43014423076926 211.84Q477.67014423076927 211.48 477.37014423076926 210.94Q477.07014423076924 210.4 477.27014423076923 209.8Q477.55014423076926 209.08 478.0901442307693 208.8Q478.63014423076925 208.52 479.23014423076927 208.8Q479.87014423076926 209.08 481.0901442307693 209.58Q482.31014423076925 210.08 483.83014423076924 210.08Q485.9101442307692 210.08 487.39014423076924 209.28Q488.87014423076926 208.48 489.6701442307692 206.94Q490.4701442307692 205.4 490.4701442307692 203.12V200.28L490.95014423076924 201.28Q490.31014423076925 202.52 489.23014423076927 203.44Q488.15014423076923 204.36 486.75014423076925 204.88Q485.3501442307693 205.4 483.67014423076927 205.4Q481.39014423076924 205.4 479.81014423076925 204.42000000000002Q478.23014423076927 203.44 477.4101442307692 201.7Q476.5901442307692 199.96 476.5901442307692 197.68V185.6Q476.5901442307692 184.92 477.0501442307692 184.45999999999998Q477.51014423076924 184.0 478.19014423076925 184.0Q478.9101442307692 184.0 479.3501442307693 184.45999999999998Q479.7901442307693 184.92 479.7901442307693 185.6V196.96Q479.7901442307693 199.68 480.99014423076926 201.06Q482.19014423076925 202.44 484.71014423076923 202.44Q486.31014423076925 202.44 487.61014423076927 201.72Q488.9101442307692 201.0 489.6901442307692 199.74Q490.4701442307692 198.48 490.4701442307692 196.96V185.6Q490.4701442307692 184.92 490.9101442307692 184.45999999999998Q491.3501442307693 184.0 492.07014423076924 184.0Z M512.1901442307692 205.0Q511.51014423076924 205.0 511.0501442307692 204.51999999999998Q510.5901442307692 204.04 510.5901442307692 203.36V185.92Q510.5901442307692 185.24 511.0501442307692 184.78Q511.51014423076924 184.32 512.1901442307692 184.32Q512.9101442307692 184.32 513.3501442307693 184.78Q513.7901442307692 185.24 513.7901442307692 185.92V191.2L513.3101442307692 190.36Q513.5501442307692 189.12 514.1701442307692 187.94Q514.7901442307692 186.76 515.7501442307693 185.82Q516.7101442307693 184.88 517.9501442307692 184.34Q519.1901442307692 183.8 520.6701442307692 183.8Q521.5501442307692 183.8 522.2901442307692 184.22Q523.0301442307692 184.64 523.0301442307692 185.4Q523.0301442307692 186.24 522.5901442307693 186.64Q522.1501442307692 187.04 521.5901442307693 187.04Q521.0701442307693 187.04 520.5901442307693 186.82Q520.1101442307693 186.6 519.3901442307692 186.6Q518.3901442307692 186.6 517.4101442307692 187.14Q516.4301442307692 187.68 515.6101442307693 188.68Q514.7901442307692 189.68 514.2901442307692 190.94Q513.7901442307692 192.2 513.7901442307692 193.64V203.36Q513.7901442307692 204.04 513.3301442307693 204.51999999999998Q512.8701442307693 205.0 512.1901442307692 205.0Z M535.3101442307692 205.4Q532.1101442307693 205.4 529.7101442307692 204.04000000000002Q527.3101442307692 202.68 525.9701442307692 200.3Q524.6301442307692 197.92 524.6301442307692 194.8Q524.6301442307692 191.32 526.0101442307692 188.86Q527.3901442307692 186.4 529.6101442307693 185.10000000000002Q531.8301442307692 183.8 534.3101442307692 183.8Q536.1501442307692 183.8 537.8701442307693 184.48000000000002Q539.5901442307692 185.16 540.9101442307692 186.45999999999998Q542.2301442307693 187.76 543.0301442307692 189.57999999999998Q543.8301442307692 191.4 543.8701442307693 193.64Q543.8701442307693 194.28 543.3901442307692 194.72Q542.9101442307692 195.16 542.2701442307692 195.16H526.4701442307692L525.7501442307693 192.4H541.1501442307692L540.5101442307692 192.96V192.08Q540.3501442307692 190.44 539.4101442307692 189.26Q538.4701442307692 188.07999999999998 537.1301442307692 187.44Q535.7901442307692 186.8 534.3101442307692 186.8Q533.1101442307693 186.8 531.9301442307692 187.22Q530.7501442307693 187.64 529.8101442307693 188.57999999999998Q528.8701442307693 189.52 528.2901442307692 191.0Q527.7101442307692 192.48 527.7101442307692 194.56Q527.7101442307692 196.88 528.6501442307692 198.64Q529.5901442307692 200.4 531.2701442307691 201.42000000000002Q532.9501442307692 202.44 535.1901442307692 202.44Q536.5901442307692 202.44 537.6301442307692 202.07999999999998Q538.6701442307692 201.72 539.4301442307692 201.18Q540.1901442307692 200.64 540.7101442307692 200.08Q541.2301442307693 199.72 541.7101442307692 199.72Q542.3101442307692 199.72 542.6901442307692 200.12Q543.0701442307692 200.52 543.0701442307692 201.08Q543.0701442307692 201.76 542.4301442307692 202.28Q541.3101442307692 203.52 539.3901442307692 204.46Q537.4701442307692 205.4 535.3101442307692 205.4Z M565.8701442307693 184.12Q566.5501442307692 184.12 567.0101442307692 184.57999999999998Q567.4701442307693 185.04 567.4701442307693 185.72V203.36Q567.4701442307693 204.04 567.0101442307692 204.51999999999998Q566.5501442307692 205.0 565.8701442307693 205.0Q565.1501442307692 205.0 564.7101442307692 204.51999999999998Q564.2701442307692 204.04 564.2701442307692 203.36V199.56L565.0301442307692 199.48Q565.0301442307692 200.36 564.4301442307692 201.4Q563.8301442307693 202.44 562.7901442307693 203.34Q561.7501442307693 204.24 560.3301442307693 204.82Q558.9101442307692 205.4 557.2701442307692 205.4Q554.5501442307692 205.4 552.3901442307692 203.98000000000002Q550.2301442307693 202.56 548.9701442307693 200.12Q547.7101442307693 197.68 547.7101442307693 194.56Q547.7101442307693 191.4 548.9701442307693 188.98000000000002Q550.2301442307693 186.56 552.3901442307692 185.18Q554.5501442307692 183.8 557.1901442307693 183.8Q558.9101442307692 183.8 560.3901442307692 184.36Q561.8701442307693 184.92 562.9701442307693 185.88Q564.0701442307693 186.84 564.6901442307693 188.0Q565.3101442307693 189.16 565.3101442307693 190.32L564.2701442307692 190.08V185.72Q564.2701442307692 185.04 564.7101442307692 184.57999999999998Q565.1501442307692 184.12 565.8701442307693 184.12ZM557.6301442307692 202.44Q559.6301442307692 202.44 561.1701442307692 201.4Q562.7101442307693 200.36 563.5701442307693 198.58Q564.4301442307692 196.8 564.4301442307692 194.56Q564.4301442307692 192.36 563.5701442307693 190.58Q562.7101442307693 188.8 561.1701442307692 187.78Q559.6301442307692 186.76 557.6301442307692 186.76Q555.6701442307692 186.76 554.1301442307692 187.76Q552.5901442307693 188.76 551.7101442307693 190.51999999999998Q550.8301442307693 192.28 550.8301442307693 194.56Q550.8301442307693 196.8 551.6901442307692 198.58Q552.5501442307692 200.36 554.0901442307693 201.4Q555.6301442307692 202.44 557.6301442307692 202.44Z M590.4301442307692 175.4Q591.1101442307692 175.4 591.5701442307692 175.86Q592.0301442307692 176.32 592.0301442307692 177.0V203.36Q592.0301442307692 204.04 591.5701442307692 204.51999999999998Q591.1101442307692 205.0 590.4301442307692 205.0Q589.7101442307692 205.0 589.2701442307691 204.51999999999998Q588.8301442307692 204.04 588.8301442307692 203.36V199.56L589.5901442307692 199.28Q589.5901442307692 200.24 588.9901442307691 201.3Q588.3901442307692 202.36 587.3501442307693 203.28Q586.3101442307692 204.2 584.8901442307692 204.8Q583.4701442307692 205.4 581.8301442307692 205.4Q579.1501442307692 205.4 576.9701442307692 204.0Q574.7901442307692 202.6 573.5301442307692 200.16Q572.2701442307692 197.72 572.2701442307692 194.6Q572.2701442307692 191.44 573.5301442307692 189.0Q574.7901442307692 186.56 576.9501442307692 185.18Q579.1101442307692 183.8 581.7501442307693 183.8Q583.4301442307692 183.8 584.9101442307692 184.36Q586.3901442307692 184.92 587.4901442307691 185.88Q588.5901442307692 186.84 589.2301442307692 188.0Q589.8701442307693 189.16 589.8701442307693 190.32L588.8301442307692 190.08V177.0Q588.8301442307692 176.32 589.2701442307691 175.86Q589.7101442307692 175.4 590.4301442307692 175.4ZM582.1901442307692 202.44Q584.1901442307692 202.44 585.7301442307692 201.42000000000002Q587.2701442307692 200.4 588.1301442307692 198.62Q588.9901442307691 196.84 588.9901442307691 194.6Q588.9901442307691 192.32 588.1301442307692 190.56Q587.2701442307692 188.8 585.7301442307692 187.78Q584.1901442307692 186.76 582.1901442307692 186.76Q580.2301442307692 186.76 578.6901442307692 187.78Q577.1501442307692 188.8 576.2701442307692 190.56Q575.3901442307692 192.32 575.3901442307692 194.6Q575.3901442307692 196.8 576.2701442307692 198.58Q577.1501442307692 200.36 578.6901442307692 201.4Q580.2301442307692 202.44 582.1901442307692 202.44Z M607.7901442307692 201.72Q607.4301442307693 201.2 607.4701442307693 200.62Q607.5101442307692 200.04 608.1501442307692 199.6Q608.5501442307692 199.32 609.0901442307693 199.36Q609.6301442307692 199.4 610.0701442307693 199.88Q611.1901442307693 201.2 612.6301442307692 201.98Q614.0701442307693 202.76 616.1501442307692 202.76Q617.1101442307693 202.72 618.0701442307693 202.44Q619.0301442307692 202.16 619.6901442307692 201.45999999999998Q620.3501442307693 200.76 620.3501442307693 199.6Q620.3501442307693 198.48 619.6701442307692 197.82Q618.9901442307693 197.16 617.9101442307692 196.74Q616.8301442307693 196.32 615.5501442307692 196.0Q614.2301442307693 195.64 612.9501442307692 195.18Q611.6701442307692 194.72 610.6501442307692 194.01999999999998Q609.6301442307692 193.32 609.0101442307692 192.26Q608.3901442307692 191.2 608.3901442307692 189.68Q608.3901442307692 187.88 609.3701442307693 186.56Q610.3501442307693 185.24 612.0101442307692 184.52Q613.6701442307692 183.8 615.6301442307692 183.8Q616.7501442307693 183.8 617.9701442307693 184.06Q619.1901442307693 184.32 620.3501442307693 184.94Q621.5101442307692 185.56 622.3901442307692 186.64Q622.7501442307693 187.04 622.7901442307693 187.64Q622.8301442307693 188.24 622.2701442307692 188.72Q621.8301442307693 189.04 621.2901442307693 189.0Q620.7501442307693 188.96 620.3901442307692 188.6Q619.5501442307692 187.6 618.2901442307692 187.06Q617.0301442307692 186.52 615.5101442307692 186.52Q614.5501442307692 186.52 613.6301442307692 186.8Q612.7101442307693 187.07999999999998 612.0901442307693 187.74Q611.4701442307693 188.4 611.4701442307693 189.56Q611.5101442307692 190.64 612.1901442307692 191.32Q612.8701442307693 192.0 614.0301442307693 192.42000000000002Q615.1901442307693 192.84 616.5901442307693 193.24Q617.8701442307693 193.56 619.0501442307693 193.98000000000002Q620.2301442307693 194.4 621.1901442307692 195.07999999999998Q622.1501442307692 195.76 622.7101442307692 196.82Q623.2701442307692 197.88 623.2701442307692 199.48Q623.2701442307692 201.32 622.2301442307693 202.66Q621.1901442307693 204.0 619.4901442307693 204.7Q617.7901442307692 205.4 615.8301442307693 205.4Q613.6301442307692 205.4 611.4901442307693 204.56Q609.3501442307693 203.72 607.7901442307692 201.72Z M627.1101442307692 184.44H636.5101442307691Q637.1501442307692 184.44 637.5701442307692 184.88Q637.9901442307691 185.32 637.9901442307691 185.92Q637.9901442307691 186.56 637.5701442307692 186.98000000000002Q637.1501442307692 187.4 636.5101442307691 187.4H627.1101442307692Q626.5101442307691 187.4 626.0701442307691 186.96Q625.6301442307691 186.52 625.6301442307691 185.88Q625.6301442307691 185.28 626.0701442307691 184.86Q626.5101442307691 184.44 627.1101442307692 184.44ZM631.3101442307692 179.0Q631.9901442307691 179.0 632.4301442307692 179.45999999999998Q632.8701442307691 179.92 632.8701442307691 180.6V199.92Q632.8701442307691 200.88 633.1501442307692 201.36Q633.4301442307692 201.84 633.8901442307692 202.01999999999998Q634.3501442307692 202.2 634.7901442307692 202.2Q635.1901442307692 202.2 635.4901442307691 202.06Q635.7901442307692 201.92 636.1901442307692 201.92Q636.5901442307692 201.92 636.9301442307692 202.3Q637.2701442307692 202.68 637.2701442307692 203.28Q637.2701442307692 204.0 636.4301442307692 204.5Q635.5901442307692 205.0 634.5501442307692 205.0Q633.9901442307691 205.0 633.1701442307692 204.92000000000002Q632.3501442307692 204.84 631.5501442307691 204.4Q630.7501442307691 203.96 630.2101442307692 202.94Q629.6701442307692 201.92 629.6701442307692 200.08V180.6Q629.6701442307692 179.92 630.1501442307692 179.45999999999998Q630.6301442307691 179.0 631.3101442307692 179.0Z M659.4695192307693 184.12Q660.1495192307692 184.12 660.6095192307693 184.57999999999998Q661.0695192307693 185.04 661.0695192307693 185.72V203.36Q661.0695192307693 204.04 660.6095192307693 204.51999999999998Q660.1495192307692 205.0 659.4695192307693 205.0Q658.7495192307692 205.0 658.3095192307692 204.51999999999998Q657.8695192307692 204.04 657.8695192307692 203.36V199.56L658.6295192307692 199.48Q658.6295192307692 200.36 658.0295192307692 201.4Q657.4295192307693 202.44 656.3895192307693 203.34Q655.3495192307693 204.24 653.9295192307693 204.82Q652.5095192307692 205.4 650.8695192307692 205.4Q648.1495192307692 205.4 645.9895192307692 203.98000000000002Q643.8295192307693 202.56 642.5695192307693 200.12Q641.3095192307693 197.68 641.3095192307693 194.56Q641.3095192307693 191.4 642.5695192307693 188.98000000000002Q643.8295192307693 186.56 645.9895192307692 185.18Q648.1495192307692 183.8 650.7895192307693 183.8Q652.5095192307692 183.8 653.9895192307692 184.36Q655.4695192307693 184.92 656.5695192307693 185.88Q657.6695192307693 186.84 658.2895192307693 188.0Q658.9095192307693 189.16 658.9095192307693 190.32L657.8695192307692 190.08V185.72Q657.8695192307692 185.04 658.3095192307692 184.57999999999998Q658.7495192307692 184.12 659.4695192307693 184.12ZM651.2295192307693 202.44Q653.2295192307693 202.44 654.7695192307692 201.4Q656.3095192307693 200.36 657.1695192307693 198.58Q658.0295192307692 196.8 658.0295192307692 194.56Q658.0295192307692 192.36 657.1695192307693 190.58Q656.3095192307693 188.8 654.7695192307692 187.78Q653.2295192307693 186.76 651.2295192307693 186.76Q649.2695192307692 186.76 647.7295192307693 187.76Q646.1895192307693 188.76 645.3095192307693 190.51999999999998Q644.4295192307693 192.28 644.4295192307693 194.56Q644.4295192307693 196.8 645.2895192307692 198.58Q646.1495192307692 200.36 647.6895192307693 201.4Q649.2295192307693 202.44 651.2295192307693 202.44Z M682.4695192307693 184.0Q683.1495192307692 184.0 683.6095192307691 184.45999999999998Q684.0695192307692 184.92 684.0695192307692 185.6V203.04Q684.0695192307692 206.4 682.7495192307692 208.62Q681.4295192307692 210.84 679.2095192307693 211.92000000000002Q676.9895192307692 213.0 674.1895192307692 213.0Q672.6295192307692 213.0 671.1895192307693 212.68Q669.7495192307692 212.36 668.8295192307692 211.84Q668.0695192307692 211.48 667.7695192307692 210.94Q667.4695192307693 210.4 667.6695192307692 209.8Q667.9495192307692 209.08 668.4895192307692 208.8Q669.0295192307692 208.52 669.6295192307692 208.8Q670.2695192307692 209.08 671.4895192307692 209.58Q672.7095192307692 210.08 674.2295192307693 210.08Q676.3095192307692 210.08 677.7895192307692 209.28Q679.2695192307692 208.48 680.0695192307692 206.94Q680.8695192307692 205.4 680.8695192307692 203.12V200.28L681.3495192307693 201.28Q680.7095192307692 202.52 679.6295192307691 203.44Q678.5495192307692 204.36 677.1495192307692 204.88Q675.7495192307692 205.4 674.0695192307692 205.4Q671.7895192307692 205.4 670.2095192307693 204.42000000000002Q668.6295192307692 203.44 667.8095192307692 201.7Q666.9895192307692 199.96 666.9895192307692 197.68V185.6Q666.9895192307692 184.92 667.4495192307693 184.45999999999998Q667.9095192307692 184.0 668.5895192307692 184.0Q669.3095192307692 184.0 669.7495192307692 184.45999999999998Q670.1895192307692 184.92 670.1895192307692 185.6V196.96Q670.1895192307692 199.68 671.3895192307691 201.06Q672.5895192307692 202.44 675.1095192307693 202.44Q676.7095192307692 202.44 678.0095192307692 201.72Q679.3095192307692 201.0 680.0895192307692 199.74Q680.8695192307692 198.48 680.8695192307692 196.96V185.6Q680.8695192307692 184.92 681.3095192307692 184.45999999999998Q681.7495192307692 184.0 682.4695192307693 184.0Z M688.4295192307692 201.72Q688.0695192307693 201.2 688.1095192307693 200.62Q688.1495192307692 200.04 688.7895192307692 199.6Q689.1895192307692 199.32 689.7295192307693 199.36Q690.2695192307692 199.4 690.7095192307693 199.88Q691.8295192307693 201.2 693.2695192307692 201.98Q694.7095192307693 202.76 696.7895192307692 202.76Q697.7495192307692 202.72 698.7095192307693 202.44Q699.6695192307692 202.16 700.3295192307692 201.45999999999998Q700.9895192307692 200.76 700.9895192307692 199.6Q700.9895192307692 198.48 700.3095192307692 197.82Q699.6295192307692 197.16 698.5495192307692 196.74Q697.4695192307693 196.32 696.1895192307692 196.0Q694.8695192307692 195.64 693.5895192307692 195.18Q692.3095192307692 194.72 691.2895192307692 194.01999999999998Q690.2695192307692 193.32 689.6495192307692 192.26Q689.0295192307692 191.2 689.0295192307692 189.68Q689.0295192307692 187.88 690.0095192307692 186.56Q690.9895192307692 185.24 692.6495192307692 184.52Q694.3095192307692 183.8 696.2695192307692 183.8Q697.3895192307692 183.8 698.6095192307693 184.06Q699.8295192307693 184.32 700.9895192307692 184.94Q702.1495192307692 185.56 703.0295192307692 186.64Q703.3895192307692 187.04 703.4295192307693 187.64Q703.4695192307693 188.24 702.9095192307692 188.72Q702.4695192307693 189.04 701.9295192307693 189.0Q701.3895192307692 188.96 701.0295192307692 188.6Q700.1895192307692 187.6 698.9295192307692 187.06Q697.6695192307692 186.52 696.1495192307692 186.52Q695.1895192307692 186.52 694.2695192307692 186.8Q693.3495192307693 187.07999999999998 692.7295192307693 187.74Q692.1095192307693 188.4 692.1095192307693 189.56Q692.1495192307692 190.64 692.8295192307692 191.32Q693.5095192307692 192.0 694.6695192307693 192.42000000000002Q695.8295192307693 192.84 697.2295192307693 193.24Q698.5095192307692 193.56 699.6895192307693 193.98000000000002Q700.8695192307692 194.4 701.8295192307692 195.07999999999998Q702.7895192307692 195.76 703.3495192307691 196.82Q703.9095192307692 197.88 703.9095192307692 199.48Q703.9095192307692 201.32 702.8695192307692 202.66Q701.8295192307693 204.0 700.1295192307692 204.7Q698.4295192307692 205.4 696.4695192307693 205.4Q694.2695192307692 205.4 692.1295192307692 204.56Q689.9895192307692 203.72 688.4295192307692 201.72Z M709.5095192307691 204.96Q708.6695192307692 204.96 708.2095192307692 204.48000000000002Q707.7495192307691 204.0 707.7495192307691 203.16V202.36Q707.7495192307691 201.48 708.2095192307692 201.0Q708.6695192307692 200.52 709.5095192307691 200.52H709.8295192307692Q710.7095192307692 200.52 711.1495192307691 201.0Q711.5895192307692 201.48 711.5895192307692 202.36V203.16Q711.5895192307692 204.0 711.1495192307691 204.48000000000002Q710.7095192307692 204.96 709.8295192307692 204.96Z"/></svg>
-    <h1>A calm bookshelf for everything you read.</h1>
-    <p class="lead">Log the page you're on, keep the lines you love, and watch your shelf grow. No ads, no account — your records stay on your phone.</p>
-    <div class="stores">
-      <span class="store">App Store <small>coming soon</small></span>
-      <span class="store">Google Play <small>coming soon</small></span>
+    <h1 id="hero-title">Where every read stays.</h1>
+    <p class="lead">A calm bookshelf for everything you read. Log the page you're on, keep the lines you love, and watch your shelf grow.</p>
+    <div class="status">
+      <span class="tag"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 5v3.2l2 1.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Coming soon</span>
+      <span>App Store · Google Play</span>
     </div>
-    <div class="pills"><span class="pill">No ads</span><span class="pill">No sign-up</span><span class="pill">Works offline</span><span class="pill">English · 한국어</span></div>
+    <ul class="points"><li>No ads</li><li>No account</li><li>Works offline</li></ul>
   </div>
-
-  <div class="stage" aria-hidden="true">
-    <div class="ui float f2">
-      <div class="book" style="--c:#FAD77B">
-        <div class="mini"></div>
-        <div style="flex:1;min-width:0"><b>The Little Prince</b><small>Reading since Apr 25 · day 203</small>
-          <div class="bar" style="--c:var(--text)"><i style="width:45%"></i></div>
-          <div class="meta"><span>61 / 136p</span><b>45%</b></div></div>
-      </div>
-    </div>
-    <div class="shelfcard"><div class="shelves"><div class="shelfunit"><div class="shelfrow"><div class="spinewrap" role="button" tabindex="0" aria-label="Demian, To read"><div class="spine" style="width:32px;height:107px;background:#EB7142;color:#111827">
-    
-    
-    
-    <div class="t" style="top:24px"><span>Demian</span></div>
-    
-  </div></div><div class="spinewrap" role="button" tabindex="0" aria-label="The Little Prince, Reading"><div class="spine" style="width:29px;height:99px;background:#FAD77B;color:#111827">
-    
-    
-    
-    <div class="t cut" style="top:24px"><span>The Litt…</span></div>
-    <div class="bar" style="background:#1118274d"><i style="width:44.85294117647059%;background:#111827"></i></div>
-  </div></div><div class="spinewrap" role="button" tabindex="0" aria-label="The Old Man and the Sea, Finished"><div class="spine" style="width:29px;height:100px;background:#6E7024;color:#FFFFFF">
-    
-    <span class="mark ms" style="top:5px;color:#FFFFFF"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    
-    <div class="t cut" style="top:24px"><span>The Old…</span></div>
-    
-  </div></div><div class="spinewrap" role="button" tabindex="0" aria-label="1984, Paused" style="width:54px;display:flex;justify-content:flex-end"><div style="transform:rotate(-8deg);transform-origin:bottom left"><div class="spine" style="width:37px;height:122px;background:#A8C796;color:#111827">
-    
-    <span class="mark ms" style="top:5px;color:#111827"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M6 4v8M10 4v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-    
-    <div class="t" style="top:24px"><span>1984</span></div>
-    <div class="bar" style="background:#1118274d"><i style="width:30.043859649122805%;background:#111827"></i></div>
-  </div></div></div><div class="spinewrap" role="button" tabindex="0" aria-label="The Great Gatsby, Finished"><div class="spine" style="width:32px;height:108px;background:#96B8E0;color:#111827">
-    
-    <span class="mark ms" style="top:5px;color:#111827"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    
-    <div class="t cut" style="top:24px"><span>The Grea…</span></div>
-    
-  </div></div><div class="spinewrap" role="button" tabindex="0" aria-label="Pride and Prejudice, To read"><div class="spine" style="width:39px;height:126px;background:#B496D9;color:#111827">
-    
-    
-    
-    <div class="t cut" style="top:24px"><span>Pride and P…</span></div>
-    
-  </div></div><div class="spinewrap" role="button" tabindex="0" aria-label="The Picture of Dorian Gray, Reading"><div class="spine" style="width:29px;height:97px;background:#F4B3DC;color:#111827">
-    
-    
-    
-    <div class="t cut" style="top:24px"><span>The Pi…</span></div>
-    <div class="bar" style="background:#1118274d"><i style="width:45%;background:#111827"></i></div>
-  </div></div><div class="spinewrap" role="button" tabindex="0" aria-label="The Stranger, Finished"><div class="spine" style="width:31px;height:103px;background:#E06C8E;color:#111827">
-    
-    <span class="mark ms" style="top:5px;color:#111827"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    
-    <div class="t cut" style="top:24px"><span>The Str…</span></div>
-    
-  </div></div></div><div class="plank"></div></div><div class="shelfunit"><div class="shelfrow"><div class="spinewrap" role="button" tabindex="0" aria-label="Animal Farm, Paused"><div class="spine" style="width:30px;height:101px;background:#9C0A69;color:#FFFFFF">
-    
-    <span class="mark ms" style="top:5px;color:#FFFFFF"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M6 4v8M10 4v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-    
-    <div class="t cut" style="top:24px"><span>Animal…</span></div>
-    <div class="bar" style="background:#FFFFFF4d"><i style="width:29.761904761904763%;background:#FFFFFF"></i></div>
-  </div></div><div class="spinewrap" role="button" tabindex="0" aria-label="Brave New World, Finished"><div class="spine" style="width:35px;height:117px;background:#B8372E;color:#FFFFFF">
-    
-    <span class="mark ms" style="top:5px;color:#FFFFFF"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    
-    <div class="t cut" style="top:24px"><span>Brave New…</span></div>
-    
-  </div></div><div class="spinewrap" role="button" tabindex="0" aria-label="Crime and Punishment, To read"><div class="spine" style="width:44px;height:141px;background:#EB7142;color:#111827">
-    
-    
-    
-    <div class="t cut" style="top:24px"><span>Crime and Pu…</span></div>
-    
-  </div></div><div class="spinewrap" role="button" tabindex="0" aria-label="Hamlet, Reading" style="width:43px;display:flex;justify-content:flex-start"><div style="transform:rotate(6deg);transform-origin:bottom right"><div class="spine" style="width:31px;height:106px;background:#FAD77B;color:#111827">
-    
-    
-    
-    <div class="t" style="top:24px"><span>Hamlet</span></div>
-    <div class="bar" style="background:#1118274d"><i style="width:44.827586206896555%;background:#111827"></i></div>
-  </div></div></div><div class="spinewrap" role="button" tabindex="0" aria-label="Moby-Dick, Finished"><div class="spine" style="width:48px;height:153px;background:#6E7024;color:#FFFFFF">
-    
-    <span class="mark ms" style="top:5px;color:#FFFFFF"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    
-    <div class="t" style="top:24px"><span>Moby-Dick</span></div>
-    
-  </div></div><div class="spinewrap" role="button" tabindex="0" aria-label="Frankenstein, Paused"><div class="spine" style="width:34px;height:113px;background:#A8C796;color:#111827">
-    
-    <span class="mark ms" style="top:5px;color:#111827"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M6 4v8M10 4v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-    
-    <div class="t cut" style="top:24px"><span>Frankens…</span></div>
-    <div class="bar" style="background:#1118274d"><i style="width:29.878048780487802%;background:#111827"></i></div>
-  </div></div><div class="spinewrap" role="button" tabindex="0" aria-label="Walden, Finished"><div class="spine" style="width:36px;height:119px;background:#96B8E0;color:#111827">
-    
-    <span class="mark ms" style="top:5px;color:#111827"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    
-    <div class="t" style="top:24px"><span>Walden</span></div>
-    
-  </div></div></div><div class="plank"></div></div></div></div>
-    <div class="ui float f1">
-      <p class="q serif"><mark style="--pen:var(--pen-b)">So we beat on,</mark> boats against the current, borne back ceaselessly into the past.</p>
-      <div class="qsrc" style="--c:#96B8E0"><i></i>The Great Gatsby · 264p</div>
-    </div>
+  <div class="hero-shelf" id="heroShelf">
+    <p class="sr">Illustration: a bookshelf with colorful book spines, as drawn in the app.</p>
+    <div class="zoom" aria-hidden="true"><div class="shelves"><div><div class="shelfrow"><div class="spinewrap" style="--i:0"><div class="spine" style="width:32px;height:107px;background:#EB7142;color:#111827"><div class="t" style="top:24px"><span>Demian</span></div></div></div><div class="spinewrap" style="--i:1"><div class="spine" style="width:29px;height:99px;background:#FAD77B;color:#111827"><div class="t cut" style="top:24px"><span>The Litt…</span></div><div class="bar" style="background:#1118274d"><i style="width:44.85294117647059%;background:#111827"></i></div></div></div><div class="spinewrap" style="--i:2"><div class="spine" style="width:29px;height:100px;background:#6E7024;color:#FFFFFF"><span class="mark" style="top:5px;color:#FFFFFF"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="t cut" style="top:24px"><span>The Old…</span></div></div></div><div class="spinewrap" style="--i:3;width:54px;display:flex;justify-content:flex-end"><div style="transform:rotate(-8deg);transform-origin:bottom left"><div class="spine" style="width:37px;height:122px;background:#A8C796;color:#111827"><span class="mark" style="top:5px;color:#111827"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M6 4v8M10 4v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div class="t" style="top:24px"><span>1984</span></div><div class="bar" style="background:#1118274d"><i style="width:30.043859649122805%;background:#111827"></i></div></div></div></div><div class="spinewrap" style="--i:4"><div class="spine" style="width:32px;height:108px;background:#96B8E0;color:#111827"><span class="mark" style="top:5px;color:#111827"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="t cut" style="top:24px"><span>The Grea…</span></div></div></div><div class="spinewrap" style="--i:5"><div class="spine" style="width:39px;height:126px;background:#B496D9;color:#111827"><div class="t cut" style="top:24px"><span>Pride and P…</span></div></div></div><div class="spinewrap" style="--i:6"><div class="spine" style="width:29px;height:97px;background:#F4B3DC;color:#111827"><div class="t cut" style="top:24px"><span>The Pi…</span></div><div class="bar" style="background:#1118274d"><i style="width:45%;background:#111827"></i></div></div></div><div class="spinewrap" style="--i:7"><div class="spine" style="width:31px;height:103px;background:#E06C8E;color:#111827"><span class="mark" style="top:5px;color:#111827"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="t cut" style="top:24px"><span>The Str…</span></div></div></div></div><div class="plank"></div></div><div><div class="shelfrow"><div class="spinewrap" style="--i:8"><div class="spine" style="width:30px;height:101px;background:#9C0A69;color:#FFFFFF"><span class="mark" style="top:5px;color:#FFFFFF"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M6 4v8M10 4v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div class="t cut" style="top:24px"><span>Animal…</span></div><div class="bar" style="background:#FFFFFF4d"><i style="width:29.761904761904763%;background:#FFFFFF"></i></div></div></div><div class="spinewrap" style="--i:9"><div class="spine" style="width:35px;height:117px;background:#B8372E;color:#FFFFFF"><span class="mark" style="top:5px;color:#FFFFFF"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="t cut" style="top:24px"><span>Brave New…</span></div></div></div><div class="spinewrap" style="--i:10"><div class="spine" style="width:44px;height:141px;background:#EB7142;color:#111827"><div class="t cut" style="top:24px"><span>Crime and Pu…</span></div></div></div><div class="spinewrap" style="--i:11;width:43px;display:flex;justify-content:flex-start"><div style="transform:rotate(6deg);transform-origin:bottom right"><div class="spine" style="width:31px;height:106px;background:#FAD77B;color:#111827"><div class="t" style="top:24px"><span>Hamlet</span></div><div class="bar" style="background:#1118274d"><i style="width:44.827586206896555%;background:#111827"></i></div></div></div></div><div class="spinewrap" style="--i:12"><div class="spine" style="width:48px;height:153px;background:#6E7024;color:#FFFFFF"><span class="mark" style="top:5px;color:#FFFFFF"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="t" style="top:24px"><span>Moby-Dick</span></div></div></div><div class="spinewrap" style="--i:13"><div class="spine" style="width:34px;height:113px;background:#A8C796;color:#111827"><span class="mark" style="top:5px;color:#111827"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M6 4v8M10 4v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div class="t cut" style="top:24px"><span>Frankens…</span></div><div class="bar" style="background:#1118274d"><i style="width:29.878048780487802%;background:#111827"></i></div></div></div><div class="spinewrap last" style="--i:14"><div class="spine" style="width:36px;height:119px;background:#96B8E0;color:#111827"><span class="mark" style="top:5px;color:#111827"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="t" style="top:24px"><span>Walden</span></div></div></div></div><div class="plank"></div></div></div></div>
   </div>
 </div></section>
 
-<section class="block" id="features"><div class="wrap">
-  <p class="kicker">What's inside</p>
-  <h2>Everything you read, in one quiet place.</h2>
-  <p class="intro">No feeds, no streaks to protect. Just your books, the pages you've turned and the lines worth keeping.</p>
+<section id="features" aria-labelledby="f-title"><div class="wrap">
+  <div class="sec-head reveal">
+    <h2 id="f-title">Everything you read,<br>in one quiet place.</h2>
+    <p class="lead">No feeds and no streaks to protect. Just your books, the pages you've turned and the lines worth keeping.</p>
+  </div>
 
-  <div class="bento">
-    <div class="tile t-shelf">
-      <div><h3>Every book, a spine on your shelf.</h3><p>Search by title, author or ISBN — or add one by hand. Drag to reorder, or sort by title, date or series.</p></div>
-      <div class="push shelves side" aria-hidden="true"><div class="shelfunit"><div class="shelfrow"><div class="spinewrap" role="button" tabindex="0" aria-label="Jane Eyre, To read"><div class="spine" style="width:42px;height:135px;background:#B496D9;color:#111827">
-    
-    
-    
-    <div class="t" style="top:24px"><span>Jane Eyre</span></div>
-    
-  </div></div><div class="spinewrap" role="button" tabindex="0" aria-label="Wuthering Heights, Reading"><div class="spine" style="width:38px;height:124px;background:#F4B3DC;color:#111827">
-    
-    
-    
-    <div class="t cut" style="top:24px"><span>Wuthering…</span></div>
-    <div class="bar" style="background:#1118274d"><i style="width:45%;background:#111827"></i></div>
-  </div></div><div class="spinewrap" role="button" tabindex="0" aria-label="Anna Karenina, Finished"><div class="spine" style="width:50px;height:154px;background:#E06C8E;color:#111827">
-    
-    <span class="mark ms" style="top:5px;color:#111827"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    
-    <div class="t" style="top:24px"><span>Anna Karenina</span></div>
-    
-  </div></div><div class="spinewrap" role="button" tabindex="0" aria-label="Don Quixote, Paused" style="width:63px;display:flex;justify-content:flex-end"><div style="transform:rotate(-6deg);transform-origin:bottom left"><div class="spine" style="width:47px;height:150px;background:#9C0A69;color:#FFFFFF">
-    
-    <span class="mark ms" style="top:5px;color:#FFFFFF"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M6 4v8M10 4v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-    
-    <div class="t" style="top:24px"><span>Don Quixote</span></div>
-    <div class="bar" style="background:#FFFFFF4d"><i style="width:30%;background:#FFFFFF"></i></div>
-  </div></div></div><div class="spinewrap" role="button" tabindex="0" aria-label="The Sorrows of Young Werther, Finished"><div class="spine" style="width:31px;height:104px;background:#B8372E;color:#FFFFFF">
-    
-    <span class="mark ms" style="top:5px;color:#FFFFFF"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    
-    <div class="t cut" style="top:24px"><span>The Sor…</span></div>
-    
-  </div></div><div class="spinewrap" role="button" tabindex="0" aria-label="Beneath the Wheel, To read" style="width:43px;display:flex;justify-content:flex-end"><div style="transform:rotate(-5deg);transform-origin:bottom left"><div class="spine" style="width:33px;height:109px;background:#EB7142;color:#111827">
-    
-    
-    
-    <div class="t cut" style="top:24px"><span>Beneath…</span></div>
-    
-  </div></div></div><div class="spinewrap" role="button" tabindex="0" aria-label="The Analects, Reading"><div class="spine" style="width:31px;height:104px;background:#FAD77B;color:#111827">
-    
-    
-    
-    <div class="t cut" style="top:24px"><span>The Ana…</span></div>
-    
-  </div></div></div><div class="plank"></div></div><div class="shelfunit"><div class="shelfrow"><div class="spinewrap" role="button" tabindex="0" aria-label="Faust, Finished"><div class="spine" style="width:41px;height:132px;background:#6E7024;color:#FFFFFF">
-    
-    <span class="mark ms" style="top:5px;color:#FFFFFF"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    
-    <div class="t" style="top:24px"><span>Faust</span></div>
-    
-  </div></div><div class="spinewrap" role="button" tabindex="0" aria-label="Les Misérables, Paused"><div class="spine" style="width:50px;height:154px;background:#A8C796;color:#111827">
-    
-    <span class="mark ms" style="top:5px;color:#111827"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M6 4v8M10 4v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-    
-    <div class="t" style="top:24px"><span>Les Misérables</span></div>
-    <div class="bar" style="background:#1118274d"><i style="width:30%;background:#111827"></i></div>
-  </div></div><div class="spinewrap" role="button" tabindex="0" aria-label="The Scarlet Letter, Finished"><div class="spine" style="width:34px;height:113px;background:#96B8E0;color:#111827">
-    
-    <span class="mark ms" style="top:5px;color:#111827"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    
-    <div class="t cut" style="top:24px"><span>The Scarl…</span></div>
-    
-  </div></div><div class="spinewrap" role="button" tabindex="0" aria-label="Madame Bovary, To read"><div class="spine" style="width:36px;height:119px;background:#B496D9;color:#111827">
-    
-    
-    
-    <div class="t cut" style="top:24px"><span>Madame B…</span></div>
-    
-  </div></div><div class="spinewrap" role="button" tabindex="0" aria-label="Père Goriot, Reading" style="width:46px;display:flex;justify-content:flex-start"><div style="transform:rotate(5deg);transform-origin:bottom right"><div class="spine" style="width:35px;height:116px;background:#F4B3DC;color:#111827">
-    
-    
-    
-    <div class="t" style="top:24px"><span>Père Goriot</span></div>
-    <div class="bar" style="background:#1118274d"><i style="width:45%;background:#111827"></i></div>
-  </div></div></div><div class="spinewrap" role="button" tabindex="0" aria-label="The Odyssey, Finished"><div class="spine" style="width:40px;height:129px;background:#E06C8E;color:#111827">
-    
-    <span class="mark ms" style="top:5px;color:#111827"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    
-    <div class="t" style="top:24px"><span>The Odyssey</span></div>
-    
-  </div></div><div class="spinewrap" role="button" tabindex="0" aria-label="The Divine Comedy, Paused" style="width:61px;display:flex;justify-content:flex-end"><div style="transform:rotate(-7deg);transform-origin:bottom left"><div class="spine" style="width:43px;height:140px;background:#9C0A69;color:#FFFFFF">
-    
-    <span class="mark ms" style="top:5px;color:#FFFFFF"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M6 4v8M10 4v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-    
-    <div class="t cut" style="top:24px"><span>The Divine Co…</span></div>
-    <div class="bar" style="background:#FFFFFF4d"><i style="width:30%;background:#FFFFFF"></i></div>
-  </div></div></div></div><div class="plank"></div></div></div>
-    </div>
-
-    <div class="tile t-log">
-      <div><h3>Just the page you're on.</h3><p>Type it in. pagemoor works out how much you read.</p></div>
-      <div class="ui push" aria-hidden="true">
-        <div class="logbox"><span style="font-weight:600">Page you're on</span><span class="pagein"><span>61</span>/ 136p</span></div>
-        <div class="bar" style="--c:var(--text);margin-top:14px"><i style="width:45%"></i></div>
-        <div class="meta"><span>Pages read this time</span><span class="plus">+12p</span></div>
-        <div class="btnrow"><span class="btn">Finished</span><span class="btn solid">Save</span></div>
-      </div>
-    </div>
-
-    <div class="tile t-quote">
-      <div><h3>Keep the lines that stayed with you.</h3><p>Save a sentence with its page, then mark the words that matter with a highlighter in your theme's colors.</p></div>
-      <div class="ui push" aria-hidden="true">
-        <p class="q serif"><mark style="--pen:var(--pen-y)">I went to the woods because I wished to live deliberately,</mark> to front only the essential facts of life.</p>
-        <div class="qsrc" style="--c:#96B8E0"><i></i>Walden · 90p</div>
-        <div style="border-top:1px solid var(--line);margin:14px 0"></div>
-        <p class="q serif">It is a truth <mark style="--pen:var(--pen-p)">universally acknowledged</mark>, that a single man in possession of a good fortune must be in want of a wife.</p>
-        <div class="qsrc" style="--c:#B496D9"><i></i>Pride and Prejudice · 1p</div>
-      </div>
-    </div>
-
-    <div class="tile t-stats">
-      <div><h3>Your year at a glance.</h3><p>Books finished, pages read and reading days — quietly counted, never nagging.</p></div>
-      <div class="push" aria-hidden="true" style="display:grid;gap:10px">
-        <div class="kpis">
-          <div class="kpi"><small>Books finished</small><b>12<em>books</em></b></div>
-          <div class="kpi"><small>Pages read</small><b>11,248<em>p</em></b></div>
-          <div class="kpi"><small>Reading days</small><b>90<em>days</em></b></div>
+  <div class="features">
+    <article class="feat reveal">
+      <div class="panel" aria-hidden="true">
+        <div class="legend">
+          <figure><div class="spine" style="width:32px;height:118px;background:#FAD77B;color:#111827"><div class="t" style="top:24px"><span>The Little Prince</span></div><div class="bar" style="background:#1118274d"><i style="width:45%;background:#111827"></i></div></div><div class="plank"></div><figcaption>Reading</figcaption></figure><figure><div class="spine" style="width:34px;height:128px;background:#6E7024;color:#FFFFFF"><span class="mark" style="top:5px;color:#FFFFFF"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="t" style="top:24px"><span>Moby-Dick</span></div></div><div class="plank"></div><figcaption>Finished</figcaption></figure><figure><div class="spine" style="width:30px;height:110px;background:#96B8E0;color:#111827"><span class="mark" style="top:5px;color:#111827"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M6 4v8M10 4v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div class="t" style="top:24px"><span>Hamlet</span></div></div><div class="plank"></div><figcaption>Paused</figcaption></figure><figure><div class="spine" style="width:30px;height:122px;background:#E06C8E;color:#111827"><div class="t" style="top:24px"><span>Emma</span></div></div><div class="plank"></div><figcaption>To read</figcaption></figure>
         </div>
-        <div class="ui" style="padding:14px 14px 10px">
-          <div class="months"><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i style="--v:55%"></i><i style="--v:85%"></i><i style="--v:55%"></i><i style="--v:85%"></i><i style="--v:85%"></i><i style="--v:85%"></i><i style="--v:28%"></i><i style="--v:28%"></i></div>
+      </div>
+      <div class="txt"><h3>Your shelf, at a glance</h3><p>Every book is a spine. See what you're reading, what you've finished and what's on pause — sort it your way.</p></div>
+    </article>
+
+    <article class="feat reveal" style="--d:80ms">
+      <div class="panel" aria-hidden="true">
+        <div class="prog">
+          <div class="row"><b>Page you're on</b><span class="pagein"><span>61</span>/ 136p</span></div>
+          <div class="track"><i></i></div>
+          <div class="meta"><span>Pages read this time</span><b>+12p</b></div>
+        </div>
+      </div>
+      <div class="txt"><h3>Just the page you're on</h3><p>Type a page number. pagemoor works out how much you read and keeps the rhythm for you.</p></div>
+    </article>
+
+    <article class="feat reveal">
+      <div class="panel" aria-hidden="true">
+        <blockquote class="quote serif" style="margin:0">
+          <p><mark style="--pen:var(--pen-y)">I went to the woods because I wished to live deliberately,</mark> to front only the essential facts of life.</p>
+          <cite>Walden · p. 90</cite>
+        </blockquote>
+      </div>
+      <div class="txt"><h3>Lines worth keeping</h3><p>Save a sentence with its page, then highlight the words that matter in your shelf's colors.</p></div>
+    </article>
+
+    <article class="feat reveal" style="--d:80ms">
+      <div class="panel" aria-hidden="true">
+        <div class="stats">
+          <div class="nums">
+            <div><small>Finished</small><b>12<em>books</em></b></div>
+            <div><small>Pages read</small><b>11,248</b></div>
+            <div><small>Reading days</small><b>90</b></div>
+          </div>
+          <div class="months"><i class="z" style="--n:0"></i><i class="z" style="--n:1"></i><i class="z" style="--n:2"></i><i class="z" style="--n:3"></i><i style="--v:55%;--n:4"></i><i style="--v:85%;--n:5"></i><i style="--v:55%;--n:6"></i><i style="--v:85%;--n:7"></i><i style="--v:85%;--n:8"></i><i style="--v:85%;--n:9"></i><i style="--v:28%;--n:10"></i><i style="--v:28%;--n:11"></i></div>
           <div class="mlab"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div>
         </div>
       </div>
-    </div>
+      <div class="txt"><h3>Your year in reading</h3><p>Books finished, pages read and reading days, quietly counted. Never nagging.</p></div>
+    </article>
+  </div>
 
-    <div class="tile t-reread">
-      <div><h3>Rereads count, too.</h3><p>Each read is its own round, with a one-line memory when you finish.</p></div>
-      <div class="ui push rounds" aria-hidden="true">
-        <div class="round"><span class="dot">1</span><div><b>Read #1 · 2019</b><em>"Read it on a long train ride."</em></div></div>
-        <div class="round"><span class="dot">2</span><div><b>Read #2 · 2026</b><small>Reading now · 45%</small></div></div>
-      </div>
+  <div class="more">
+    <div class="reveal">
+      <svg class="ico" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.5A8.5 8.5 0 0 0 6.6 8.2M6 16.5a8.5 8.5 0 0 0 15.4 3.3"/><path d="M6 4.5v4h4M22 23.5v-4h-4"/></svg>
+      <h3>Rereads</h3><p>Every read of a book is its own round, with a one-line memory when you finish.</p>
     </div>
-
-    <div class="tile t-mark">
-      <div><h3>Bookmarks along the way.</h3><p>Little milestones you collect as you read — no pressure, no streaks.</p></div>
-      <div class="push marks" aria-hidden="true">
-        <span class="bm" style="--c:#E06C8E"></span><span class="bm" style="--c:#FAD77B"></span><span class="bm" style="--c:#A8C796"></span><span class="bm" style="--c:#96B8E0"></span><span class="bm off"></span>
-      </div>
+    <div class="reveal" style="--d:80ms">
+      <svg class="ico" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><g class="ribbon"><path d="M8 4h12v20l-6-4.5L8 24z"/></g></svg>
+      <h3>Bookmarks</h3><p>Sixteen little milestones to collect as you read — finishing, rereading, a whole series and more.</p>
     </div>
-
-    <div class="tile t-zone">
-      <div><h3>Shelves your way.</h3><p>Group books into your own sections, and keep a series together.</p></div>
-      <div class="push zones" aria-hidden="true">
-        <div class="zone"><small>COZY NIGHTS</small><div class="zrow"><i style="--c:#FAD77B;--h:44px"></i><i style="--c:#F4B3DC;--h:52px;--w:18px"></i><i style="--c:#96B8E0;--h:40px"></i><i style="--c:#A8C796;--h:48px"></i><i style="--c:#B496D9;--h:46px;--w:18px"></i></div></div>
-        <div class="zone"><small>HARRY POTTER · 3 / 7</small><div class="zrow"><i style="--c:#B8372E;--h:50px"></i><i style="--c:#B8372E;--h:50px;--w:18px"></i><i style="--c:#B8372E;--h:50px;--w:20px"></i></div></div>
-      </div>
+    <div class="reveal" style="--d:160ms">
+      <svg class="ico" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5h20M4 23.5h20"/><path d="M6.5 11.5V5h3v6.5M11 11.5V6.5h3v5M17 11.5V4h3.5v7.5M6.5 23.5V17h3v6.5M11 23.5v-5.5h3v5.5"/></svg>
+      <h3>Collections</h3><p>Split your shelf into your own sections, and keep a series together.</p>
     </div>
   </div>
 </div></section>
 
-<section class="block"><div class="wrap">
-  <p class="kicker">Private by design</p>
-  <h2>Your reading is yours.</h2>
-  <p class="intro">No account, no tracking, no ads. Everything stays on your device, and you can export a backup file whenever you like.</p>
-  <div class="three">
-    <div class="card"><h3><span class="sw" style="background:var(--c6)"></span>On your phone</h3><p>Your shelf, records and quotes are stored only on your device.</p></div>
-    <div class="card"><h3><span class="sw" style="background:var(--c7)"></span>Backup anytime</h3><p>Export a backup file and bring it to your next phone.</p></div>
-    <div class="card"><h3><span class="sw" style="background:var(--c8)"></span>Book search only</h3><p>Only your search words are sent, to look up book details.</p></div>
+<section aria-labelledby="p-title" style="padding-top:0"><div class="wrap">
+  <div class="sec-head reveal">
+    <h2 id="p-title">Your reading is yours.</h2>
+    <p class="lead">pagemoor has no server for your records. Nothing to sign up for, nothing to sync.</p>
+  </div>
+  <div class="priv">
+    <div class="reveal"><h3>On your device</h3><p>Your shelf, reading records and quotes are stored only on your phone.</p></div>
+    <div class="reveal" style="--d:80ms"><h3>No account</h3><p>No sign-up, no ads, no tracking. Book search sends only the words you type.</p></div>
+    <div class="reveal" style="--d:160ms"><h3>Back up to a file</h3><p>Export a backup file whenever you like and bring it to your next phone. Nothing is backed up automatically.</p></div>
   </div>
 </div></section>
 
-<section class="block" id="support"><div class="wrap">
-  <p class="kicker">Support</p>
-  <h2>Need a hand?</h2>
-  <p class="intro">Email <a href="mailto:atelieroddmorrow@gmail.com">atelieroddmorrow@gmail.com</a>. Please include your device and app version.</p>
-  <div class="three">
-    <div class="card"><h3>Restore Pro</h3><p>Settings › Restore Purchase, signed in to the same Apple ID or Google account you used to buy Pro.</p></div>
-    <div class="card"><h3>Switching phones</h3><p>Your records live only on your device. Export a backup in Settings › Data before you switch.</p></div>
-    <div class="card"><h3>Book details</h3><p>Book data comes from <a href="https://openlibrary.org">Open Library</a>. If something looks wrong, you can edit it in the app.</p></div>
+<section id="pro" aria-labelledby="pro-title" style="padding-top:0"><div class="wrap">
+  <div class="sec-head reveal">
+    <h2 id="pro-title">Free to start.<br>Pay once for more.</h2>
+    <p class="lead">Every recording feature is free. Pro is a one-time purchase — no subscription.</p>
+  </div>
+  <div class="plans">
+    <div class="plan reveal">
+      <div class="head"><h3>Free</h3><span>Up to 30 books</span></div>
+      <ul>
+        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Log pages, rereads and one-line memories</li>
+        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Quotes and highlights</li>
+        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Reading stats and bookmarks</li>
+        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Collections and series</li>
+        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Share your shelf as an image</li>
+        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Neon shelf palette</li>
+      </ul>
+    </div>
+    <div class="plan pro reveal" style="--d:80ms">
+      <div class="head"><h3>Pro</h3><span>One-time purchase</span></div>
+      <ul>
+        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Unlimited books</li>
+        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Modern, Rainbow and My covers palettes</li>
+        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Pick your own spine colors</li>
+        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>A reading chronicle, shelf by shelf, for every year</li>
+        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Compare rereads, quote cards and rediscovering quotes</li>
+      </ul>
+      <p class="note">Restore it on any device signed in to the same Apple ID or Google account.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="support" aria-labelledby="s-title" style="padding-top:0"><div class="wrap support">
+  <div class="reveal">
+    <h2 id="s-title">Need a hand?</h2>
+    <p class="lead" style="margin-top:16px">Write to us and include your device and app version.</p>
+    <a class="mail" href="mailto:atelieroddmorrow@gmail.com">atelieroddmorrow@gmail.com</a>
+  </div>
+  <div class="faq reveal" style="--d:80ms">
+    <div><h3>Restore Pro</h3><p>Settings › Restore Purchase, signed in to the same Apple ID or Google account you used to buy Pro.</p></div>
+    <div><h3>Switching phones</h3><p>Your records live only on your device. Export a backup in Settings › Data before you switch.</p></div>
+    <div><h3>Book details look wrong?</h3><p>Book details come from public book databases. You can edit any book's details in the app.</p></div>
   </div>
 </div></section>
 </main>
 
 <footer><div class="wrap">
   <span>© 2026 Atelier Oddmorrow</span>
-  <nav><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="mailto:atelieroddmorrow@gmail.com">Contact</a></nav>
+  <nav aria-label="Legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="mailto:atelieroddmorrow@gmail.com">Contact</a></nav>
 </div></footer>
+
+<script>
+(function(){
+  var shelf=document.getElementById('heroShelf');
+  requestAnimationFrame(function(){shelf.classList.add('go')});
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
 </body>
 </html>
