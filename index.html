@@ -13,13 +13,13 @@
 <script>document.documentElement.classList.add('js')</script>
 <style>
 :root{
-  --bg:#FFFFFF;--tint:#F8F8F6;--text:#111827;--sub:#4B5563;--faint:#6B7280;--line:#ECEDF0;--edge:#D5D8DD;--brand:#0E2142;--ctl:#111827;--ctl-ink:#FFFFFF;--track:#E9EBEF;
+  --bg:#FFFFFF;--tint:#F8F8F6;--text:#111827;--sub:#4B5563;--faint:#5D6573;--line:#ECEDF0;--edge:#D5D8DD;--brand:#0E2142;--ctl:#111827;--ctl-ink:#FFFFFF;--track:#E9EBEF;
   --plank:#E3E7ED;--plank-edge:#CDD3DB;
   --pen-y:rgba(250,215,123,.9);--pen-b:rgba(150,184,224,.62);
   --ease:cubic-bezier(.22,.61,.36,1);
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0F1115;--tint:#14171C;--text:#E8EAEE;--sub:#B4BAC4;--faint:#8D95A1;--line:#21252C;--edge:#363C47;--brand:#E8EAEE;--ctl:#E8EAEE;--ctl-ink:#0F1115;--track:#272C35;
+  --bg:#0F1115;--tint:#14171C;--text:#E8EAEE;--sub:#B4BAC4;--faint:#A0A7B2;--line:#21252C;--edge:#363C47;--brand:#E8EAEE;--ctl:#E8EAEE;--ctl-ink:#0F1115;--track:#272C35;
   --plank:#2B313C;--plank-edge:#3A4250;
   --pen-y:rgba(250,215,123,.42);--pen-b:rgba(150,184,224,.42)}}
 *{box-sizing:border-box}
@@ -54,11 +54,11 @@ p{margin:0}
 .status{margin-top:32px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--sub)}
 .status .tag{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;background:var(--tint);color:var(--text);font-weight:600}
 .status .tag svg{width:16px;height:16px}
-.points{display:flex;gap:20px;flex-wrap:wrap;margin-top:20px;font-size:14px;color:var(--faint);list-style:none;padding:0}
+.points{display:flex;gap:20px;flex-wrap:wrap;margin-top:20px;font-size:14px;color:var(--sub);list-style:none;padding:0}
 .points li{display:flex;align-items:center;gap:6px}
 .points li::before{content:"";width:4px;height:4px;border-radius:50%;background:currentColor}
 .hero-shelf{justify-self:center;width:max-content}
-.hero-shelf .zoom{zoom:1.28}
+.hero-shelf .zoom{zoom:1.41}
 
 /* app shelf (same drawing as the app) */
 .shelves{display:flex;flex-direction:column;gap:22px}
@@ -93,14 +93,15 @@ section{padding:104px 0}
 .legend .spine{margin:0 auto}
 
 /* progress panel */
-.prog{width:100%;max-width:340px}
-.prog .row{display:flex;justify-content:space-between;align-items:center;font-size:15px}
+.prog{width:100%;max-width:360px}
+.prog .row{display:flex;justify-content:space-between;align-items:center;font-size:16px}
 .prog .row b{font-weight:600}
 .pagein{display:inline-flex;align-items:center;gap:8px;color:var(--sub)}
-.pagein span{display:inline-block;min-width:68px;height:40px;line-height:38px;border:1.5px solid var(--ctl);border-radius:12px;text-align:right;padding:0 12px;color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
-.track{height:6px;border-radius:3px;background:var(--track);overflow:hidden;margin:20px 0 8px}
-.track i{display:block;height:100%;width:45%;background:var(--ctl);border-radius:3px;transform-origin:left}
-.prog .meta{display:flex;justify-content:space-between;font-size:13px;color:var(--sub)}
+.pagein span{display:inline-block;min-width:80px;height:48px;line-height:45px;border:1.5px solid var(--ctl);border-radius:12px;text-align:right;padding:0 14px;color:var(--text);font-weight:650;font-size:22px;font-variant-numeric:tabular-nums}
+.track{height:8px;border-radius:4px;background:var(--track);overflow:hidden;margin:20px 0 8px}
+.track i{display:block;height:100%;width:45%;background:var(--ctl);border-radius:4px;transform-origin:left}
+.prog .meta{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--sub)}
+.prog .meta b{font-size:18px}
 .prog .meta b{color:var(--text);font-variant-numeric:tabular-nums}
 
 /* quote panel */
@@ -112,13 +113,13 @@ section{padding:104px 0}
 /* stats panel */
 .stats{width:100%;max-width:380px}
 .nums{display:flex;gap:32px;margin-bottom:24px}
-.nums div small{display:block;font-size:12px;color:var(--sub)}
+.nums div small{display:block;font-size:13px;color:var(--sub)}
 .nums div b{font-size:30px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .nums div b em{font-style:normal;font-size:13px;font-weight:600;color:var(--sub);margin-left:3px;letter-spacing:0}
 .months{display:flex;align-items:flex-end;gap:6px;height:88px;border-bottom:1px solid var(--line)}
 .months i{flex:1;height:var(--v);background:#EB7142;border-radius:3px 3px 0 0;transform-origin:bottom}
 .months i.z{height:2px;background:var(--track)}
-.mlab{display:flex;gap:6px;margin-top:6px;font-size:10px;color:var(--faint)}
+.mlab{display:flex;gap:6px;margin-top:6px;font-size:11px;color:var(--sub)}
 .mlab span{flex:1;text-align:center}
 
 /* more features */
@@ -162,27 +163,28 @@ footer nav a:hover{color:var(--text)}
 
 /* ---------- motion ---------- */
 @keyframes nudge{0%,100%{transform:none}45%{transform:translateY(-4px)}}
-@keyframes tilt{0%,100%{transform:none}45%{transform:rotate(4deg)}}
+@keyframes tilt{0%,100%{transform:none}40%{transform:rotate(4deg)}}
 @keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes paint{from{background-size:0 100%}to{background-size:100% 100%}}
 @keyframes dip{0%,100%{transform:none}45%{transform:translateY(3px)}}
 
-/* hero: books are on the shelf from the first frame; each lifts 4px and settles in order, the last one tips 4deg and returns */
-.hero-shelf.go .spinewrap{animation:nudge .42s var(--ease) calc(var(--i) * 40ms + 150ms) 1 backwards}
-.hero-shelf.go .spinewrap.last{animation:none}
-.hero-shelf.go .last .spine{transform-origin:bottom right;animation:tilt .7s var(--ease) calc(var(--i) * 40ms + 150ms) 1 backwards}
+/* hero: every book is on the shelf from the first frame. Only the last book tips 4deg and returns; its neighbour lifts 2px. 600ms total, once. */
+@keyframes lift{0%,100%{transform:none}45%{transform:translateY(-2px)}}
+.hero-shelf.go .last .spine{transform-origin:bottom right;animation:tilt .6s var(--ease) .15s 1 backwards}
+.hero-shelf.go .near .spine{animation:lift .5s var(--ease) .2s 1 backwards}
 
 .js .reveal{opacity:0}
 .js .reveal.in{animation:rise .35s ease-out var(--d,0ms) both}
 .js .reveal .track i{transform:scaleX(0)}
-.js .reveal.in .track i{animation:fill .65s ease-out .2s both}
+.js .reveal.in .track i{animation:fill .65s ease-out .15s both}
 .js .reveal .months i{transform:scaleY(0)}
-.js .reveal.in .months i{animation:grow .5s ease-out both;animation-delay:calc(var(--n) * 30ms + 150ms)}
+.js .reveal.in .months i{animation:grow .45s ease-out both;animation-delay:calc(var(--n) * 25ms + 150ms)}
 .js .reveal .quote mark{background-size:0 100%}
 .js .reveal.in .quote mark{animation:paint .7s ease-out .2s both}
 .js .reveal.in .ribbon{animation:dip .45s var(--ease) .3s both}
+.js .reveal.in .legend figure:first-child .spine{animation:lift .5s var(--ease) .25s 1 backwards}
 
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
@@ -195,15 +197,16 @@ footer nav a:hover{color:var(--text)}
 /* ---------- responsive ---------- */
 @media (max-width:960px){
   .hero .wrap{grid-template-columns:1fr;gap:56px}
-  .hero-shelf .zoom{zoom:1.1}
+  .hero-shelf .zoom{zoom:1.2}
   .sec-head{grid-template-columns:1fr;gap:16px}
   .sec-head .lead{justify-self:start}
 }
 @media (max-width:760px){
   .wrap{padding:0 20px}
-  .hero{padding:24px 0 52px}
+  .hero{padding:24px 0 36px}
   .hero .wrap{gap:40px}
   section{padding:52px 0}
+  section.after-hero{padding-top:40px}
   .hero-shelf{justify-self:stretch;width:auto}
   .hero-shelf .zoom{zoom:1;width:max-content;margin:0 auto}
   .lead{font-size:17px}
@@ -246,12 +249,12 @@ footer nav a:hover{color:var(--text)}
   </div>
   <div class="hero-shelf" id="heroShelf">
     <p class="sr">Illustration: a bookshelf with colorful book spines, as drawn in the app.</p>
-    <div class="zoom" id="heroZoom" aria-hidden="true"><div class="shelves"><div><div class="shelfrow"><div class="spinewrap" style="--i:0"><div class="spine" style="width:32px;height:107px;background:#EB7142;color:#111827"><div class="t" style="top:24px"><span>Demian</span></div></div></div><div class="spinewrap" style="--i:1"><div class="spine" style="width:29px;height:99px;background:#FAD77B;color:#111827"><div class="t cut" style="top:24px"><span>The Litt…</span></div><div class="bar" style="background:#1118274d"><i style="width:44.85294117647059%;background:#111827"></i></div></div></div><div class="spinewrap" style="--i:2"><div class="spine" style="width:29px;height:100px;background:#6E7024;color:#FFFFFF"><span class="mark" style="top:5px;color:#FFFFFF"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="t cut" style="top:24px"><span>The Old…</span></div></div></div><div class="spinewrap" style="--i:3;width:54px;display:flex;justify-content:flex-end"><div style="transform:rotate(-8deg);transform-origin:bottom left"><div class="spine" style="width:37px;height:122px;background:#A8C796;color:#111827"><span class="mark" style="top:5px;color:#111827"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M6 4v8M10 4v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div class="t" style="top:24px"><span>1984</span></div><div class="bar" style="background:#1118274d"><i style="width:30.043859649122805%;background:#111827"></i></div></div></div></div><div class="spinewrap" style="--i:4"><div class="spine" style="width:32px;height:108px;background:#96B8E0;color:#111827"><span class="mark" style="top:5px;color:#111827"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="t cut" style="top:24px"><span>The Grea…</span></div></div></div><div class="spinewrap" style="--i:5"><div class="spine" style="width:39px;height:126px;background:#B496D9;color:#111827"><div class="t cut" style="top:24px"><span>Pride and P…</span></div></div></div><div class="spinewrap" style="--i:6"><div class="spine" style="width:29px;height:97px;background:#F4B3DC;color:#111827"><div class="t cut" style="top:24px"><span>The Pi…</span></div><div class="bar" style="background:#1118274d"><i style="width:45%;background:#111827"></i></div></div></div><div class="spinewrap" style="--i:7"><div class="spine" style="width:31px;height:103px;background:#E06C8E;color:#111827"><span class="mark" style="top:5px;color:#111827"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="t cut" style="top:24px"><span>The Str…</span></div></div></div></div><div class="plank"></div></div><div><div class="shelfrow"><div class="spinewrap" style="--i:8"><div class="spine" style="width:30px;height:101px;background:#9C0A69;color:#FFFFFF"><span class="mark" style="top:5px;color:#FFFFFF"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M6 4v8M10 4v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div class="t cut" style="top:24px"><span>Animal…</span></div><div class="bar" style="background:#FFFFFF4d"><i style="width:29.761904761904763%;background:#FFFFFF"></i></div></div></div><div class="spinewrap" style="--i:9"><div class="spine" style="width:35px;height:117px;background:#B8372E;color:#FFFFFF"><span class="mark" style="top:5px;color:#FFFFFF"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="t cut" style="top:24px"><span>Brave New…</span></div></div></div><div class="spinewrap" style="--i:10"><div class="spine" style="width:44px;height:141px;background:#EB7142;color:#111827"><div class="t cut" style="top:24px"><span>Crime and Pu…</span></div></div></div><div class="spinewrap" style="--i:11;width:43px;display:flex;justify-content:flex-start"><div style="transform:rotate(6deg);transform-origin:bottom right"><div class="spine" style="width:31px;height:106px;background:#FAD77B;color:#111827"><div class="t" style="top:24px"><span>Hamlet</span></div><div class="bar" style="background:#1118274d"><i style="width:44.827586206896555%;background:#111827"></i></div></div></div></div><div class="spinewrap" style="--i:12"><div class="spine" style="width:48px;height:153px;background:#6E7024;color:#FFFFFF"><span class="mark" style="top:5px;color:#FFFFFF"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="t" style="top:24px"><span>Moby-Dick</span></div></div></div><div class="spinewrap" style="--i:13"><div class="spine" style="width:34px;height:113px;background:#A8C796;color:#111827"><span class="mark" style="top:5px;color:#111827"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M6 4v8M10 4v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div class="t cut" style="top:24px"><span>Frankens…</span></div><div class="bar" style="background:#1118274d"><i style="width:29.878048780487802%;background:#111827"></i></div></div></div><div class="spinewrap last" style="--i:14"><div class="spine" style="width:36px;height:119px;background:#96B8E0;color:#111827"><span class="mark" style="top:5px;color:#111827"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="t" style="top:24px"><span>Walden</span></div></div></div></div><div class="plank"></div></div></div></div>
+    <div class="zoom" id="heroZoom" aria-hidden="true"><div class="shelves"><div><div class="shelfrow"><div class="spinewrap" style="--i:0"><div class="spine" style="width:32px;height:107px;background:#EB7142;color:#111827"><div class="t" style="top:24px"><span>Demian</span></div></div></div><div class="spinewrap" style="--i:1"><div class="spine" style="width:29px;height:99px;background:#FAD77B;color:#111827"><div class="t cut" style="top:24px"><span>The Litt…</span></div><div class="bar" style="background:#1118274d"><i style="width:44.85294117647059%;background:#111827"></i></div></div></div><div class="spinewrap" style="--i:2"><div class="spine" style="width:29px;height:100px;background:#6E7024;color:#FFFFFF"><span class="mark" style="top:5px;color:#FFFFFF"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="t cut" style="top:24px"><span>The Old…</span></div></div></div><div class="spinewrap" style="--i:3;width:54px;display:flex;justify-content:flex-end"><div style="transform:rotate(-8deg);transform-origin:bottom left"><div class="spine" style="width:37px;height:122px;background:#A8C796;color:#111827"><span class="mark" style="top:5px;color:#111827"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M6 4v8M10 4v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div class="t" style="top:24px"><span>1984</span></div><div class="bar" style="background:#1118274d"><i style="width:30.043859649122805%;background:#111827"></i></div></div></div></div><div class="spinewrap" style="--i:4"><div class="spine" style="width:32px;height:108px;background:#96B8E0;color:#111827"><span class="mark" style="top:5px;color:#111827"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="t cut" style="top:24px"><span>The Grea…</span></div></div></div><div class="spinewrap" style="--i:5"><div class="spine" style="width:39px;height:126px;background:#B496D9;color:#111827"><div class="t cut" style="top:24px"><span>Pride and P…</span></div></div></div><div class="spinewrap" style="--i:6"><div class="spine" style="width:29px;height:97px;background:#F4B3DC;color:#111827"><div class="t cut" style="top:24px"><span>The Pi…</span></div><div class="bar" style="background:#1118274d"><i style="width:45%;background:#111827"></i></div></div></div><div class="spinewrap" style="--i:7"><div class="spine" style="width:31px;height:103px;background:#E06C8E;color:#111827"><span class="mark" style="top:5px;color:#111827"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="t cut" style="top:24px"><span>The Str…</span></div></div></div></div><div class="plank"></div></div><div><div class="shelfrow"><div class="spinewrap" style="--i:8"><div class="spine" style="width:30px;height:101px;background:#9C0A69;color:#FFFFFF"><span class="mark" style="top:5px;color:#FFFFFF"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M6 4v8M10 4v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div class="t cut" style="top:24px"><span>Animal…</span></div><div class="bar" style="background:#FFFFFF4d"><i style="width:29.761904761904763%;background:#FFFFFF"></i></div></div></div><div class="spinewrap" style="--i:9"><div class="spine" style="width:35px;height:117px;background:#B8372E;color:#FFFFFF"><span class="mark" style="top:5px;color:#FFFFFF"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="t cut" style="top:24px"><span>Brave New…</span></div></div></div><div class="spinewrap" style="--i:10"><div class="spine" style="width:44px;height:141px;background:#EB7142;color:#111827"><div class="t cut" style="top:24px"><span>Crime and Pu…</span></div></div></div><div class="spinewrap" style="--i:11;width:43px;display:flex;justify-content:flex-start"><div style="transform:rotate(6deg);transform-origin:bottom right"><div class="spine" style="width:31px;height:106px;background:#FAD77B;color:#111827"><div class="t" style="top:24px"><span>Hamlet</span></div><div class="bar" style="background:#1118274d"><i style="width:44.827586206896555%;background:#111827"></i></div></div></div></div><div class="spinewrap" style="--i:12"><div class="spine" style="width:48px;height:153px;background:#6E7024;color:#FFFFFF"><span class="mark" style="top:5px;color:#FFFFFF"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="t" style="top:24px"><span>Moby-Dick</span></div></div></div><div class="spinewrap near" style="--i:13"><div class="spine" style="width:34px;height:113px;background:#A8C796;color:#111827"><span class="mark" style="top:5px;color:#111827"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M6 4v8M10 4v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div class="t cut" style="top:24px"><span>Frankens…</span></div><div class="bar" style="background:#1118274d"><i style="width:29.878048780487802%;background:#111827"></i></div></div></div><div class="spinewrap last" style="--i:14"><div class="spine" style="width:36px;height:119px;background:#96B8E0;color:#111827"><span class="mark" style="top:5px;color:#111827"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="t" style="top:24px"><span>Walden</span></div></div></div></div><div class="plank"></div></div></div></div>
   </div>
   <script>(function(){var z=document.getElementById('heroZoom'),W=338;function fit(){if(innerWidth>760){z.style.zoom='';return}var w=z.parentNode.clientWidth;z.style.zoom=Math.min(1.25,w/W).toFixed(3)}fit();addEventListener('resize',fit)})()</script>
 </div></section>
 
-<section id="features" aria-labelledby="f-title"><div class="wrap">
+<section id="features" class="after-hero" aria-labelledby="f-title"><div class="wrap">
   <div class="sec-head reveal">
     <h2 id="f-title">Everything you read,<br>in one quiet place.</h2>
     <p class="lead">No feeds and no streaks to protect. Just your books, the pages you've turned and the lines worth keeping.</p>
@@ -323,12 +326,12 @@ footer nav a:hover{color:var(--text)}
 <section aria-labelledby="p-title" style="padding-top:0"><div class="wrap">
   <div class="sec-head reveal">
     <h2 id="p-title">Your reading is yours.</h2>
-    <p class="lead">Your records never leave your phone unless you export them.</p>
+    <p class="lead">Your reading records stay on your phone. Only book lookups go online.</p>
   </div>
   <div class="priv">
     <div class="reveal"><h3>Stored on your phone</h3><p>Your shelf, reading records and quotes stay on this device. There is no account.</p></div>
-    <div class="reveal" style="--d:80ms"><h3>Search, nothing more</h3><p>Book search sends only the words you type. No tracking.</p></div>
-    <div class="reveal" style="--d:160ms"><h3>Back up to a file</h3><p>Export a backup file to move to a new phone. Backups are not automatic.</p></div>
+    <div class="reveal" style="--d:80ms"><h3>Book lookups only</h3><p>To find a book, the app sends your search words to a public book database, and later the book's ID to refresh its details. No tracking.</p></div>
+    <div class="reveal" style="--d:160ms"><h3>Back up to a file</h3><p>Export a backup file in Settings › Data to move to a new phone. Backups are not automatic.</p></div>
   </div>
 </div></section>
 
@@ -346,14 +349,14 @@ footer nav a:hover{color:var(--text)}
         <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Reading stats and bookmarks</li>
         <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Shelf sections and series</li>
         <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Share your shelf as an image</li>
-        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Neon shelf colors</li>
+        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Neon shelf palette</li>
       </ul>
     </div>
     <div class="plan pro reveal" style="--d:80ms">
       <div class="head"><h3>Pro</h3><span>One-time purchase</span></div>
       <ul>
         <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Unlimited books</li>
-        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Three more shelf colors: Modern, Rainbow, My covers</li>
+        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Three more shelf palettes: Modern, Rainbow, My covers</li>
         <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Pick your own spine colors</li>
         <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>A shelf of the books you finished each year</li>
         <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Compare two reads of the same book</li>
