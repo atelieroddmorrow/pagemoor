@@ -79,10 +79,11 @@ section{padding:104px 0}
 .sec-head .lead{justify-self:end}
 
 /* features: 4 cards */
-.features{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.feat{display:flex;flex-direction:column;gap:20px;min-width:0}
+.features{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;row-gap:48px}
+/* 같은 줄의 두 카드는 상자 높이와 제목 위치가 같게(subgrid) */
+.feat{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:20px;min-width:0}
 .panel{background:var(--tint);border-radius:20px;padding:32px;min-height:232px;display:flex;align-items:center;justify-content:center}
-.feat .txt{padding:0 4px}
+.feat .txt{padding:0}
 .feat .txt p{color:var(--sub);max-width:440px}
 
 /* shelf panel: status legend */
@@ -93,7 +94,7 @@ section{padding:104px 0}
 .legend .spine{margin:0 auto}
 
 /* progress panel */
-.prog{width:100%;max-width:360px}
+.prog{width:100%;max-width:380px}
 .prog .row{display:flex;justify-content:space-between;align-items:center;font-size:16px}
 .prog .row b{font-weight:600}
 .pagein{display:inline-flex;align-items:center;gap:8px;color:var(--sub)}
@@ -105,7 +106,7 @@ section{padding:104px 0}
 .prog .meta b{color:var(--text);font-variant-numeric:tabular-nums}
 
 /* quote panel */
-.quote{max-width:380px}
+.quote{width:100%;max-width:380px}
 .quote p{font-size:20px;line-height:1.6}
 .quote mark{color:inherit;background:linear-gradient(var(--pen),var(--pen)) no-repeat 0 0/100% 100%;padding:1px 0;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .quote cite{display:block;margin-top:14px;font-style:normal;font-size:13px;color:var(--sub)}
@@ -123,7 +124,7 @@ section{padding:104px 0}
 .mlab span{flex:1;text-align:center}
 
 /* more features */
-.more{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 32px;border-top:1px solid var(--line);padding-top:32px;margin-top:56px}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;border-top:1px solid var(--line);padding-top:32px;margin-top:56px}
 .more > div{display:flex;gap:14px;align-items:flex-start}
 .more h3{font-size:17px;margin:0 0 2px}
 .ico{width:24px;height:24px;color:var(--text);display:block;flex:0 0 auto}
@@ -214,8 +215,8 @@ footer nav a:hover{color:var(--text)}
   .features,.plans,.support{grid-template-columns:1fr}
   .support{gap:24px}
   .panel{min-height:0;padding:24px 16px}
-  .features{gap:28px}
-  .feat{gap:14px}
+  .features{row-gap:28px}
+  .feat{row-gap:14px}
   .feat .txt p{font-size:15px}
   .more,.priv{grid-template-columns:1fr;gap:20px}
   .more{margin-top:40px;padding-top:28px}
@@ -273,9 +274,9 @@ footer nav a:hover{color:var(--text)}
     <article class="feat reveal" style="--d:80ms">
       <div class="panel" aria-hidden="true">
         <div class="prog">
-          <div class="row"><b>Page you're on</b><span class="pagein"><span>61</span>/ 136p</span></div>
+          <div class="row"><b>Current page</b><span class="pagein"><span>61</span>/ 136</span></div>
           <div class="track"><i></i></div>
-          <div class="meta"><span>Pages read this time</span><b>+12p</b></div>
+          <div class="meta"><span>Pages read this entry</span><b>+12</b></div>
         </div>
       </div>
       <div class="txt"><h3>Just the page you're on</h3><p>Type the page number. pagemoor works out how much you read.</p></div>
