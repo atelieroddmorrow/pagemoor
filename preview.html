@@ -225,19 +225,61 @@ footer .cp{text-align:center;font-size:10px;color:var(--om-text-dim);letter-spac
 @media (max-width:400px){
   .shelves{zoom:.86}
 }
+
+/* ===== atelier. oddmorrow 공통 상단·하단 메뉴 (브랜드 홈·앱 페이지 동일) ===== */
+nav.top{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(14,14,16,.82);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(42,42,52,.5);padding-top:env(safe-area-inset-top,0px)}
+nav.top .in{max-width:1200px;margin:0 auto;height:60px;display:flex;align-items:center;gap:24px;
+  padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}
+.mk{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:18px;letter-spacing:1px;white-space:nowrap;line-height:1}
+.mk a{color:inherit;text-decoration:none}
+.mk .om b{font-weight:400;color:var(--om-text)} .mk .om span{font-weight:300;color:var(--om-text-muted)}
+.mk .om.sub b{color:var(--om-text-muted)}
+.mk .om:hover b,.mk .om:hover span{color:var(--om-text)}
+.mk .sl{color:var(--om-text-dim);font-weight:300}
+.mk .app{display:flex;align-items:center;gap:8px;color:var(--om-text);font-weight:400}
+.mk .app svg{width:15px;height:18px;flex:none}
+nav.top ul{display:flex;gap:24px;list-style:none;margin:0 0 0 auto;padding:0;font-size:13px;letter-spacing:.5px}
+nav.top ul a{color:var(--om-text-muted);text-decoration:none;display:inline-block;padding:12px 0;transition:color .3s}
+nav.top ul a:hover{color:var(--om-text)}
+.lang{display:flex;border:1px solid var(--om-border);border-radius:100px;overflow:hidden;flex:none}
+.lang button{all:unset;cursor:pointer;font-size:11px;letter-spacing:.5px;padding:6px 12px;color:var(--om-text-dim);transition:color .3s}
+.lang button:hover{color:var(--om-text)}
+.lang button[aria-pressed="true"]{background:var(--om-card-hover);color:var(--om-text)}
+.lang button:focus-visible{outline:1px solid var(--om-accent);outline-offset:-2px}
+footer.ft{border-top:1px solid var(--om-border);padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}
+footer.ft .in{max-width:1120px;margin:0 auto;padding-top:40px;padding-bottom:max(32px,env(safe-area-inset-bottom,0px))}
+footer.ft .fr{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
+footer.ft .nm{font-family:var(--serif);font-size:15px;color:var(--om-text-muted);letter-spacing:1px}
+footer.ft .tg{font-size:11px;color:var(--om-text-dim);margin-top:4px}
+footer.ft .ln{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:12px;color:var(--om-text-dim)}
+footer.ft .ln a{color:inherit;text-decoration:none}
+footer.ft .ln a:hover{color:var(--om-text-muted)}
+footer.ft .cp{text-align:center;font-size:10px;color:var(--om-text-dim);letter-spacing:.5px;margin:40px 0 0}
+nav.top a:focus-visible,footer.ft a:focus-visible{outline:1px solid var(--om-accent);outline-offset:4px}
+@media (max-width:720px){nav.top ul{gap:16px}}
+@media (max-width:480px){
+  nav.top .in,footer.ft{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+  nav.top .in{gap:16px}
+  nav.top ul li:nth-child(2){display:none}
+  .mk .om.sub,.mk .sl{display:none}
+}
+@media (max-width:400px){
+  nav.top .in{gap:12px}
+  nav.top ul{gap:14px}
+  .mk{font-size:16px;letter-spacing:.5px}
+  .lang button{padding:5px 9px}
+}
 </style>
 </head>
 <body>
 
 <nav class="top" aria-label="Main">
-  <div class="in gut">
-    <div class="crumb">
-      <a class="om" href="https://atelieroddmorrow.github.io/preview/">atelier<span class="g">.</span> o.m.</a>
+  <div class="in">
+    <div class="mk">
+      <a class="om sub" href="https://atelieroddmorrow.github.io/preview/"><b>atelier<span class="g">.</span></b> <span>o.m.</span></a>
       <span class="sl" aria-hidden="true">/</span>
-      <a class="pm" href="#top">
-        <svg viewBox="0 0 15 18" aria-hidden="true"><rect x="0.5" y="7" width="3.6" height="10" rx=".6" fill="#EB7142"/><rect x="5" y="2" width="4.8" height="15" rx=".6" fill="#96B8E0"/><rect x="8.3" y="2" width="1.5" height="4" fill="#F6B915"/><rect x="10.7" y="6" width="3.6" height="11" rx=".6" fill="#FAD77B"/><rect x="0" y="17" width="15" height="1" rx=".5" fill="#e8e6e3" opacity=".6"/></svg>
-        pagemoor
-      </a>
+      <a class="app" href="#top"><svg viewBox="0 0 15 18" aria-hidden="true"><rect x="0.5" y="7" width="3.6" height="10" rx=".6" fill="#EB7142"/><rect x="5" y="2" width="4.8" height="15" rx=".6" fill="#96B8E0"/><rect x="8.3" y="2" width="1.5" height="4" fill="#F6B915"/><rect x="10.7" y="6" width="3.6" height="11" rx=".6" fill="#FAD77B"/><rect x="0" y="17" width="15" height="1" rx=".5" fill="#e8e6e3" opacity=".6"/></svg>pagemoor</a>
     </div>
     <ul>
       <li><a href="#features"><span data-l="en">features</span><span data-l="ko">기능</span></a></li>
@@ -432,8 +474,8 @@ footer .cp{text-align:center;font-size:10px;color:var(--om-text-dim);letter-spac
   </section>
 </main>
 
-<footer class="gut">
-  <div class="w">
+<footer class="ft">
+  <div class="in">
     <div class="fr">
       <div><div class="nm">pagemoor · atelier<span class="g">.</span> oddmorrow</div><div class="tg"><span data-l="en">a moor where your reading grows</span><span data-l="ko">나의 독서가 쌓이는 조용한 황야</span></div></div>
       <div class="ln">
@@ -441,7 +483,7 @@ footer .cp{text-align:center;font-size:10px;color:var(--om-text-dim);letter-spac
         <a data-l="en" href="privacy.html">privacy policy</a><a data-l="ko" href="privacy-ko.html">개인정보 처리방침</a>
         <a data-l="en" href="terms.html">terms of use</a><a data-l="ko" href="terms-ko.html">이용약관</a>
         <a data-l="en" href="support.html">support</a><a data-l="ko" href="support-ko.html">지원</a>
-        <a href="mailto:atelieroddmorrow@gmail.com">contact</a>
+        <a href="mailto:atelieroddmorrow@gmail.com"><span data-l="en">contact</span><span data-l="ko">문의</span></a>
       </div>
     </div>
     <p class="cp">© 2026 atelier. oddmorrow. all rights reserved.</p>
