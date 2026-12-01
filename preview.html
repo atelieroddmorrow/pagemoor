@@ -3,401 +3,583 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>pagemoor — Where every read stays</title>
-<meta name="description" content="A calm bookshelf for everything you read. No ads, no account — your records stay on your phone.">
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0F1115" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>pagemoor — where every read stays.</title>
+<meta name="description" content="pagemoor is a calm bookshelf for everything you read. Log the page you're on, keep the lines you love, and watch your shelf grow.">
+<meta name="theme-color" content="#0e0e10">
 <link rel="icon" href="img/mark.svg" type="image/svg+xml">
-<meta property="og:title" content="pagemoor — Where every read stays">
-<meta property="og:description" content="A calm bookshelf for everything you read. No ads, no account — your records stay on your phone.">
-<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Sans+KR:wght@200;300;400;500&display=swap">
 <style>
 :root{
-  --bg:#FFFFFF;--tint:#F8F8F6;--text:#111827;--sub:#4B5563;--faint:#5D6573;--line:#ECEDF0;--edge:#D5D8DD;--brand:#0E2142;--ctl:#111827;--ctl-ink:#FFFFFF;--track:#E9EBEF;
-  --plank:#E3E7ED;--plank-edge:#CDD3DB;
-  --pen-y:rgba(250,215,123,.9);--pen-b:rgba(150,184,224,.62);
-  --ease:cubic-bezier(.22,.61,.36,1);
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0F1115;--tint:#14171C;--text:#E8EAEE;--sub:#B4BAC4;--faint:#A0A7B2;--line:#21252C;--edge:#363C47;--brand:#E8EAEE;--ctl:#E8EAEE;--ctl-ink:#0F1115;--track:#272C35;
-  --plank:#2B313C;--plank-edge:#3A4250;
-  --pen-y:rgba(250,215,123,.42);--pen-b:rgba(150,184,224,.42)}}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--text);outline-offset:3px;border-radius:4px}
-.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.serif{font-family:Georgia,'Times New Roman',serif}
+  --om-bg:#0e0e10;--om-bg-soft:#141418;--om-card:#1a1a20;--om-card-hover:#22222a;--om-border:#2a2a34;
+  --om-text:#e8e6e3;--om-text-muted:#8a8890;--om-text-dim:#5a5862;--om-accent:#c4a882;
+  --om-plank:#23232b;--om-plank-edge:#17171d;--pen-y:rgba(196,168,130,.34);--pen-b:rgba(150,184,224,.3);--pen:var(--pen-y);
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;
+  color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--om-bg);color:var(--om-text);font:300 15px/1.8 var(--sans);word-break:keep-all;
+  -webkit-font-smoothing:antialiased;overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.03;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+.g{color:var(--om-accent)}
+.gut{padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}
+.w{max-width:1120px;margin:0 auto}
+[data-l]{display:none}
+html[lang="en"] [data-l="en"],html[lang="ko"] [data-l="ko"]{display:revert}
+.serif{font-family:var(--serif)}
+.lab{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--om-accent);margin:0 0 16px;font-weight:400}
+h2.t{font-family:var(--serif);font-weight:300;font-size:clamp(28px,3.6vw,40px);line-height:1.2;letter-spacing:.5px;margin:0;text-wrap:balance}
+.lead{color:var(--om-text-muted);margin:0}
+section{padding-top:112px;padding-bottom:112px}
 
-/* header */
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.2px;color:var(--brand)}
-.logo img{width:20px;height:24px}
-header nav{display:flex;gap:4px}
-header nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;color:var(--sub);font-size:15px;transition:color .18s ease}
-header nav a:hover{color:var(--text)}
-
-/* type */
-.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:0 0 12px}
-h1{font-size:clamp(40px,6.2vw,72px);line-height:1.02;letter-spacing:-.035em;font-weight:700;margin:0 0 20px}
-h2{font-size:clamp(28px,3.8vw,44px);line-height:1.08;letter-spacing:-.025em;font-weight:700;margin:0}
-h3{font-size:19px;line-height:1.3;letter-spacing:-.01em;font-weight:650;margin:0 0 6px}
-.lead{font-size:clamp(17px,1.6vw,19px);color:var(--sub);max-width:440px;margin:0}
-p{margin:0}
-.muted{color:var(--sub)}
+/* nav */
+nav.top{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(14,14,16,.82);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(42,42,52,.5);padding-top:env(safe-area-inset-top,0px)}
+nav.top .in{max-width:1200px;margin:0 auto;height:60px;display:flex;align-items:center;gap:20px}
+.crumb{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:17px;white-space:nowrap;letter-spacing:.5px}
+.crumb .om{color:var(--om-text-muted)} .crumb .om:hover{color:var(--om-text)}
+.crumb .sl{color:var(--om-text-dim)}
+.crumb .pm{display:flex;align-items:center;gap:7px;color:var(--om-text)}
+.crumb svg{width:15px;height:18px;flex:none}
+nav.top ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0;font-size:13px}
+nav.top ul a{color:var(--om-text-muted);display:inline-block;padding:12px 0;transition:color .3s}
+nav.top ul a:hover{color:var(--om-text)}
+.lang{display:flex;border:1px solid var(--om-border);border-radius:100px;overflow:hidden;flex:none}
+.lang button{all:unset;cursor:pointer;font-size:11px;letter-spacing:.5px;padding:6px 12px;color:var(--om-text-dim);transition:color .3s}
+.lang button:hover{color:var(--om-text)}
+.lang button[aria-pressed="true"]{background:var(--om-card-hover);color:var(--om-text)}
+:focus-visible{outline:1px solid var(--om-accent);outline-offset:3px}
 
 /* hero */
-.hero{padding:48px 0 96px}
-.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end}
-.status{margin-top:32px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--sub)}
-.status .tag{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;background:var(--tint);color:var(--text);font-weight:600}
-.status .tag svg{width:16px;height:16px}
-.points{display:flex;gap:20px;flex-wrap:wrap;margin-top:20px;font-size:14px;color:var(--sub);list-style:none;padding:0}
-.points li{display:flex;align-items:center;gap:6px}
-.points li::before{content:"";width:4px;height:4px;border-radius:50%;background:currentColor}
-.hero-shelf{justify-self:center;width:max-content}
-.hero-shelf .zoom{zoom:1.41}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding-top:108px;padding-bottom:72px;overflow:hidden}
+.hero::before{content:"";position:absolute;left:50%;top:50%;width:720px;height:720px;max-width:150vw;max-height:150vw;transform:translate(-50%,-50%);
+  border-radius:50%;background:radial-gradient(circle,rgba(196,168,130,.065) 0%,rgba(196,168,130,0) 70%);pointer-events:none}
+.hero .w{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;width:100%}
+.by{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:1px;color:var(--om-text-dim);margin:0 0 24px}
+.by i{width:6px;height:6px;border-radius:50%;background:var(--om-accent);opacity:.7;display:block}
+.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(42px,5.6vw,68px);line-height:1.08;letter-spacing:1px;margin:0 0 24px}
+.hero .lead{font-size:16px;max-width:440px;margin-bottom:32px}
+.badge{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:24px;font-size:13px;color:var(--om-text-dim)}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--om-border);border-radius:100px;padding:6px 14px;color:var(--om-text);font-size:12px;letter-spacing:.5px}
+.pill svg{width:14px;height:14px;color:var(--om-accent)}
+.points{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:13px;color:var(--om-text-muted);margin:0;padding:0;list-style:none}
+.points li{display:flex;align-items:center;gap:14px}
+.points li+li::before{content:"";width:3px;height:3px;border-radius:50%;background:var(--om-accent);opacity:.7}
 
-/* app shelf (same drawing as the app) */
-.shelves{display:flex;flex-direction:column;gap:22px}
-.shelfrow{height:154px;display:flex;align-items:flex-end;gap:3px;padding:0 6px}
-.plank{height:9px;background:var(--plank);border-bottom:2px solid var(--plank-edge)}
-.spinewrap{padding-top:8px}
-.spine{position:relative;overflow:hidden;border-radius:3px 3px 0 0}
-.spine .star{position:absolute;top:5px;left:0;right:0;text-align:center}
-.spine .mark{position:absolute;left:0;right:0;display:flex;justify-content:center;line-height:0}
-.spine .t{position:absolute;left:0;right:0;bottom:14px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.spine .t span{writing-mode:vertical-rl;text-orientation:sideways;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:100%;font-weight:700;font-size:12px;letter-spacing:.4px;line-height:1}
-.spine .bar{position:absolute;left:4px;right:4px;bottom:5px;height:3px}
-.spine .bar i{display:block;height:100%}
+/* shelf stage */
+.stage{position:relative;background:var(--om-bg-soft);border:1px solid var(--om-border);border-radius:20px;padding:18px 18px 0;overflow:hidden}
+.stage::before{content:"";position:absolute;top:0;left:15%;right:15%;height:1px;background:linear-gradient(90deg,transparent,var(--om-accent),transparent);opacity:.6}
+.sbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.sbar .nm{font-size:12px;color:var(--om-text-muted);letter-spacing:.5px}
+.tabs{display:flex;gap:2px;border:1px solid var(--om-border);border-radius:100px;padding:2px}
+.tabs button{all:unset;cursor:pointer;font-size:11px;letter-spacing:.5px;padding:4px 10px;border-radius:100px;color:var(--om-text-dim);transition:color .3s,background .3s}
+.tabs button:hover{color:var(--om-text)}
+.tabs button[aria-pressed="true"]{background:var(--om-card-hover);color:var(--om-text)}
+.tabs button:focus-visible{outline-offset:1px}
+.shelves{display:grid;gap:0}
+.row{display:flex;align-items:flex-end;gap:4px;height:176px;padding:0 10px;position:relative}
+.plank{height:10px;background:var(--om-plank);border-bottom:2px solid var(--om-plank-edge);border-radius:2px;margin:0 0 18px}
+.sp{all:unset;cursor:pointer;position:relative;flex:1 1 0;max-width:42px;border-radius:3px 3px 1px 1px;display:flex;align-items:center;justify-content:center;
+  transform-origin:bottom center;transition:background-color .5s ease,color .5s ease,transform .35s ease,box-shadow .2s}
+.sp span{writing-mode:vertical-rl;font-family:var(--serif);font-size:13px;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:calc(100% - 30px);line-height:1}
+.sp:hover{transform:translateY(-3px)}
+.sp.sel{box-shadow:0 0 0 1px var(--om-accent)}
+.sp .ic{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:11px;height:11px;opacity:.85}
+.sp .pb{position:absolute;left:5px;right:5px;bottom:6px;height:3px;border-radius:2px;background:rgba(0,0,0,.22);overflow:hidden}
+.sp .pb b{display:block;height:100%;background:currentColor;opacity:.85;transition:background-color .5s}
+.cap{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--om-border);margin:0 -18px;padding:12px 18px;font-size:13px}
+.cap .tt{font-family:var(--serif);font-size:17px;color:var(--om-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cap .st{color:var(--om-text-dim);font-size:12px;white-space:nowrap}
+@keyframes lean{0%,100%{transform:none}45%{transform:rotate(3.5deg)}}
+@keyframes lift{0%,100%{transform:none}45%{transform:translateY(-3px)}}
 
-/* sections */
-section{padding:104px 0}
-.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:48px}
-.sec-head .lead{justify-self:end}
-
-/* features: 4 cards */
-.features{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;row-gap:48px}
-/* 같은 줄의 두 카드는 상자 높이와 제목 위치가 같게(subgrid) */
-.feat{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:20px;min-width:0}
-.panel{background:var(--tint);border-radius:20px;padding:32px;min-height:232px;display:flex;align-items:center;justify-content:center}
-.feat .txt{padding:0}
-.feat .txt p{color:var(--sub);max-width:440px}
-
-/* shelf panel: status legend */
-.legend{display:flex;gap:28px;align-items:flex-end}
-.legend figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px}
-.legend .plank{width:56px}
-.legend figcaption{font-size:13px;color:var(--sub)}
-.legend .spine{margin:0 auto}
-
-/* progress panel */
-.prog{width:100%;max-width:380px}
-.prog .row{display:flex;justify-content:space-between;align-items:center;font-size:16px}
-.prog .row b{font-weight:600}
-.pagein{display:inline-flex;align-items:center;gap:8px;color:var(--sub)}
-.pagein span{display:inline-block;min-width:80px;height:48px;line-height:45px;border:1.5px solid var(--ctl);border-radius:12px;text-align:right;padding:0 14px;color:var(--text);font-weight:650;font-size:22px;font-variant-numeric:tabular-nums}
-.track{height:8px;border-radius:4px;background:var(--track);overflow:hidden;margin:20px 0 8px}
-.track i{display:block;height:100%;width:45%;background:var(--ctl);border-radius:4px;transform-origin:left}
-.prog .meta{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--sub)}
-.prog .meta b{font-size:18px}
-.prog .meta b{color:var(--text);font-variant-numeric:tabular-nums}
-
+/* features */
+.head2{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:end;margin-bottom:56px}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.fc{position:relative;background:var(--om-card);border:1px solid var(--om-border);border-radius:16px;padding:16px 16px 28px;overflow:hidden;
+  transition:background .4s,border-color .4s,transform .4s,opacity .75s}
+.fc::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--om-accent),transparent);opacity:0;transition:opacity .4s}
+.fc:hover{background:var(--om-card-hover);border-color:rgba(196,168,130,.3)}
+.fc.visible:hover{transform:translateY(-4px)}
+.fc:hover::before{opacity:1}
+.panel{background:var(--om-bg-soft);border:1px solid var(--om-border);border-radius:12px;height:220px;padding:18px;margin-bottom:24px;position:relative;overflow:hidden}
+.fc h3{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.25;margin:0 12px 8px;letter-spacing:.3px}
+.fc p{margin:0 12px;color:var(--om-text-muted);font-size:14px}
+/* legend panel */
+.leg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;height:100%}
+.leg .c{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px}
+.leg .sp{flex:0 0 auto!important;width:30px;max-width:none;cursor:default}
+.leg .sp:hover{transform:none}
+.leg .mini{width:100%;height:6px;background:var(--om-plank);border-bottom:2px solid var(--om-plank-edge);border-radius:2px}
+.leg .k{font-size:11px;color:var(--om-text-muted);letter-spacing:.3px;text-align:center}
+/* stepper panel */
+.stp{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}
+.stp .lb{font-size:13px;color:var(--om-text-muted)}
+.ctl{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--om-text-dim)}
+.ctl button{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;border:1px solid var(--om-border);display:grid;place-items:center;color:var(--om-text);transition:border-color .3s,background .2s}
+.ctl button:hover{border-color:var(--om-text-dim)}
+.ctl button:active{background:var(--om-card-hover)}
+.ctl output{min-width:52px;text-align:center;font-family:var(--serif);font-size:26px;color:var(--om-text);border-bottom:1px solid var(--om-border);line-height:1.3}
+.track{height:4px;border-radius:2px;background:rgba(196,168,130,.12);overflow:hidden;margin-bottom:12px}
+.track b{display:block;height:100%;background:var(--om-accent);border-radius:2px;transition:width .35s ease}
+.rd{display:flex;justify-content:space-between;font-size:12px;color:var(--om-text-dim)}
+.rd strong{font-weight:400;color:var(--om-accent);font-size:14px}
 /* quote panel */
-.quote{width:100%;max-width:380px}
-.quote p{font-size:20px;line-height:1.6}
-.quote mark{color:inherit;background:linear-gradient(var(--pen),var(--pen)) no-repeat 0 0/100% 100%;padding:1px 0;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.quote cite{display:block;margin-top:14px;font-style:normal;font-size:13px;color:var(--sub)}
-
+.qbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.pens{display:flex;gap:8px}
+.pens button{all:unset;cursor:pointer;width:16px;height:16px;border-radius:50%;border:2px solid transparent;transition:border-color .2s}
+.pens button[aria-pressed="true"]{border-color:var(--om-text)}
+.another{all:unset;cursor:pointer;font-size:11px;letter-spacing:.5px;color:var(--om-text-muted);border:1px solid var(--om-border);border-radius:100px;padding:4px 12px}
+.another:hover{color:var(--om-text)}
+.qt{font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.55;color:var(--om-text);margin:0;transition:opacity .3s}
+.qt mark{background:linear-gradient(transparent 40%,var(--pen) 40%,var(--pen) 90%,transparent 90%);color:inherit;padding:0 2px}
+.src{display:block;margin-top:10px;font-size:11px;color:var(--om-text-dim);letter-spacing:.5px}
 /* stats panel */
-.stats{width:100%;max-width:380px}
-.nums{display:flex;gap:32px;margin-bottom:24px}
-.nums div small{display:block;font-size:13px;color:var(--sub)}
-.nums div b{font-size:30px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.nums div b em{font-style:normal;font-size:13px;font-weight:600;color:var(--sub);margin-left:3px;letter-spacing:0}
-.months{display:flex;align-items:flex-end;gap:6px;height:88px;border-bottom:1px solid var(--line)}
-.months i{flex:1;height:var(--v);background:#EB7142;border-radius:3px 3px 0 0;transform-origin:bottom}
-.months i.z{height:2px;background:var(--track)}
-.mlab{display:flex;gap:6px;margin-top:6px;font-size:11px;color:var(--sub)}
-.mlab span{flex:1;text-align:center}
-
-/* more features */
-.more{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;border-top:1px solid var(--line);padding-top:32px;margin-top:56px}
-.more > div{display:flex;gap:14px;align-items:flex-start}
-.more h3{font-size:17px;margin:0 0 2px}
-.ico{width:24px;height:24px;color:var(--text);display:block;flex:0 0 auto}
-.more p{color:var(--sub);font-size:15px;max-width:300px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.nums .n{font-family:var(--serif);font-size:24px;line-height:1.1;color:var(--om-text)}
+.nums .n small{font-family:var(--sans);font-size:11px;color:var(--om-text-dim);margin-left:3px}
+.nums .k{font-size:11px;color:var(--om-text-dim)}
+.months{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;align-items:end;height:74px}
+.months button{all:unset;cursor:pointer;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.months i{display:block;width:100%;border-radius:2px 2px 0 0;background:var(--om-accent);opacity:.55;transition:opacity .2s}
+.months i.z{height:1px!important;background:var(--om-text-dim);opacity:.6}
+.months button:hover i,.months button[aria-pressed="true"] i{opacity:1}
+.months em{font-style:normal;font-size:9px;color:var(--om-text-dim)}
+.mtip{margin-top:8px;font-size:12px;color:var(--om-text-muted);min-height:20px}
+/* more */
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:56px;padding-top:40px;border-top:1px solid var(--om-border)}
+.more svg{width:22px;height:22px;color:var(--om-accent);margin-bottom:12px}
+.more h4{font-family:var(--serif);font-weight:400;font-size:20px;margin:0 0 4px}
+.more p{margin:0;font-size:14px;color:var(--om-text-muted)}
 
 /* privacy */
-.priv{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
-.priv > div{border-top:1px solid var(--line);padding-top:24px}
-.priv p{color:var(--sub);font-size:15px;max-width:320px}
+.pv{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:48px}
+.pv div{border-top:1px solid var(--om-border);padding-top:20px}
+.pv h4{font-family:var(--serif);font-weight:400;font-size:20px;margin:0 0 6px}
+.pv p{margin:0;font-size:14px;color:var(--om-text-muted)}
 
-/* pro */
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.plan{border-radius:20px;padding:32px;background:var(--tint)}
-.plan.pro{background:transparent;box-shadow:inset 0 0 0 1px var(--edge)}
-.plan .head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:24px}
-.plan .head h3{font-size:22px;margin:0}
-.plan .head span{font-size:14px;color:var(--sub)}
-.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
-.plan li{display:flex;gap:12px;font-size:15px;align-items:flex-start}
-.plan li svg{flex:0 0 auto;width:18px;height:18px;margin-top:3px;color:var(--text)}
-.plan .note{margin-top:24px;font-size:13px;color:var(--sub)}
+/* plans */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:48px}
+.plan{position:relative;background:var(--om-card);border:1px solid var(--om-border);border-radius:16px;padding:32px 32px 28px;overflow:hidden}
+.plan.pro{background:linear-gradient(180deg,rgba(196,168,130,.07),rgba(196,168,130,0) 60%),var(--om-card)}
+.plan.pro::before{content:"";position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--om-accent),transparent)}
+.plan h3{font-family:var(--serif);font-weight:400;font-size:32px;margin:0;line-height:1.1}
+.plan .sub{font-size:12px;color:var(--om-text-dim);letter-spacing:.5px;margin:6px 0 24px}
+.plan ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.plan li{display:flex;gap:12px;font-size:14px;color:var(--om-text-muted)}
+.plan li::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:var(--om-text-dim);margin-top:10px}
+.plan.pro li::before{background:var(--om-accent)}
+.plan .note{margin:24px 0 0;padding-top:16px;border-top:1px solid var(--om-border);font-size:12px;color:var(--om-text-dim)}
 
 /* support */
-.support{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
-.mail{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:20px;font-size:18px;font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--edge);transition:border-color .18s ease,color .18s ease}
-.mail:hover{border-color:var(--text)}
-.faq{display:grid;gap:0}
-.faq div{border-top:1px solid var(--line);padding:20px 0}
-.faq div:last-child{border-bottom:1px solid var(--line)}
-.faq p{color:var(--sub);font-size:15px}
+.sup{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px}
+.mailbtn{display:inline-flex;align-items:center;min-height:46px;margin-top:28px;border-radius:100px;padding:12px 26px;background:var(--om-accent);color:var(--om-bg);font-size:14px;font-weight:400;letter-spacing:.3px;transition:transform .3s}
+.mailbtn:hover{transform:translateY(-2px)}
+.faq{list-style:none;margin:0;padding:0;border-top:1px solid var(--om-border)}
+.faq li{border-bottom:1px solid var(--om-border);padding:22px 0}
+.faq h4{font-family:var(--serif);font-weight:400;font-size:20px;margin:0 0 4px}
+.faq p{margin:0;font-size:14px;color:var(--om-text-muted)}
 
-footer{padding:40px 0 56px;font-size:14px;color:var(--faint)}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
-footer nav{display:flex;gap:4px;flex-wrap:wrap;margin:0 -12px}
-footer nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--sub);text-decoration:none;transition:color .18s ease}
-footer nav a:hover{color:var(--text)}
+/* footer */
+footer{border-top:1px solid var(--om-border)}
+footer .w{padding-top:40px;padding-bottom:32px}
+footer .fr{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer .nm{font-family:var(--serif);font-size:16px;color:var(--om-text-muted)}
+footer .tg{font-size:12px;color:var(--om-text-dim)}
+footer .ln{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:12px;color:var(--om-text-dim)}
+footer .ln a:hover{color:var(--om-text-muted)}
+footer .cp{text-align:center;font-size:10px;color:var(--om-text-dim);letter-spacing:.5px;margin:40px 0 0}
 
-/* ---------- motion ---------- */
-@keyframes nudge{0%,100%{transform:none}45%{transform:translateY(-4px)}}
-@keyframes tilt{0%,100%{transform:none}40%{transform:rotate(4deg)}}
-@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@keyframes paint{from{background-size:0 100%}to{background-size:100% 100%}}
-@keyframes dip{0%,100%{transform:none}45%{transform:translateY(3px)}}
+/* motion */
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity .75s ease,transform .75s ease}
+.fade-in.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.fade-in{opacity:1;transform:none}html{scroll-behavior:auto}}
 
-/* hero: every book is on the shelf from the first frame. Only the last book tips 4deg and returns; its neighbour lifts 2px. 600ms total, once. */
-@keyframes lift{0%,100%{transform:none}45%{transform:translateY(-2px)}}
-.hero-shelf.go .last .spine{transform-origin:bottom right;animation:tilt .6s var(--ease) .15s 1 backwards}
-.hero-shelf.go .near .spine{animation:lift .5s var(--ease) .2s 1 backwards}
-
-.js .reveal{opacity:0}
-.js .reveal.in{animation:rise .35s ease-out var(--d,0ms) both}
-.js .reveal .track i{transform:scaleX(0)}
-.js .reveal.in .track i{animation:fill .65s ease-out .15s both}
-.js .reveal .months i{transform:scaleY(0)}
-.js .reveal.in .months i{animation:grow .45s ease-out both;animation-delay:calc(var(--n) * 25ms + 150ms)}
-.js .reveal .quote mark{background-size:0 100%}
-.js .reveal.in .quote mark{animation:paint .7s ease-out .2s both}
-.js .reveal.in .ribbon{animation:dip .45s var(--ease) .3s both}
-.js .reveal.in .legend figure:first-child .spine{animation:lift .5s var(--ease) .25s 1 backwards}
-
-@media (prefers-reduced-motion: reduce){
-  html{scroll-behavior:auto}
-  .js .reveal{opacity:1}
-  .js .reveal .track i,.js .reveal .months i{transform:none}
-  .js .reveal .quote mark{background-size:100% 100%}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-}
-
-/* ---------- responsive ---------- */
 @media (max-width:960px){
-  .hero .wrap{grid-template-columns:1fr;gap:56px}
-  .hero-shelf .zoom{zoom:1.2}
-  .sec-head{grid-template-columns:1fr;gap:16px}
-  .sec-head .lead{justify-self:start}
+  .hero .w,.head2,.sup{grid-template-columns:1fr}
+  .hero .w{gap:48px}
+  .head2{gap:16px}
 }
-@media (max-width:760px){
-  .wrap{padding:0 20px}
-  .hero{padding:24px 0 36px}
-  .hero .wrap{gap:40px}
-  section{padding:52px 0}
-  section.after-hero{padding-top:40px}
-  .hero-shelf{justify-self:stretch;width:auto}
-  .hero-shelf .zoom{zoom:1;width:max-content;margin:0 auto}
-  .lead{font-size:17px}
-  .status{margin-top:24px}
-  .features,.plans,.support{grid-template-columns:1fr}
-  .support{gap:24px}
-  .panel{min-height:0;padding:24px 16px}
-  .features{row-gap:28px}
-  .feat{row-gap:14px}
-  .feat .txt p{font-size:15px}
-  .more,.priv{grid-template-columns:1fr;gap:20px}
-  .more{margin-top:40px;padding-top:28px}
-  .priv > div{padding-top:18px}
-  .plan{padding:24px}
-  .nums{gap:20px}
-  .nums div b{font-size:24px}
-  .quote p{font-size:18px}
-  .sec-head{margin-bottom:32px}
+@media (max-width:720px){
+  .gut{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+  section{padding-top:80px;padding-bottom:80px}
+  .features,.plans{grid-template-columns:1fr}
+  .more,.pv{grid-template-columns:1fr;gap:24px}
+  .plan{padding:28px 24px 24px}
+  .row{height:150px;gap:3px;padding:0 4px}
+  .sp span{font-size:11px}
+  nav.top ul{gap:16px}
 }
-@media (max-width:400px){ .legend{gap:12px} .legend .plank{width:46px} }
-@media (max-width:350px){ .wrap{padding:0 16px} .status .tag{padding:0 12px} .nums{gap:14px} .nums div b{font-size:21px} }
+@media (max-width:480px){
+  .gut{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+  nav.top ul li:nth-child(2){display:none}
+  .crumb .om,.crumb .sl{display:none}
+  .panel{padding:14px}
+  .leg .sp{width:24px}
+  .stage{padding:14px 12px 0}.cap{margin:0 -12px;padding:12px}
+}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <a class="logo" href="preview.html" aria-label="pagemoor home"><img src="img/mark.svg" alt="" width="20" height="24">pagemoor</a>
-  <nav aria-label="Main"><a href="#features">Features</a><a href="support.html">Support</a></nav>
-</div></header>
 
-<main>
-<section class="hero" aria-labelledby="hero-title"><div class="wrap">
-  <div>
-    <h1 id="hero-title">Where every read stays.</h1>
-    <p class="lead">A calm bookshelf for everything you read. Log the page you're on, keep the lines you love, and watch your shelf grow.</p>
-    <div class="status">
-      <span class="tag"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 5v3.2l2 1.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Coming soon</span>
-      <span>App Store · Google Play</span>
+<nav class="top" aria-label="Main">
+  <div class="in gut">
+    <div class="crumb">
+      <a class="om" href="https://atelieroddmorrow.github.io/preview/">atelier<span class="g">.</span> o.m.</a>
+      <span class="sl" aria-hidden="true">/</span>
+      <a class="pm" href="#top">
+        <svg viewBox="0 0 15 18" aria-hidden="true"><rect x="0.5" y="7" width="3.6" height="10" rx=".6" fill="#EB7142"/><rect x="5" y="2" width="4.8" height="15" rx=".6" fill="#96B8E0"/><rect x="8.3" y="2" width="1.5" height="4" fill="#F6B915"/><rect x="10.7" y="6" width="3.6" height="11" rx=".6" fill="#FAD77B"/><rect x="0" y="17" width="15" height="1" rx=".5" fill="#e8e6e3" opacity=".6"/></svg>
+        pagemoor
+      </a>
     </div>
-    <ul class="points"><li>No ads</li><li>No account</li><li>Works offline</li></ul>
+    <ul>
+      <li><a href="#features"><span data-l="en">features</span><span data-l="ko">기능</span></a></li>
+      <li><a href="#pro"><span data-l="en">pro</span><span data-l="ko">요금제</span></a></li>
+      <li><a href="#support"><span data-l="en">support</span><span data-l="ko">지원</span></a></li>
+    </ul>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-set="en">EN</button><button type="button" data-set="ko">한국어</button></div>
   </div>
-  <div class="hero-shelf" id="heroShelf">
-    <p class="sr">Illustration: a bookshelf with colorful book spines, as drawn in the app.</p>
-    <div class="zoom" id="heroZoom" aria-hidden="true"><div class="shelves"><div><div class="shelfrow"><div class="spinewrap" style="--i:0"><div class="spine" style="width:32px;height:107px;background:#EB7142;color:#111827"><div class="t" style="top:24px"><span>Demian</span></div></div></div><div class="spinewrap" style="--i:1"><div class="spine" style="width:29px;height:99px;background:#FAD77B;color:#111827"><div class="t cut" style="top:24px"><span>The Litt…</span></div><div class="bar" style="background:#1118274d"><i style="width:44.85294117647059%;background:#111827"></i></div></div></div><div class="spinewrap" style="--i:2"><div class="spine" style="width:29px;height:100px;background:#6E7024;color:#FFFFFF"><span class="mark" style="top:5px;color:#FFFFFF"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="t cut" style="top:24px"><span>The Old…</span></div></div></div><div class="spinewrap" style="--i:3;width:54px;display:flex;justify-content:flex-end"><div style="transform:rotate(-8deg);transform-origin:bottom left"><div class="spine" style="width:37px;height:122px;background:#A8C796;color:#111827"><span class="mark" style="top:5px;color:#111827"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M6 4v8M10 4v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div class="t" style="top:24px"><span>1984</span></div><div class="bar" style="background:#1118274d"><i style="width:30.043859649122805%;background:#111827"></i></div></div></div></div><div class="spinewrap" style="--i:4"><div class="spine" style="width:32px;height:108px;background:#96B8E0;color:#111827"><span class="mark" style="top:5px;color:#111827"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="t cut" style="top:24px"><span>The Grea…</span></div></div></div><div class="spinewrap" style="--i:5"><div class="spine" style="width:39px;height:126px;background:#B496D9;color:#111827"><div class="t cut" style="top:24px"><span>Pride and P…</span></div></div></div><div class="spinewrap" style="--i:6"><div class="spine" style="width:29px;height:97px;background:#F4B3DC;color:#111827"><div class="t cut" style="top:24px"><span>The Pi…</span></div><div class="bar" style="background:#1118274d"><i style="width:45%;background:#111827"></i></div></div></div><div class="spinewrap" style="--i:7"><div class="spine" style="width:31px;height:103px;background:#E06C8E;color:#111827"><span class="mark" style="top:5px;color:#111827"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="t cut" style="top:24px"><span>The Str…</span></div></div></div></div><div class="plank"></div></div><div><div class="shelfrow"><div class="spinewrap" style="--i:8"><div class="spine" style="width:30px;height:101px;background:#9C0A69;color:#FFFFFF"><span class="mark" style="top:5px;color:#FFFFFF"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M6 4v8M10 4v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div class="t cut" style="top:24px"><span>Animal…</span></div><div class="bar" style="background:#FFFFFF4d"><i style="width:29.761904761904763%;background:#FFFFFF"></i></div></div></div><div class="spinewrap" style="--i:9"><div class="spine" style="width:35px;height:117px;background:#B8372E;color:#FFFFFF"><span class="mark" style="top:5px;color:#FFFFFF"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="t cut" style="top:24px"><span>Brave New…</span></div></div></div><div class="spinewrap" style="--i:10"><div class="spine" style="width:44px;height:141px;background:#EB7142;color:#111827"><div class="t cut" style="top:24px"><span>Crime and Pu…</span></div></div></div><div class="spinewrap" style="--i:11;width:43px;display:flex;justify-content:flex-start"><div style="transform:rotate(6deg);transform-origin:bottom right"><div class="spine" style="width:31px;height:106px;background:#FAD77B;color:#111827"><div class="t" style="top:24px"><span>Hamlet</span></div><div class="bar" style="background:#1118274d"><i style="width:44.827586206896555%;background:#111827"></i></div></div></div></div><div class="spinewrap" style="--i:12"><div class="spine" style="width:48px;height:153px;background:#6E7024;color:#FFFFFF"><span class="mark" style="top:5px;color:#FFFFFF"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="t" style="top:24px"><span>Moby-Dick</span></div></div></div><div class="spinewrap near" style="--i:13"><div class="spine" style="width:34px;height:113px;background:#A8C796;color:#111827"><span class="mark" style="top:5px;color:#111827"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M6 4v8M10 4v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div class="t cut" style="top:24px"><span>Frankens…</span></div><div class="bar" style="background:#1118274d"><i style="width:29.878048780487802%;background:#111827"></i></div></div></div><div class="spinewrap last" style="--i:14"><div class="spine" style="width:36px;height:119px;background:#96B8E0;color:#111827"><span class="mark" style="top:5px;color:#111827"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="t" style="top:24px"><span>Walden</span></div></div></div></div><div class="plank"></div></div></div></div>
-  </div>
-  <script>(function(){var z=document.getElementById('heroZoom'),W=338;function fit(){if(innerWidth>760){z.style.zoom='';return}var w=z.parentNode.clientWidth;z.style.zoom=Math.min(1.25,w/W).toFixed(3)}fit();addEventListener('resize',fit)})()</script>
-</div></section>
+</nav>
 
-<section id="features" class="after-hero" aria-labelledby="f-title"><div class="wrap">
-  <div class="sec-head reveal">
-    <h2 id="f-title">Everything you read,<br>in one quiet place.</h2>
-    <p class="lead">No feeds and no streaks to protect. Just your books, the pages you've turned and the lines worth keeping.</p>
-  </div>
-
-  <div class="features">
-    <article class="feat reveal">
-      <div class="panel" aria-hidden="true">
-        <div class="legend">
-          <figure><div class="spine" style="width:32px;height:118px;background:#FAD77B;color:#111827"><div class="t" style="top:24px"><span>The Little Prince</span></div><div class="bar" style="background:#1118274d"><i style="width:45%;background:#111827"></i></div></div><div class="plank"></div><figcaption>Reading</figcaption></figure><figure><div class="spine" style="width:34px;height:128px;background:#6E7024;color:#FFFFFF"><span class="mark" style="top:5px;color:#FFFFFF"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="t" style="top:24px"><span>Moby-Dick</span></div></div><div class="plank"></div><figcaption>Finished</figcaption></figure><figure><div class="spine" style="width:30px;height:110px;background:#96B8E0;color:#111827"><span class="mark" style="top:5px;color:#111827"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M6 4v8M10 4v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div class="t" style="top:24px"><span>Hamlet</span></div></div><div class="plank"></div><figcaption>Paused</figcaption></figure><figure><div class="spine" style="width:30px;height:122px;background:#E06C8E;color:#111827"><div class="t" style="top:24px"><span>Emma</span></div></div><div class="plank"></div><figcaption>To read</figcaption></figure>
+<main id="top">
+  <header class="hero gut">
+    <div class="w">
+      <div>
+        <p class="by fade-in"><i aria-hidden="true"></i><span data-l="en">pagemoor · by atelier. oddmorrow</span><span data-l="ko">pagemoor · 아뜰리에 오드모로우</span></p>
+        <h1 class="fade-in"><span data-l="en">where every<br>read stays<span class="g">.</span></span><span data-l="ko">모든 독서가<br>머무는 곳<span class="g">.</span></span></h1>
+        <p class="lead fade-in"><span data-l="en">A calm bookshelf for everything you read. Log the page you’re on, keep the lines you love, and watch your shelf grow.</span><span data-l="ko">당신이 읽는 모든 책을 위한 조용한 책장. 읽고 있는 페이지를 남기고, 아끼는 문장을 간직하며 나만의 책장이 쌓여가는 모습을 지켜보세요.</span></p>
+        <div class="badge fade-in">
+          <span class="pill"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.6V8l2.3 1.5" stroke-linecap="round"/></svg><span data-l="en">coming soon</span><span data-l="ko">출시 준비 중</span></span>
+          <span>App Store · Google Play</span>
         </div>
+        <ul class="points fade-in">
+          <li><span data-l="en">no ads</span><span data-l="ko">광고 없음</span></li>
+          <li><span data-l="en">no account</span><span data-l="ko">계정 불필요</span></li>
+          <li><span data-l="en">works offline</span><span data-l="ko">오프라인 작동</span></li>
+        </ul>
       </div>
-      <div class="txt"><h3>Your shelf, at a glance</h3><p>Every book is a spine. Reading, finished or paused — you can tell at a glance.</p></div>
-    </article>
 
-    <article class="feat reveal" style="--d:80ms">
-      <div class="panel" aria-hidden="true">
-        <div class="prog">
-          <div class="row"><b>Current page</b><span class="pagein"><span>61</span>/ 136</span></div>
-          <div class="track"><i></i></div>
-          <div class="meta"><span>Pages read this entry</span><b>+12</b></div>
-        </div>
-      </div>
-      <div class="txt"><h3>Just the page you're on</h3><p>Type the page number. pagemoor works out how much you read.</p></div>
-    </article>
-
-    <article class="feat reveal">
-      <div class="panel" aria-hidden="true">
-        <blockquote class="quote serif" style="margin:0">
-          <p><mark style="--pen:var(--pen-y)">I went to the woods because I wished to live deliberately,</mark> to front only the essential facts of life.</p>
-          <cite>Walden · p. 90</cite>
-        </blockquote>
-      </div>
-      <div class="txt"><h3>Lines worth keeping</h3><p>Save a sentence with its page and highlight the words that matter.</p></div>
-    </article>
-
-    <article class="feat reveal" style="--d:80ms">
-      <div class="panel" aria-hidden="true">
-        <div class="stats">
-          <div class="nums">
-            <div><small>Finished</small><b>12<em>books</em></b></div>
-            <div><small>Pages read</small><b>11,248</b></div>
-            <div><small>Reading days</small><b>90</b></div>
+      <div class="stage fade-in" id="stage">
+        <div class="sbar">
+          <span class="nm"><span data-l="en">my shelf</span><span data-l="ko">내 책장</span></span>
+          <div class="tabs" role="group" aria-label="Shelf palette">
+            <button type="button" data-pal="neon" aria-pressed="true">neon</button>
+            <button type="button" data-pal="modern" aria-pressed="false">modern</button>
+            <button type="button" data-pal="rainbow" aria-pressed="false">rainbow</button>
           </div>
-          <div class="months"><i class="z" style="--n:0"></i><i class="z" style="--n:1"></i><i class="z" style="--n:2"></i><i class="z" style="--n:3"></i><i style="--v:55%;--n:4"></i><i style="--v:85%;--n:5"></i><i style="--v:55%;--n:6"></i><i style="--v:85%;--n:7"></i><i style="--v:85%;--n:8"></i><i style="--v:85%;--n:9"></i><i style="--v:28%;--n:10"></i><i style="--v:28%;--n:11"></i></div>
-          <div class="mlab"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div>
+        </div>
+        <div class="shelves" id="shelves"></div>
+        <div class="cap" aria-live="polite"><span class="tt" id="capT">Walden</span><span class="st" id="capS"></span></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="gut" id="features">
+    <div class="w">
+      <div class="head2">
+        <div>
+          <p class="lab fade-in">features</p>
+          <h2 class="t fade-in"><span data-l="en">everything you read, in one quiet place<span class="g">.</span></span><span data-l="ko">당신이 읽는 모든 것, 하나의 조용한 공간에<span class="g">.</span></span></h2>
+        </div>
+        <p class="lead fade-in"><span data-l="en">No feeds and no streaks to protect. Just your books, the pages you’ve turned and the lines worth keeping.</span><span data-l="ko">피드도, 지켜야 할 연속 기록도 없습니다. 그저 당신의 책과 넘긴 페이지, 그리고 간직하고 싶은 문장만 있을 뿐.</span></p>
+      </div>
+
+      <div class="features">
+        <article class="fc fade-in">
+          <div class="panel"><div class="leg" id="legend"></div></div>
+          <h3><span data-l="en">your shelf, at a glance</span><span data-l="ko">한눈에 들어오는 내 책장</span></h3>
+          <p><span data-l="en">Every book is a spine. Reading, finished or paused — you can tell at a glance.</span><span data-l="ko">모든 책은 하나의 책등으로 놓입니다. 읽는 중인지, 완독했는지, 잠시 멈췄는지 한눈에 보입니다.</span></p>
+        </article>
+
+        <article class="fc fade-in">
+          <div class="panel" style="display:flex;flex-direction:column;justify-content:center">
+            <div class="stp">
+              <span class="lb"><span data-l="en">Current page</span><span data-l="ko">현재 페이지</span></span>
+              <div class="ctl">
+                <button type="button" id="pgMinus" aria-label="−6"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+                <output id="pgNow">61</output>
+                <button type="button" id="pgPlus" aria-label="+6"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6 2v8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+                <span>/ 136</span>
+              </div>
+            </div>
+            <div class="track"><b id="pgBar" style="width:45%"></b></div>
+            <div class="rd"><span><span data-l="en">Pages read this entry</span><span data-l="ko">이번에 읽은 쪽수</span></span><strong id="pgRead">+12</strong></div>
+          </div>
+          <h3><span data-l="en">just the page you’re on</span><span data-l="ko">지금 펼친 페이지 숫자만</span></h3>
+          <p><span data-l="en">Type the page number. pagemoor works out how much you read.</span><span data-l="ko">현재 페이지만 적어주세요. 얼마나 읽었는지는 pagemoor가 조용히 계산해 둡니다.</span></p>
+        </article>
+
+        <article class="fc fade-in">
+          <div class="panel" style="display:flex;flex-direction:column">
+            <div class="qbar">
+              <div class="pens" role="group" aria-label="Highlighter">
+                <button type="button" data-pen="y" aria-pressed="true" style="background:#c4a882" aria-label="gold"></button>
+                <button type="button" data-pen="b" aria-pressed="false" style="background:#96B8E0" aria-label="blue"></button>
+              </div>
+              <button type="button" class="another" id="another"><span data-l="en">another line</span><span data-l="ko">다른 문장</span></button>
+            </div>
+            <p class="qt" id="quote"></p>
+          </div>
+          <h3><span data-l="en">lines worth keeping</span><span data-l="ko">간직하고 싶은 문장들</span></h3>
+          <p><span data-l="en">Save a sentence with its page and highlight the words that matter.</span><span data-l="ko">쪽수와 함께 문장을 남기고, 마음이 머문 단어 위에 하이라이트를 그어두세요.</span></p>
+        </article>
+
+        <article class="fc fade-in">
+          <div class="panel">
+            <div class="nums">
+              <div><div class="n">12<small><span data-l="en">books</span><span data-l="ko">권</span></small></div><div class="k"><span data-l="en">Finished</span><span data-l="ko">완독</span></div></div>
+              <div><div class="n">11,248</div><div class="k"><span data-l="en">Pages read</span><span data-l="ko">읽은 쪽수</span></div></div>
+              <div><div class="n">90</div><div class="k"><span data-l="en">Reading days</span><span data-l="ko">읽은 날</span></div></div>
+            </div>
+            <div class="months" id="months"></div>
+            <div class="mtip" id="mtip" aria-live="polite"></div>
+          </div>
+          <h3><span data-l="en">your year in reading</span><span data-l="ko">일 년의 독서 리듬</span></h3>
+          <p><span data-l="en">Books finished, pages read and reading days — counted quietly.</span><span data-l="ko">다 읽은 책과 넘긴 페이지, 책을 펼친 날들을 조용히 헤아립니다.</span></p>
+        </article>
+      </div>
+
+      <div class="more">
+        <div class="fade-in">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 21v-5h-5"/></svg>
+          <h4><span data-l="en">rereads</span><span data-l="ko">다시 읽기</span></h4>
+          <p><span data-l="en">Each read of a book is kept as its own round.</span><span data-l="ko">같은 책을 다시 읽을 때마다 회차별 기록이 따로 남습니다.</span></p>
+        </div>
+        <div class="fade-in">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+          <h4><span data-l="en">bookmarks</span><span data-l="ko">책갈피</span></h4>
+          <p><span data-l="en">Small milestones you collect as you read.</span><span data-l="ko">책을 읽어가며 자연스럽게 모이는 작은 이정표들.</span></p>
+        </div>
+        <div class="fade-in">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M3 20h18M3 11h18"/><path d="M5 11V4M8 11V6M11 11V3M14 20v-6M17 20v-8M20 20v-5"/></svg>
+          <h4><span data-l="en">shelf sections</span><span data-l="ko">책장 구획</span></h4>
+          <p><span data-l="en">Group books into your own sections and series.</span><span data-l="ko">나만의 분류와 시리즈로 책장을 나누어 정리해 보세요.</span></p>
         </div>
       </div>
-      <div class="txt"><h3>Your year in reading</h3><p>Books finished, pages read and reading days — counted quietly.</p></div>
-    </article>
-  </div>
-
-  <div class="more">
-    <div class="reveal">
-      <svg class="ico" viewBox="0 0 28 28" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.5A8.5 8.5 0 0 0 6.6 8.2M6 16.5a8.5 8.5 0 0 0 15.4 3.3"/><path d="M6 4.5v4h4M22 23.5v-4h-4"/></svg>
-      <div><h3>Rereads</h3><p>Each read of a book is kept as its own round.</p></div>
     </div>
-    <div class="reveal" style="--d:80ms">
-      <svg class="ico" viewBox="0 0 28 28" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><g class="ribbon"><path d="M8 4h12v20l-6-4.5L8 24z"/></g></svg>
-      <div><h3>Bookmarks</h3><p>Small milestones you collect as you read.</p></div>
-    </div>
-    <div class="reveal" style="--d:160ms">
-      <svg class="ico" viewBox="0 0 28 28" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5h20M4 23.5h20"/><path d="M6.5 11.5V5h3v6.5M11 11.5V6.5h3v5M17 11.5V4h3.5v7.5M6.5 23.5V17h3v6.5M11 23.5v-5.5h3v5.5"/></svg>
-      <div><h3>Shelf sections</h3><p>Group books into your own sections and series.</p></div>
-    </div>
-  </div>
-</div></section>
+  </section>
 
-<section aria-labelledby="p-title" style="padding-top:0"><div class="wrap">
-  <div class="sec-head reveal">
-    <h2 id="p-title">Your reading is yours.</h2>
-    <p class="lead">Your reading records stay on your phone. Only book lookups go online.</p>
-  </div>
-  <div class="priv">
-    <div class="reveal"><h3>Stored on your phone</h3><p>Your shelf, reading records and quotes stay on this device. There is no account.</p></div>
-    <div class="reveal" style="--d:80ms"><h3>Book lookups only</h3><p>To find a book, the app sends your search words to a public book database, and later the book's ID to refresh its details. No tracking.</p></div>
-    <div class="reveal" style="--d:160ms"><h3>Back up to a file</h3><p>Export a backup file in Settings › Data to move to a new phone. Backups are not automatic.</p></div>
-  </div>
-</div></section>
+  <section class="gut" id="privacy">
+    <div class="w">
+      <p class="lab fade-in">privacy</p>
+      <h2 class="t fade-in"><span data-l="en">your reading is yours<span class="g">.</span></span><span data-l="ko">당신의 독서는 오직 당신의 것<span class="g">.</span></span></h2>
+      <p class="lead fade-in" style="margin-top:16px;max-width:560px"><span data-l="en">Your reading records stay on your phone. Only book lookups go online.</span><span data-l="ko">모든 독서 기록은 기기 안에만 머뭅니다. 도서 정보를 찾을 때만 잠시 네트워크를 거칩니다.</span></p>
+      <div class="pv">
+        <div class="fade-in"><h4><span data-l="en">stored on your phone</span><span data-l="ko">기기에만 저장</span></h4><p><span data-l="en">Your shelf, records and quotes are kept on your device. There’s no account.</span><span data-l="ko">책장과 기록, 문장은 기기에만 남습니다. 계정은 없습니다.</span></p></div>
+        <div class="fade-in"><h4><span data-l="en">book lookups only</span><span data-l="ko">도서 검색만 온라인</span></h4><p><span data-l="en">Only what you search for is sent to public book databases. No tracking.</span><span data-l="ko">검색어만 공개 도서 데이터베이스로 보냅니다. 추적은 없습니다.</span></p></div>
+        <div class="fade-in"><h4><span data-l="en">back up to a file</span><span data-l="ko">파일로 백업</span></h4><p><span data-l="en">Switching phones? Export a backup file in Settings › Data.</span><span data-l="ko">기기를 바꿀 때는 설정 › 데이터 관리에서 백업 파일을 내보내세요.</span></p></div>
+      </div>
+    </div>
+  </section>
 
-<section id="pro" aria-labelledby="pro-title" style="padding-top:0"><div class="wrap">
-  <div class="sec-head reveal">
-    <h2 id="pro-title">Free to start.<br>Pay once for more.</h2>
-    <p class="lead">Logging, quotes and stats are free. Pro is a one-time purchase — no subscription.</p>
-  </div>
-  <div class="plans">
-    <div class="plan reveal">
-      <div class="head"><h3>Free</h3><span>Up to 30 books</span></div>
-      <ul>
-        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Log pages, rereads and a one-line memory</li>
-        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Quotes and highlights</li>
-        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Reading stats and bookmarks</li>
-        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Shelf sections and series</li>
-        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Share your shelf as an image</li>
-        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Neon shelf palette</li>
+  <section class="gut" id="pro">
+    <div class="w">
+      <p class="lab fade-in">free &amp; pro</p>
+      <h2 class="t fade-in"><span data-l="en">free to start. pay once for more<span class="g">.</span></span><span data-l="ko">가볍게 시작하고, 필요할 때 한 번만<span class="g">.</span></span></h2>
+      <p class="lead fade-in" style="margin-top:16px;max-width:560px"><span data-l="en">Logging, quotes and stats are free. Pro is a one-time purchase — no subscription.</span><span data-l="ko">페이지 기록과 문장 수집, 통계는 무료입니다. Pro는 구독 없는 일회성 구매입니다.</span></p>
+      <div class="plans">
+        <div class="plan fade-in">
+          <h3>free</h3>
+          <p class="sub"><span data-l="en">up to 30 books</span><span data-l="ko">최대 30권</span></p>
+          <ul>
+            <li><span data-l="en">Log pages, rereads and a one-line memory</span><span data-l="ko">페이지 기록, 다시 읽기, 한 줄 감상 남기기</span></li>
+            <li><span data-l="en">Quotes and highlights</span><span data-l="ko">책 속 문장 수집 및 하이라이트</span></li>
+            <li><span data-l="en">Reading stats and bookmarks</span><span data-l="ko">독서 통계 및 책갈피</span></li>
+            <li><span data-l="en">Shelf sections and series</span><span data-l="ko">책장 구획 및 시리즈 분류</span></li>
+            <li><span data-l="en">Share your shelf as an image</span><span data-l="ko">내 책장을 이미지로 저장 및 공유</span></li>
+            <li><span data-l="en">Neon shelf palette</span><span data-l="ko">Neon 책장 팔레트</span></li>
+          </ul>
+        </div>
+        <div class="plan pro fade-in">
+          <h3>pro</h3>
+          <p class="sub"><span data-l="en">one-time purchase · no subscription</span><span data-l="ko">일회성 구매 · 구독 없음</span></p>
+          <ul>
+            <li><span data-l="en">Unlimited books</span><span data-l="ko">권수 제한 없는 책장</span></li>
+            <li><span data-l="en">Three more shelf palettes: Modern, Rainbow, My covers</span><span data-l="ko">추가 책장 팔레트 3종 (Modern, Rainbow, 내 표지)</span></li>
+            <li><span data-l="en">Pick your own spine colors</span><span data-l="ko">책등 색상 직접 고르기</span></li>
+            <li><span data-l="en">A shelf of the books you finished each year</span><span data-l="ko">연도별 완독 책장 모아보기</span></li>
+            <li><span data-l="en">Compare two reads of the same book</span><span data-l="ko">같은 책의 두 번의 독서 기록 비교하기</span></li>
+            <li><span data-l="en">Turn a quote into an image card</span><span data-l="ko">저장한 문장을 이미지 카드로 만들기</span></li>
+            <li><span data-l="en">Rediscover a random saved quote</span><span data-l="ko">저장해 둔 문장 랜덤으로 다시 만나기</span></li>
+          </ul>
+          <p class="note"><span data-l="en">Restore Pro on any device signed in to the same Apple Account or Google account.</span><span data-l="ko">같은 Apple 계정 또는 Google 계정으로 로그인한 기기에서 Pro를 복원할 수 있어요.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gut" id="support">
+    <div class="w sup">
+      <div>
+        <p class="lab fade-in">support</p>
+        <h2 class="t fade-in"><span data-l="en">need a hand<span class="g">?</span></span><span data-l="ko">도움이 필요하신가요<span class="g">?</span></span></h2>
+        <p class="lead fade-in" style="margin-top:16px"><span data-l="en">Write to us and include your device and app version.</span><span data-l="ko">사용 중인 기기와 앱 버전을 함께 적어 편하게 메일을 보내주세요.</span></p>
+        <a class="mailbtn fade-in" id="mailbtn" href="mailto:atelieroddmorrow@gmail.com?subject=pagemoor%20support">atelieroddmorrow@gmail.com</a>
+      </div>
+      <ul class="faq">
+        <li class="fade-in"><h4><span data-l="en">restore pro</span><span data-l="ko">Pro 구매 복원</span></h4><p><span data-l="en">Sign in to the same Apple Account or Google account you used to buy Pro, then go to Settings › Restore purchase.</span><span data-l="ko">Pro를 구매한 Apple 계정 또는 Google 계정으로 로그인한 뒤 설정 › 구매 복원을 눌러 주세요.</span></p></li>
+        <li class="fade-in"><h4><span data-l="en">switching phones</span><span data-l="ko">기기를 바꿀 때</span></h4><p><span data-l="en">Your records are stored on your device. Before you switch, export a backup in Settings › Data.</span><span data-l="ko">기록은 기기에 저장됩니다. 바꾸기 전에 설정 › 데이터 관리에서 백업을 내보내 주세요.</span></p></li>
+        <li class="fade-in"><h4><span data-l="en">book details look wrong?</span><span data-l="ko">책 정보가 다르게 보이나요?</span></h4><p><span data-l="en">Book details come from public book databases. You can edit any book’s details in the app.</span><span data-l="ko">책 정보는 공개 도서 데이터베이스에서 가져옵니다. 앱 안에서 직접 고칠 수 있어요.</span></p></li>
       </ul>
     </div>
-    <div class="plan pro reveal" style="--d:80ms">
-      <div class="head"><h3>Pro</h3><span>One-time purchase</span></div>
-      <ul>
-        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Unlimited books</li>
-        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Three more shelf palettes: Modern, Rainbow, My covers</li>
-        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Pick your own spine colors</li>
-        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>A shelf of the books you finished each year</li>
-        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Compare two reads of the same book</li>
-        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Turn a quote into an image card</li>
-        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Rediscover a random saved quote</li>
-      </ul>
-      <p class="note">Restore it on any device signed in to the same Apple ID or Google account.</p>
-    </div>
-  </div>
-</div></section>
-
-<section id="support" aria-labelledby="s-title" style="padding-top:0"><div class="wrap support">
-  <div class="reveal">
-    <h2 id="s-title">Need a hand?</h2>
-    <p class="lead" style="margin-top:16px">Write to us and include your device and app version.</p>
-    <a class="mail" href="mailto:atelieroddmorrow@gmail.com">atelieroddmorrow@gmail.com</a>
-  </div>
-  <div class="faq reveal" style="--d:80ms">
-    <div><h3>Restore Pro</h3><p>Settings › Restore Purchase, signed in to the same Apple ID or Google account you used to buy Pro.</p></div>
-    <div><h3>Switching phones</h3><p>Your records are stored on your device. Export a backup in Settings › Data before you switch.</p></div>
-    <div><h3>Book details look wrong?</h3><p>Book details come from public book databases. You can edit any book's details in the app.</p></div>
-  </div>
-</div></section>
+  </section>
 </main>
 
-<footer><div class="wrap">
-  <span>© 2026 Atelier Oddmorrow</span>
-  <nav aria-label="Legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="support.html">Support</a><a href="mailto:atelieroddmorrow@gmail.com">Contact</a></nav>
-</div></footer>
+<footer class="gut">
+  <div class="w">
+    <div class="fr">
+      <div><div class="nm">pagemoor · atelier<span class="g">.</span> oddmorrow</div><div class="tg"><span data-l="en">a moor where your reading grows</span><span data-l="ko">나의 독서가 쌓이는 조용한 황야</span></div></div>
+      <div class="ln">
+        <a href="https://atelieroddmorrow.github.io/preview/">atelier. o.m.</a>
+        <a data-l="en" href="privacy.html">privacy policy</a><a data-l="ko" href="privacy-ko.html">개인정보 처리방침</a>
+        <a data-l="en" href="terms.html">terms of use</a><a data-l="ko" href="terms-ko.html">이용약관</a>
+        <a data-l="en" href="support.html">support</a><a data-l="ko" href="support-ko.html">지원</a>
+        <a href="mailto:atelieroddmorrow@gmail.com">contact</a>
+      </div>
+    </div>
+    <p class="cp">© 2026 atelier. oddmorrow. all rights reserved.</p>
+  </div>
+</footer>
 
 <script>
-(function(){
-  var shelf=document.getElementById('heroShelf');
-  requestAnimationFrame(function(){shelf.classList.add('go')});
-  var els=document.querySelectorAll('.reveal');
-  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.12});
-  els.forEach(function(e){io.observe(e)});
-})();
+{
+  const root = document.documentElement;
+  const KO = () => root.lang === 'ko';
+
+  /* ---------- shelf data ---------- */
+  const BOOKS = [
+    [['Demian','데미안','toRead',0,0,150,34],['The Little Prince','어린 왕자','reading',45,0,128,30],['The Old Man and the Sea','노인과 바다','finished',0,0,138,32],
+     ['1984','1984','paused',30,-8,160,36],['The Great Gatsby','위대한 개츠비','finished',0,0,146,34],['Pride and Prejudice','오만과 편견','toRead',0,0,164,40],['The Stranger','이방인','finished',0,0,122,28]],
+    [['Animal Farm','동물농장','paused',30,0,126,30],['Brave New World','멋진 신세계','finished',0,0,152,34],['Crime and Punishment','죄와 벌','toRead',0,0,166,42],
+     ['Hamlet','햄릿','reading',45,6,118,28],['Moby-Dick','모비 딕','finished',0,0,160,40],['Frankenstein','프랑켄슈타인','paused',30,0,140,32],['Walden','월든','finished',0,0,148,34]]
+  ];
+  const STATUS = {reading:['reading','읽는 중'],finished:['finished','완독'],paused:['paused','멈춤'],toRead:['to read','읽을 책']};
+  const PAL = {
+    neon:['#EB7142','#FAD77B','#6E7024','#A8C796','#96B8E0','#B496D9','#E06C8E','#9C0A69','#B8372E','#F6B915','#4F8A8B','#E89B6C','#7A9CC6','#C2D56B'],
+    modern:['#D8C8B4','#8D9988','#586A7A','#C79C82','#9AA2AC','#7A6E7D','#B98E8E','#4A4E59','#8C584C','#B5AE9A','#6F8279','#A69580','#5F5A6B','#C4B5A8'],
+    rainbow:Array.from({length:14},(_,i)=>`hsl(${Math.round(i*360/14)},62%,62%)`)
+  };
+  const ICON = {
+    finished:'<svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    paused:'<svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5v7M8 2.5v7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
+  };
+  const ink = (c) => {
+    const el = document.createElement('i'); el.style.color = c; document.body.appendChild(el);
+    const m = getComputedStyle(el).color.match(/\d+(\.\d+)?/g).map(Number); el.remove();
+    const L = (0.2126*m[0] + 0.7152*m[1] + 0.0722*m[2]) / 255;
+    return L > 0.55 ? '#1b1b20' : '#f6f4f0';
+  };
+  const spineHTML = (b, idx, extra='') => {
+    const [en, ko, st, pct, tilt, h, w] = b;
+    const bar = pct ? `<span class="pb"><b style="width:${pct}%"></b></span>` : '';
+    return `<button type="button" class="sp${extra}" data-i="${idx}" style="height:${h}px;flex-basis:${w}px;${tilt?`transform:rotate(${tilt}deg);`:''}" aria-label="${en}">${ICON[st]||''}<span data-l="en">${en}</span><span data-l="ko">${ko}</span>${bar}</button>`;
+  };
+  const shelves = document.getElementById('shelves');
+  const flat = BOOKS.flat();
+  shelves.innerHTML = BOOKS.map((row, r) =>
+    `<div class="row">${row.map((b, c) => spineHTML(b, r*7+c)).join('')}</div><div class="plank"></div>`).join('');
+  const spines = [...shelves.querySelectorAll('.sp')];
+  let pal = 'neon', sel = 13;
+  const paint = () => {
+    spines.forEach((s, i) => { const bg = PAL[pal][i % PAL[pal].length]; s.style.backgroundColor = bg; s.style.color = ink(bg); });
+  };
+  const caption = () => {
+    const b = flat[sel];
+    document.getElementById('capT').textContent = KO() ? b[1] : b[0];
+    document.getElementById('capS').textContent = STATUS[b[2]][KO() ? 1 : 0];
+    spines.forEach((s, i) => s.classList.toggle('sel', i === sel));
+  };
+  spines.forEach((s, i) => s.addEventListener('click', () => { sel = i; caption(); }));
+  document.querySelectorAll('.tabs button').forEach(t => t.addEventListener('click', () => {
+    pal = t.dataset.pal;
+    document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-pressed', x === t ? 'true' : 'false'));
+    paint();
+  }));
+  paint();
+
+  /* ---------- legend ---------- */
+  const LEG = [['The Little Prince','어린 왕자','reading',45,0,118,30,'#FAD77B'],['Moby-Dick','모비 딕','finished',0,0,132,30,'#6E7024'],
+               ['Hamlet','햄릿','paused',30,0,104,30,'#96B8E0'],['Emma','엠마','toRead',0,0,124,30,'#E06C8E']];
+  document.getElementById('legend').innerHTML = LEG.map((b, i) => {
+    const s = spineHTML(b, 'l'+i).replace('<button type="button"', '<div').replace(/<\/button>$/, '</div>')
+      .replace('style="', `style="background:${b[7]};color:${ink(b[7])};`);
+    return `<div class="c">${s}<div class="mini"></div><div class="k"><span data-l="en">${STATUS[b[2]][0]}</span><span data-l="ko">${STATUS[b[2]][1]}</span></div></div>`;
+  }).join('');
+
+  /* ---------- page stepper ---------- */
+  let pg = 61; const START = 49, TOTAL = 136;
+  const pgNow = document.getElementById('pgNow'), pgBar = document.getElementById('pgBar'), pgRead = document.getElementById('pgRead');
+  const upd = () => {
+    pgNow.textContent = pg; pgBar.style.width = (pg / TOTAL * 100).toFixed(1) + '%';
+    const r = Math.max(0, pg - START); pgRead.textContent = '+' + r;
+  };
+  document.getElementById('pgMinus').addEventListener('click', () => { pg = Math.max(0, pg - 6); upd(); });
+  document.getElementById('pgPlus').addEventListener('click', () => { pg = Math.min(TOTAL, pg + 6); upd(); });
+  upd();
+
+  /* ---------- quotes ---------- */
+  const Q = [
+    ['I went to the woods because I wished to <mark>live deliberately</mark>, to front only the essential facts of life.', 'Walden · p. 90'],
+    ['The bird fights its way out of the egg. <mark>The egg is the world.</mark>', 'Demian · p. 114'],
+    ['It is only with the heart that one can see rightly; <mark>what is essential is invisible to the eye.</mark>', 'The Little Prince · p. 87']
+  ];
+  let qi = 0; const qel = document.getElementById('quote');
+  const showQ = () => { qel.innerHTML = `“${Q[qi][0]}”<span class="src">${Q[qi][1]}</span>`; };
+  document.getElementById('another').addEventListener('click', () => {
+    qel.style.opacity = 0;
+    setTimeout(() => { qi = (qi + 1) % Q.length; showQ(); qel.style.opacity = 1; }, 220);
+  });
+  document.querySelectorAll('.pens button').forEach(p => p.addEventListener('click', () => {
+    root.style.setProperty('--pen', p.dataset.pen === 'b' ? 'var(--pen-b)' : 'var(--pen-y)');
+    document.querySelectorAll('.pens button').forEach(x => x.setAttribute('aria-pressed', x === p ? 'true' : 'false'));
+  }));
+  showQ();
+
+  /* ---------- months ---------- */
+  const M = [['Jan',0,0],['Feb',0,0],['Mar',0,0],['Apr',0,0],['May',980,8],['Jun',1240,10],['Jul',1460,12],['Aug',1920,16],['Sep',1388,11],['Oct',1610,12],['Nov',1350,11],['Dec',1300,10]];
+  const mel = document.getElementById('months'), tip = document.getElementById('mtip');
+  const maxP = Math.max(...M.map(m => m[1]));
+  mel.innerHTML = M.map((m, i) => `<button type="button" data-m="${i}" aria-pressed="false" aria-label="${m[0]}"><i class="${m[1]?'':'z'}" style="height:${m[1] ? Math.round(m[1]/maxP*58) : 1}px"></i><em>${m[0][0]}</em></button>`).join('');
+  const tipFor = (i) => {
+    const m = M[i];
+    if (KO()) return m[1] ? `${i+1}월 · ${m[1].toLocaleString()}쪽 · ${m[2]}일` : `${i+1}월 · 기록 없음`;
+    return m[1] ? `${m[0]} · ${m[1].toLocaleString()}p · ${m[2]} days` : `${m[0]} · no reading yet`;
+  };
+  let mi = 7;
+  const setM = (i) => { mi = i; tip.textContent = tipFor(i); mel.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', k === i ? 'true' : 'false')); };
+  mel.querySelectorAll('button').forEach((b, i) => { b.addEventListener('mouseenter', () => setM(i)); b.addEventListener('click', () => setM(i)); b.addEventListener('focus', () => setM(i)); });
+
+  /* ---------- language ---------- */
+  const mailbtn = document.getElementById('mailbtn');
+  const setLang = (l) => {
+    root.lang = l;
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === l ? 'true' : 'false'));
+    mailbtn.href = 'mailto:atelieroddmorrow@gmail.com?subject=' + encodeURIComponent(l === 'ko' ? 'pagemoor 문의' : 'pagemoor support');
+    caption(); setM(mi);
+    try { localStorage.setItem('om-lang', l); } catch (e) {}
+  };
+  let saved = null; try { saved = localStorage.getItem('om-lang'); } catch (e) {}
+  setLang(saved === 'ko' ? 'ko' : 'en');
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.set)));
+
+  /* ---------- motion ---------- */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const els = document.querySelectorAll('.fade-in');
+  if (reduce || !('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('visible')); }
+  else {
+    const io = new IntersectionObserver((es) => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); } }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.hero .fade-in').forEach((e, i) => setTimeout(() => e.classList.add('visible'), 150 + i * 110));
+    els.forEach(e => { if (!e.closest('.hero')) io.observe(e); });
+    setTimeout(() => {
+      spines[13].style.animation = 'lean 1.1s ease 1';
+      spines[12].style.animation = 'lift 1.1s ease 1';
+    }, 1300);
+  }
+}
 </script>
 </body>
 </html>
