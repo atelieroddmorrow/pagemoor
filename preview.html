@@ -200,6 +200,13 @@ footer .cp{text-align:center;font-size:10px;color:var(--om-text-dim);letter-spac
 .fade-in.visible{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.fade-in{opacity:1;transform:none}html{scroll-behavior:auto}}
 
+/* 12/1: 큰 화면에서는 책장 박스를 512×512 정사각형으로 */
+@media (min-width:961px){
+  .stage{width:512px;height:512px;justify-self:end;display:flex;flex-direction:column}
+  .stage .row{height:170px}
+  .stage .plank{margin-bottom:12px}
+  .stage .cap{margin-top:auto}
+}
 @media (max-width:960px){
   .hero .w,.head2,.sup{grid-template-columns:1fr}
   .hero .w{gap:48px}
