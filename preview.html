@@ -6,6 +6,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>pagemoor — where every read stays.</title>
 <meta name="description" content="pagemoor is a calm bookshelf for everything you read. Log the page you're on, keep the lines you love, and watch your shelf grow.">
+<meta property="og:title" content="pagemoor — where every read stays.">
+<meta property="og:description" content="A calm bookshelf for everything you read. Log the page you’re on, keep the lines you love, and watch your shelf grow.">
 <meta name="theme-color" content="#0e0e10">
 <link rel="icon" href="img/mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -89,7 +91,7 @@ nav.top ul a:hover{color:var(--om-text)}
 .sp:hover{filter:brightness(1.08)}
 .sp.sel{box-shadow:0 0 0 1px var(--om-accent)}
 .sp .ic{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:12px;height:12px;opacity:.9}
-.sp .pb{position:absolute;left:5px;right:5px;bottom:7px;height:3px;border-radius:2px;background:rgba(0,0,0,.2);overflow:hidden}
+.sp .pb{position:absolute;left:5px;right:5px;bottom:7px;height:3px;border-radius:2px;background:color-mix(in srgb,currentColor 25%,transparent);overflow:hidden}
 .sp .pb b{display:block;height:100%;background:currentColor;opacity:.85;transition:background-color .5s}
 .cap{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--om-border);margin:0 -18px;padding:12px 18px;font-size:13px}
 .cap .tt{font-family:var(--serif);font-size:17px;color:var(--om-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -107,7 +109,7 @@ nav.top ul a:hover{color:var(--om-text)}
 .fc:hover{background:var(--om-card-hover);border-color:rgba(196,168,130,.3)}
 .fc.visible:hover{transform:translateY(-4px)}
 .fc:hover::before{opacity:1}
-.panel{background:var(--om-bg-soft);border:1px solid var(--om-border);border-radius:12px;height:220px;padding:18px;margin-bottom:24px;position:relative;overflow:hidden}
+.panel{background:var(--om-bg-soft);border:1px solid var(--om-border);border-radius:12px;min-height:220px;height:auto;padding:18px;margin-bottom:24px;position:relative;overflow:hidden}
 .fc h3{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.25;margin:0 12px 8px;letter-spacing:.3px}
 .fc p{margin:0 12px;color:var(--om-text-muted);font-size:14px}
 /* legend panel */
@@ -137,6 +139,7 @@ nav.top ul a:hover{color:var(--om-text)}
 .another{all:unset;cursor:pointer;font-size:11px;letter-spacing:.5px;color:var(--om-text-muted);border:1px solid var(--om-border);border-radius:100px;padding:4px 12px}
 .another:hover{color:var(--om-text)}
 .qt{font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.55;color:var(--om-text);margin:0;transition:opacity .3s}
+html[lang="ko"] .qt{font-family:var(--sans);font-style:normal;font-size:15px;line-height:1.9}
 .qt mark{background:linear-gradient(transparent 40%,var(--pen) 40%,var(--pen) 90%,transparent 90%);color:inherit;padding:0 2px}
 .src{display:block;margin-top:10px;font-size:11px;color:var(--om-text-dim);letter-spacing:.5px}
 /* stats panel */
@@ -194,6 +197,10 @@ footer .tg{font-size:12px;color:var(--om-text-dim)}
 footer .ln{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:12px;color:var(--om-text-dim)}
 footer .ln a:hover{color:var(--om-text-muted)}
 footer .cp{text-align:center;font-size:10px;color:var(--om-text-dim);letter-spacing:.5px;margin:40px 0 0}
+
+/* all:unset 뒤 box-sizing 되돌리기 */
+.sp,.ctl button,.tabs button,.pens button,.another,.months button,.lang button{box-sizing:border-box}
+.ctl button:disabled{opacity:.35;cursor:default}
 
 /* motion */
 .fade-in{opacity:0;transform:translateY(20px);transition:opacity .75s ease,transform .75s ease}
@@ -533,7 +540,7 @@ nav.top a:focus-visible,footer.ft a:focus-visible{outline:1px solid var(--om-acc
     // 기운 만큼 옆 책과 띄운다(높이 × sin 각도).
     const lean = tilt ? Math.ceil(h * Math.sin(Math.abs(tilt) * Math.PI / 180)) + 2 : 0;
     const tiltCss = tilt ? `transform:rotate(${tilt}deg);transform-origin:${tilt < 0 ? 'bottom left' : 'bottom right'};${tilt < 0 ? 'margin-left' : 'margin-right'}:${lean}px;` : '';
-    return `<button type="button" class="sp${tilt ? ' tl' : ''}${extra}" data-i="${idx}" style="height:${h}px;width:${w}px;${tiltCss}" aria-label="${en}">${ICON[st]||''}<span data-l="en">${en}</span><span data-l="ko">${ko}</span>${bar}</button>`;
+    return `<button type="button" class="sp${tilt ? ' tl' : ''}${extra}" data-i="${idx}" style="height:${h}px;width:${w}px;${tiltCss}" aria-label="${KO() ? ko : en}">${ICON[st]||''}<span data-l="en">${en}</span><span data-l="ko">${ko}</span>${bar}</button>`;
   };
   const shelves = document.getElementById('shelves');
   const flat = BOOKS.flat();
@@ -573,19 +580,21 @@ nav.top a:focus-visible,footer.ft a:focus-visible{outline:1px solid var(--om-acc
   const upd = () => {
     pgNow.textContent = pg; pgBar.style.width = (pg / TOTAL * 100).toFixed(1) + '%';
     const r = Math.max(0, pg - START); pgRead.textContent = '+' + r;
+    document.getElementById('pgMinus').disabled = pg <= 1; document.getElementById('pgPlus').disabled = pg >= TOTAL;
   };
-  document.getElementById('pgMinus').addEventListener('click', () => { pg = Math.max(0, pg - 6); upd(); });
+  document.getElementById('pgMinus').addEventListener('click', () => { pg = Math.max(1, pg - 6); upd(); });
   document.getElementById('pgPlus').addEventListener('click', () => { pg = Math.min(TOTAL, pg + 6); upd(); });
   upd();
 
   /* ---------- quotes ---------- */
+  /* [영어, 한국어(직접 옮김), 출처 영어, 출처 한국어] */
   const Q = [
-    ['I went to the woods because I wished to <mark>live deliberately</mark>, to front only the essential facts of life.', 'Walden · p. 90'],
-    ['The bird fights its way out of the egg. <mark>The egg is the world.</mark>', 'Demian · p. 114'],
-    ['It is only with the heart that one can see rightly; <mark>what is essential is invisible to the eye.</mark>', 'The Little Prince · p. 87']
+    ['I went to the woods because I wished to <mark>live deliberately</mark>, to front only the essential facts of life.', '내가 숲으로 간 것은 <mark>신중하게 살고</mark> 싶어서였다. 삶의 본질적인 사실들만 마주하고 싶었다.', 'Walden · p. 90', '월든 · 90쪽'],
+    ['The bird fights its way out of the egg. <mark>The egg is the world.</mark>', '새는 알을 깨고 나오려 싸운다. <mark>알은 세계다.</mark>', 'Demian · p. 114', '데미안 · 114쪽'],
+    ['It is only with the heart that one can see rightly; <mark>what is essential is invisible to the eye.</mark>', '마음으로 보아야만 제대로 볼 수 있어. <mark>가장 중요한 것은 눈에 보이지 않아.</mark>', 'The Little Prince · p. 87', '어린 왕자 · 87쪽']
   ];
   let qi = 0; const qel = document.getElementById('quote');
-  const showQ = () => { qel.innerHTML = `“${Q[qi][0]}”<span class="src">${Q[qi][1]}</span>`; };
+  const showQ = () => { const k = KO(); qel.innerHTML = `“${Q[qi][k ? 1 : 0]}”<span class="src">${Q[qi][k ? 3 : 2]}</span>`; };
   document.getElementById('another').addEventListener('click', () => {
     qel.style.opacity = 0;
     setTimeout(() => { qi = (qi + 1) % Q.length; showQ(); qel.style.opacity = 1; }, 220);
@@ -600,7 +609,7 @@ nav.top a:focus-visible,footer.ft a:focus-visible{outline:1px solid var(--om-acc
   const M = [['Jan',0,0],['Feb',0,0],['Mar',0,0],['Apr',0,0],['May',980,8],['Jun',1240,10],['Jul',1460,12],['Aug',1920,16],['Sep',1388,11],['Oct',1610,12],['Nov',1350,11],['Dec',1300,10]];
   const mel = document.getElementById('months'), tip = document.getElementById('mtip');
   const maxP = Math.max(...M.map(m => m[1]));
-  mel.innerHTML = M.map((m, i) => `<button type="button" data-m="${i}" aria-pressed="false" aria-label="${m[0]}"><i class="${m[1]?'':'z'}" style="height:${m[1] ? Math.round(m[1]/maxP*58) : 1}px"></i><em>${m[0][0]}</em></button>`).join('');
+  mel.innerHTML = M.map((m, i) => `<button type="button" data-m="${i}" aria-pressed="false" aria-label="${KO() ? (i+1)+'월' : m[0]}"><i class="${m[1]?'':'z'}" style="height:${m[1] ? Math.round(m[1]/maxP*58) : 1}px"></i><em>${m[0][0]}</em></button>`).join('');
   const tipFor = (i) => {
     const m = M[i];
     if (KO()) return m[1] ? `${i+1}월 · ${m[1].toLocaleString()}쪽 · ${m[2]}일` : `${i+1}월 · 기록 없음`;
@@ -616,7 +625,9 @@ nav.top a:focus-visible,footer.ft a:focus-visible{outline:1px solid var(--om-acc
     root.lang = l;
     document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === l ? 'true' : 'false'));
     mailbtn.href = 'mailto:atelieroddmorrow@gmail.com?subject=' + encodeURIComponent(l === 'ko' ? 'pagemoor 문의' : 'pagemoor support');
-    caption(); setM(mi);
+    caption(); setM(mi); showQ();
+    spines.forEach((sp, i) => sp.setAttribute('aria-label', flat[i][l === 'ko' ? 1 : 0]));
+    mel.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-label', l === 'ko' ? (i+1)+'월' : M[i][0]));
     try { localStorage.setItem('om-lang', l); } catch (e) {}
   };
   let saved = null; try { saved = localStorage.getItem('om-lang'); } catch (e) {}
