@@ -23,8 +23,8 @@
 <style>
 :root{
   --om-bg:#0e0e10;--om-bg-soft:#141418;--om-card:#1a1a20;--om-card-hover:#22222a;--om-border:#2a2a34;
-  --om-text:#e8e6e3;--om-text-muted:#8a8890;--om-text-dim:#5a5862;--om-accent:#c4a882;
-  --om-plank:#23232b;--om-plank-edge:#17171d;--pen-y:rgba(196,168,130,.34);--pen-b:rgba(150,184,224,.3);--pen:var(--pen-y);
+  --om-text:#e8e6e3;--om-text-muted:#8a8890;--om-text-dim:#5a5862;--om-accent:#d4a3ae;
+  --om-plank:#23232b;--om-plank-edge:#17171d;--pen-y:rgba(212,163,174,.34);--pen-b:rgba(150,184,224,.3);--pen:var(--pen-y);
   --serif:'Cormorant Garamond',Georgia,serif;--sans:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;
   color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -35,6 +35,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;op
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 a{color:inherit;text-decoration:none}
 .g{color:var(--om-accent)}
+.g.om-g{color:#c4a882}
 .gut{padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}
 .w{max-width:1120px;margin:0 auto}
 [data-l]{display:none}
@@ -66,7 +67,7 @@ nav.top ul a:hover{color:var(--om-text)}
 /* hero */
 .hero{position:relative;display:flex;align-items:center;padding-top:132px;padding-bottom:72px;overflow:hidden}
 .hero::before{content:"";position:absolute;left:50%;top:50%;width:720px;height:720px;max-width:150vw;max-height:150vw;transform:translate(-50%,-50%);
-  border-radius:50%;background:radial-gradient(circle,rgba(196,168,130,.065) 0%,rgba(196,168,130,0) 70%);pointer-events:none}
+  border-radius:50%;background:radial-gradient(circle,rgba(212,163,174,.065) 0%,rgba(212,163,174,0) 70%);pointer-events:none}
 .hero .w{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;width:100%}
 .by{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:1px;color:var(--om-text-dim);margin:0 0 24px}
 .by i{width:6px;height:6px;border-radius:50%;background:var(--om-accent);opacity:.7;display:block}
@@ -117,7 +118,7 @@ html[lang="ko"] .hero h1{font-size:clamp(38px,5vw,60px);line-height:1.2;letter-s
 .fc{position:relative;background:var(--om-card);border:1px solid var(--om-border);border-radius:16px;padding:16px 16px 28px;overflow:hidden;
   transition:background .4s,border-color .4s,transform .4s,opacity .75s}
 .fc::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--om-accent),transparent);opacity:0;transition:opacity .4s}
-.fc:hover{background:var(--om-card-hover);border-color:rgba(196,168,130,.3)}
+.fc:hover{background:var(--om-card-hover);border-color:rgba(212,163,174,.3)}
 .fc.visible:hover{transform:translateY(-4px)}
 .fc:hover::before{opacity:1}
 .panel{background:var(--om-bg-soft);border:1px solid var(--om-border);border-radius:12px;min-height:224px;height:auto;padding:18px;margin-bottom:24px;position:relative;overflow:hidden}
@@ -138,7 +139,7 @@ html[lang="ko"] .hero h1{font-size:clamp(38px,5vw,60px);line-height:1.2;letter-s
 .ctl button:hover{border-color:var(--om-text-dim)}
 .ctl button:active{background:var(--om-card-hover)}
 .ctl output{min-width:52px;text-align:center;font-family:var(--serif);font-size:26px;color:var(--om-text);border-bottom:1px solid var(--om-border);line-height:1.3}
-.track{height:4px;border-radius:2px;background:rgba(196,168,130,.12);overflow:hidden;margin-bottom:12px}
+.track{height:4px;border-radius:2px;background:rgba(212,163,174,.12);overflow:hidden;margin-bottom:12px}
 .track b{display:block;height:100%;background:var(--om-accent);border-radius:2px;transition:width .35s ease}
 .rd{display:flex;justify-content:space-between;font-size:12px;color:var(--om-text-dim)}
 .rd strong{font-weight:400;color:var(--om-accent);font-size:14px}
@@ -180,7 +181,7 @@ html[lang="ko"] .qt{font-family:var(--sans);font-style:normal;font-size:15px;lin
 /* plans */
 .plans{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:48px}
 .plan{position:relative;background:var(--om-card);border:1px solid var(--om-border);border-radius:16px;padding:32px 32px 28px;overflow:hidden}
-.plan.pro{background:linear-gradient(180deg,rgba(196,168,130,.07),rgba(196,168,130,0) 60%),var(--om-card)}
+.plan.pro{background:linear-gradient(180deg,rgba(212,163,174,.07),rgba(212,163,174,0) 60%),var(--om-card)}
 .plan.pro::before{content:"";position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--om-accent),transparent)}
 .plan h3{font-family:var(--serif);font-weight:400;font-size:32px;margin:0;line-height:1.1}
 .plan .sub{font-size:12px;color:var(--om-text-dim);letter-spacing:.5px;margin:6px 0 24px}
@@ -310,7 +311,7 @@ nav.top .app .wm{display:block;width:auto;height:15px;flex:none;position:relativ
 <nav class="top" aria-label="Main">
   <div class="in">
     <div class="mk">
-      <a class="om sub" href="https://atelieroddmorrow.github.io/"><b>atelier<span class="g">.</span></b> <span>o.m.</span></a>
+      <a class="om sub" href="https://atelieroddmorrow.github.io/"><b>atelier<span class="g om-g">.</span></b> <span>o.m.</span></a>
       <span class="sl" aria-hidden="true">/</span>
       <a class="app" href="#top"><svg viewBox="0 0 15 18" aria-hidden="true"><rect x="0.5" y="7" width="3.6" height="10" rx=".6" fill="#EB7142"/><rect x="5" y="2" width="4.8" height="15" rx=".6" fill="#96B8E0"/><rect x="8.3" y="2" width="1.5" height="4" fill="#F6B915"/><rect x="10.7" y="6" width="3.6" height="11" rx=".6" fill="#FAD77B"/><rect x="0" y="17" width="15" height="1" rx=".5" fill="#e8e6e3" opacity=".6"/></svg><svg class="wm" role="img" aria-label="pagemoor" viewBox="0 0 918 146.5"><g fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"><path d="M0 2V122M0 40a40 40 0 1 0 80 0a40 40 0 1 0-80 0" transform="translate(12 12)"/><path d="M80 2V78M0 40a40 40 0 1 0 80 0a40 40 0 1 0-80 0" transform="translate(128 12)"/><path d="M80 2V86A38 35 0 0 1 8 100M0 40a40 40 0 1 0 80 0a40 40 0 1 0-80 0" transform="translate(244 12)"/><path d="M2 42H80A40 40 0 1 0 67 70" transform="translate(360 12)"/><path stroke="#F6B915" d="M62 34A31 33 0 0 1 124 34V78" transform="translate(476 12)"/><path stroke="#96B8E0" d="M0 34A31 33 0 0 1 62 34V78" transform="translate(476 12)"/><path stroke="#EB7142" d="M0 2V78" transform="translate(476 12)"/><path d="M0 40a40 40 0 1 0 80 0a40 40 0 1 0-80 0" transform="translate(636 12)"/><path d="M0 40a40 40 0 1 0 80 0a40 40 0 1 0-80 0" transform="translate(752 12)"/><path d="M0 2V78M0 40C0 14 16 0 38 3" transform="translate(868 12)"/></g></svg></a>
     </div>
@@ -395,7 +396,7 @@ nav.top .app .wm{display:block;width:auto;height:15px;flex:none;position:relativ
           <div class="panel" style="display:flex;flex-direction:column">
             <div class="qbar">
               <div class="pens" role="group" aria-label="Highlighter">
-                <button type="button" data-pen="y" aria-pressed="true" style="background:#c4a882" aria-label="gold"></button>
+                <button type="button" data-pen="y" aria-pressed="true" style="background:#d4a3ae" aria-label="pink"></button>
                 <button type="button" data-pen="b" aria-pressed="false" style="background:#96B8E0" aria-label="blue"></button>
               </div>
               <button type="button" class="another" id="another"><span data-l="en">another line</span><span data-l="ko">다른 문장</span></button>
@@ -511,7 +512,7 @@ nav.top .app .wm{display:block;width:auto;height:15px;flex:none;position:relativ
 <footer class="ft">
   <div class="in">
     <div class="fr">
-      <div><div class="nm">pagemoor · atelier<span class="g">.</span> oddmorrow</div><div class="tg"><span data-l="en">a moor where your reading grows</span><span data-l="ko">나의 독서가 쌓이는 조용한 황야</span></div></div>
+      <div><div class="nm">pagemoor · atelier<span class="g om-g">.</span> oddmorrow</div><div class="tg"><span data-l="en">a moor where your reading grows</span><span data-l="ko">나의 독서가 쌓이는 조용한 황야</span></div></div>
       <div class="ln">
         <a href="https://atelieroddmorrow.github.io/">atelier. o.m.</a>
         <a data-l="en" href="privacy.html">privacy policy</a><a data-l="ko" href="privacy-ko.html">개인정보 처리방침</a>
