@@ -79,6 +79,9 @@ html[lang="ko"] .hero h1{font-size:clamp(38px,5vw,60px);line-height:1.2;letter-s
 .points{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:13px;color:var(--om-text-muted);margin:0;padding:0;list-style:none}
 .points li{display:flex;align-items:center;gap:14px}
 .points li+li::before{content:"";width:3px;height:3px;border-radius:50%;background:var(--om-accent);opacity:.7}
+.points li{white-space:nowrap}
+@media (max-width:430px){.points{gap:8px 6px;font-size:12px}.points li{gap:6px}}
+@media (max-width:374px){.points{display:grid;grid-template-columns:auto auto;justify-content:start;gap:4px 10px}.points li{gap:10px}.points li:nth-child(odd)::before{display:none}}
 
 /* shelf stage */
 .stage{position:relative;background:var(--om-bg-soft);border:1px solid var(--om-border);border-radius:20px;padding:18px 18px 0;overflow:hidden}
@@ -329,9 +332,9 @@ nav.top .app .wm{display:block;width:auto;height:15px;flex:none;position:relativ
         <p class="lead fade-in"><span data-l="en">A calm bookshelf for everything you read. Log the page you’re on, keep the lines you love, and watch your shelf grow.</span><span data-l="ko">당신이 읽는 모든 책을 위한 조용한 책장. 읽고 있는 쪽을 남기고, 아끼는 문장을 간직하며 나만의 책장이 쌓여가는 모습을 지켜보세요.</span></p>
         <div class="badge fade-in">
           <a class="get" href="https://apps.apple.com/app/pagemoor/id6844102614"><span data-l="en">Get it on the App Store</span><span data-l="ko">App Store에서 받기</span></a>
-          <span><span data-l="en">free for 12 books</span><span data-l="ko">12권까지 무료</span></span>
         </div>
         <ul class="points fade-in">
+          <li><span data-l="en">free for 12 books</span><span data-l="ko">12권까지 무료</span></li>
           <li><span data-l="en">no ads</span><span data-l="ko">광고 없음</span></li>
           <li><span data-l="en">no account</span><span data-l="ko">계정 불필요</span></li>
           <li><span data-l="en">works offline</span><span data-l="ko">오프라인 작동</span></li>
